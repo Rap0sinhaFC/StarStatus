@@ -93,6 +93,16 @@
 
     .btn-launch:active { transform: scale(0.96); }
 
+    .sky-hint {
+      position: fixed;
+      bottom: 12px;
+      right: 16px;
+      z-index: 5;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.38);
+      pointer-events: none;
+    }
+
     /* Cartão MSN Flutuante da Estrela Selecionada */
     .star-card {
       position: fixed;
@@ -231,7 +241,7 @@
     .track-info small { color: var(--accent); font-size: 0.68rem; font-weight: 700; display: block; }
     .track-info strong { font-size: 0.88rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Modal para Postar Nova Nota */
+    /* Modal para Postar ou Apagar Nota */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -280,6 +290,17 @@
     .modal-actions { display: flex; gap: 8px; margin-top: 4px; }
     .btn-save { flex: 1; background: var(--accent); color: #111; border: none; padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; }
     .btn-cancel { background: rgba(255,255,255,0.08); color: #fff; border: none; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+    .btn-delete {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+    .btn-delete:hover { background: rgba(239, 68, 68, 0.28); }
   </style>
 </head>
 <body>
@@ -292,6 +313,8 @@
     </div>
     <button class="btn-launch" id="openModalBtn">✦ Lançar minha estrela</button>
   </header>
+
+  <div class="sky-hint">Clique no céu para estrela cadente 🌠</div>
 
   <!-- Cartão MSN da Estrela Clicada -->
   <section class="star-card hidden" id="starCard">
@@ -351,8 +374,9 @@
       </div>
 
       <div class="modal-actions">
+        <button class="btn-delete" id="deleteStarBtn" title="Apagar minha estrela do céu">🗑️</button>
         <button class="btn-cancel" id="closeModalBtn">Cancelar</button>
-        <button class="btn-save" id="publishBtn">Publicar Estrela</button>
+        <button class="btn-save" id="publishBtn">Publicar</button>
       </div>
     </div>
   </div>
@@ -360,7 +384,7 @@
   <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCkhFbXFY2vHoFR3WxnED4FKRz9uRxx1oB",
@@ -385,19 +409,21 @@
       const gain = audioCtx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1);
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
-      osc.stop(audioCtx.currentTime + 1);
+      osc.stop(audioCtx.currentTime + 1.1);
     }
 
-    // --- Canvas e Física das Estrelas ---
+    // --- Canvas e Efeitos Atmosféricos ---
     const canvas = document.getElementById("skyCanvas");
     const ctx = canvas.getContext("2d");
     let w, h;
     let bgStars = [];
+    let nebulas = [];
+    let shootingStars = [];
     let liveNodes = [];
     let selectedNode = null;
     const mouse = { x: -999, y: -999 };
@@ -412,15 +438,41 @@
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-      bgStars = Array.from({ length: 85 }, () => ({
+
+      // Estrelas de fundo com brilho pulsante
+      bgStars = Array.from({ length: 110 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 1.4 + 0.4,
-        alpha: Math.random() * 0.5 + 0.2
+        r: Math.random() * 1.6 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.025
       }));
+
+      // Nebulosas suaves flutuantes
+      nebulas = [
+        { x: w * 0.25, y: h * 0.3, r: Math.max(w, h) * 0.32, color: "rgba(251, 146, 60, 0.06)", vx: 0.12, vy: 0.08 },
+        { x: w * 0.78, y: h * 0.65, r: Math.max(w, h) * 0.35, color: "rgba(56, 189, 248, 0.05)", vx: -0.1, vy: -0.07 },
+        { x: w * 0.55, y: h * 0.2, r: Math.max(w, h) * 0.28, color: "rgba(244, 114, 182, 0.04)", vx: -0.08, vy: 0.1 }
+      ];
     }
     window.addEventListener("resize", resize);
     resize();
+
+    function spawnShootingStar(x = Math.random() * w * 0.75, y = Math.random() * h * 0.35, silent = false) {
+      shootingStars.push({
+        x,
+        y,
+        vx: 8 + Math.random() * 5,
+        vy: 4.5 + Math.random() * 3,
+        life: 1
+      });
+      if (!silent) playChime(880);
+    }
+
+    // Estrela cadente automática ocasional a cada ~14s
+    setInterval(() => {
+      if (document.visibilityState === "visible") spawnShootingStar(undefined, undefined, true);
+    }, 14000);
 
     // Escuta em tempo real as notas das últimas 24 horas
     const DAY_MS = 24 * 60 * 60 * 1000;
@@ -448,6 +500,11 @@
           vy: old ? old.vy : (Math.random() - 0.5) * 0.35
         };
       });
+
+      if (selectedNode && !liveNodes.some((n) => n.id === selectedNode.id)) {
+        selectedNode = null;
+        document.getElementById("starCard").classList.add("hidden");
+      }
 
       if (liveNodes.length > 0 && !selectedNode) {
         openStarCard(liveNodes[liveNodes.length - 1], false);
@@ -487,20 +544,70 @@
           return;
         }
       }
+      // Se clicou no espaço vazio, lança estrela cadente
+      spawnShootingStar(e.clientX, e.clientY, false);
     });
 
     function animate() {
       ctx.clearRect(0, 0, w, h);
 
-      // Estrelas de fundo
-      bgStars.forEach((s) => {
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
-        ctx.fill();
+      // 1. Nebulosas atmosféricas suaves
+      nebulas.forEach((neb) => {
+        neb.x += neb.vx;
+        neb.y += neb.vy;
+        if (neb.x < 0 || neb.x > w) neb.vx *= -1;
+        if (neb.y < 0 || neb.y > h) neb.vy *= -1;
+
+        const g = ctx.createRadialGradient(neb.x, neb.y, 10, neb.x, neb.y, neb.r);
+        g.addColorStop(0, neb.color);
+        g.addColorStop(1, "transparent");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
       });
 
-      // Atualiza posição das notas sociais
+      // 2. Estrelas de fundo piscando + teia sutil no cursor
+      bgStars.forEach((s) => {
+        s.phase += s.speed;
+        const alpha = 0.25 + ((Math.sin(s.phase) + 1) / 2) * 0.65;
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 235, ${alpha})`;
+        ctx.fill();
+
+        const distMouse = Math.hypot(s.x - mouse.x, s.y - mouse.y);
+        if (distMouse < 130) {
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(253, 230, 138, ${(1 - distMouse / 130) * 0.22})`;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+        }
+      });
+
+      // 3. Estrelas cadentes
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.x += st.vx;
+        st.y += st.vy;
+        st.life -= 0.022;
+
+        const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 9, st.y - st.vy * 9);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${st.life})`);
+        grad.addColorStop(1, "transparent");
+
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(st.x - st.vx * 9, st.y - st.vy * 9);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        if (st.life <= 0) shootingStars.splice(i, 1);
+      }
+
+      // 4. Atualiza posição das notas sociais
       liveNodes.forEach((n) => {
         n.x += n.vx;
         n.y += n.vy;
@@ -508,7 +615,7 @@
         if (n.y < 80 || n.y > h - 180) n.vy *= -1;
       });
 
-      // Conecta todas as estrelas sociais formando uma constelação única do dia
+      // 5. Conecta as estrelas sociais formando a constelação do dia
       for (let i = 0; i < liveNodes.length; i++) {
         for (let j = i + 1; j < liveNodes.length; j++) {
           const a = liveNodes[i];
@@ -525,13 +632,12 @@
         }
       }
 
-      // Desenha cada estrela social + balãozinho flutuante
+      // 6. Desenha cada estrela social + balãozinho flutuante
       liveNodes.forEach((n) => {
         const style = palette[n.theme] || palette.amber;
         const isSelected = selectedNode && selectedNode.id === n.id;
         const hovered = Math.hypot(mouse.x - n.x, mouse.y - n.y) < 30;
 
-        // Halo brilhante
         const glow = ctx.createRadialGradient(n.x, n.y, 2, n.x, n.y, isSelected || hovered ? 34 : 22);
         glow.addColorStop(0, style.color);
         glow.addColorStop(1, "transparent");
@@ -540,13 +646,11 @@
         ctx.fillStyle = glow;
         ctx.fill();
 
-        // Núcleo da estrela
         ctx.beginPath();
         ctx.arc(n.x, n.y, isSelected ? 7 : 5, 0, Math.PI * 2);
         ctx.fillStyle = "#ffffff";
         ctx.fill();
 
-        // Etiqueta com nome e prévia da nota flutuando
         ctx.font = "600 12px Segoe UI, sans-serif";
         ctx.fillStyle = "#ffffff";
         ctx.textAlign = "center";
@@ -562,7 +666,7 @@
     }
     animate();
 
-    // --- Controles de Modal e Publicação ---
+    // --- Controles de Modal, Publicação e Remoção ---
     const modal = document.getElementById("postModal");
     document.getElementById("openModalBtn").addEventListener("click", () => {
       document.getElementById("inName").value = localStorage.getItem("star_name") || "";
@@ -604,6 +708,19 @@
       playChime(1046.5);
       modal.classList.add("hidden");
       document.getElementById("inMood").value = "";
+    });
+
+    document.getElementById("deleteStarBtn").addEventListener("click", async () => {
+      const myStarId = localStorage.getItem("star_device_id");
+      if (!myStarId) {
+        modal.classList.add("hidden");
+        return;
+      }
+      await remove(ref(db, `constellation_stars/${myStarId}`));
+      playChime(392.0);
+      selectedNode = null;
+      document.getElementById("starCard").classList.add("hidden");
+      modal.classList.add("hidden");
     });
   </script>
 </body>
