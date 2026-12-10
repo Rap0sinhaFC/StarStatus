@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarStatus ✦ Cartão Retrô & Constelações</title>
+  <style>
+    :root {
+      --bg1: #090a10;
+      --bg2: #1c130d;
+      --accent: #fb923c;
+      --star: #fde68a;
+      --glass: rgba(24, 20, 18, 0.58);
+      --border: rgba(251, 146, 60, 0.35);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, var(--bg2), var(--bg1) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.6s ease;
+    }
+
+    canvas#skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* Painel de Edição Flutuante */
+    .controls {
+      position: fixed;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 280px;
+      background: rgba(15, 17, 23, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 16px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .controls.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-20px, -50%);
+    }
+
+    .controls h2 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.75rem; color: var(--muted); }
+
+    .field input, .field select {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: #fff;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .field select option { background: #14161d; color: #fff; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .btn {
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #111; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Botão discreto para mostrar/esconder painel */
+    .toggle-ui {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      z-index: 20;
+      background: rgba(15, 17, 23, 0.7);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 14px;
+      right: 18px;
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.45);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Cartão Principal Estilo MSN 2007 + Frutiger Aero */
+    .msn-window {
+      position: relative;
+      z-index: 5;
+      width: 430px;
+      max-width: 92vw;
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .window-bar {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03));
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; }
+    .dots span:nth-child(3) { background: #10b981; }
+
+    .card-body { padding: 20px; }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    /* Moldura clássica de avatar MSN */
+    .avatar-frame {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.65), var(--accent));
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 11px;
+      background: #1e1b18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      overflow: hidden;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .status-orb {
+      position: absolute;
+      bottom: -3px;
+      right: -3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #121318;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .user-info h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .mood-bubble {
+      margin-top: 5px;
+      font-size: 0.84rem;
+      color: #f1f5f9;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 10px;
+      border-radius: 10px;
+      line-height: 1.35;
+    }
+
+    /* Capinha de CD Acrílica */
+    .cd-jewel-case {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Lombada esquerda da caixinha acrílica */
+    .cd-spine {
+      width: 10px;
+      height: 68px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.22),
+        rgba(255,255,255,0.22) 2px,
+        transparent 2px,
+        transparent 5px
+      );
+      border-right: 1px solid rgba(255, 255, 255, 0.2);
+      flex-shrink: 0;
+    }
+
+    .disc-wrapper {
+      width: 66px;
+      height: 66px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .cd-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #e2e8f0,
+        #94a3b8,
+        #fde68a,
+        #38bdf8,
+        #f472b6,
+        #e2e8f0
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 7s linear infinite;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      position: relative;
+    }
+
+    .cd-disc::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #14161c;
+      border: 3px solid rgba(255, 255, 255, 0.5);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .track-meta {
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .now-playing-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .track-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Tremida clássica do Nudge */
+    @keyframes nudge {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 5px); }
+      40% { transform: translate(8px, -5px); }
+      60% { transform: translate(-6px, -4px); }
+      80% { transform: translate(6px, 4px); }
+    }
+    .shaking { animation: nudge 0.35s ease-in-out 2; }
+
+    @media (max-width: 780px) {
+      .controls {
+        top: auto;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 92vw;
+      }
+      .controls.hidden { transform: translate(-50%, 30px); }
+      .msn-window { margin-bottom: 230px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="skyCanvas"></canvas>
+
+  <button class="toggle-ui" id="toggleUiBtn">✨ Editar / Ocultar Painel</button>
+
+  <!-- Painel Lateral de Edição -->
+  <aside class="controls" id="controlsPanel">
+    <h2>
+      <span>✦ StarStatus</span>
+      <button class="btn btn-ghost" id="nudgeBtn" style="padding:4px 8px;font-size:0.74rem;">⚡ Chamar</button>
+    </h2>
+
+    <div class="row">
+      <div class="field">
+        <label>Seu Nome / Nick</label>
+        <input type="text" id="inName" value="Luíz Gustavo" maxlength="24" />
+      </div>
+      <div class="field">
+        <label>Status MSN</label>
+        <select id="inStatus">
+          <option value="online">🟢 Online</option>
+          <option value="away">🟠 Ausente</option>
+          <option value="busy">🔴 Ocupado</option>
+          <option value="cerrado">🦊 No Cerrado</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Recado / Humor</label>
+      <input type="text" id="inMood" value="ouvindo música e olhando as estrelas ✨" maxlength="65" />
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Música Tocando</label>
+        <input type="text" id="inSong" value="Terra" maxlength="32" />
+      </div>
+      <div class="field">
+        <label>Artista</label>
+        <input type="text" id="inArtist" value="ANAVITÓRIA" maxlength="28" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Vibe / Céu</label>
+        <select id="inTheme">
+          <option value="cerrado">🦊 Cerrado Noturno</option>
+          <option value="aero">💠 Frutiger Aero 2007</option>
+          <option value="pastel">🌸 Pastel Estrelado</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Foto de Perfil</label>
+        <input type="file" id="inAvatar" accept="image/*" style="padding:4px;font-size:0.72rem;" />
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:4px;">
+      <button class="btn btn-primary" id="downloadBtn">📸 Baixar PNG</button>
+      <button class="btn btn-ghost" id="shootingStarBtn">🌠 Estrela</button>
+    </div>
+  </aside>
+
+  <!-- Janela Central -->
+  <main class="msn-window" id="cardWindow">
+    <div class="window-bar">
+      <span>StarStatus Messenger • 2007</span>
+      <div class="dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="card-body">
+      <div class="profile-row">
+        <div class="avatar-frame">
+          <div class="avatar-inner" id="avatarDisplay">🦊</div>
+          <span class="status-orb" id="statusOrb"></span>
+        </div>
+        <div class="user-info">
+          <h1>
+            <span id="outName">Luíz Gustavo</span>
+            <span class="status-tag" id="outStatusText">(Online)</span>
+          </h1>
+          <div class="mood-bubble" id="outMood">ouvindo música e olhando as estrelas ✨</div>
+        </div>
+      </div>
+
+      <div class="cd-jewel-case">
+        <div class="cd-spine"></div>
+        <div class="disc-wrapper">
+          <div class="cd-disc"></div>
+        </div>
+        <div class="track-meta">
+          <div class="now-playing-label">♫ Tocando agora</div>
+          <div class="track-title" id="outSong">Terra</div>
+          <div class="track-artist" id="outArtist">ANAVITÓRIA</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="hint">Mova o mouse para ligar constelações • Clique no céu para estrela cadente 🌠</div>
+
+  <script>
+    // --- 1. Áudio Suave (Web Audio API) ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playStarChime() {
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      const freq = notes[Math.floor(Math.random() * notes.length)];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.2);
+    }
+
+    function playNudgeSound() {
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      [220, 330, 260, 390].forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, audioCtx.currentTime + i * 0.07);
+        gain.gain.setValueAtTime(0.09, audioCtx.currentTime + i * 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.07 + 0.12);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + i * 0.07);
+        osc.stop(audioCtx.currentTime + i * 0.07 + 0.12);
+      });
+    }
+
+    // --- 2. Canvas de Constelações & Estrelas Cadentes ---
+    const canvas = document.getElementById("skyCanvas");
+    const ctx = canvas.getContext("2d");
+    let w, h;
+    let stars = [];
+    let shootingStars = [];
+    const mouse = { x: -999, y: -999 };
+
+    const themes = {
+      cerrado: {
+        bg1: "#090a10",
+        bg2: "#241409",
+        accent: "#fb923c",
+        star: "#fde68a",
+        line: "rgba(251, 146, 60, 0.35)",
+        glass: "rgba(26, 20, 17, 0.62)",
+        border: "rgba(251, 146, 60, 0.4)"
+      },
+      aero: {
+        bg1: "#061829",
+        bg2: "#0d4a6b",
+        accent: "#38bdf8",
+        star: "#e0f2fe",
+        line: "rgba(56, 189, 248, 0.4)",
+        glass: "rgba(12, 34, 54, 0.55)",
+        border: "rgba(125, 211, 252, 0.45)"
+      },
+      pastel: {
+        bg1: "#130f1e",
+        bg2: "#2b1d3d",
+        accent: "#f472b6",
+        star: "#fbcfe8",
+        line: "rgba(244, 114, 182, 0.38)",
+        glass: "rgba(30, 22, 44, 0.58)",
+        border: "rgba(244, 114, 182, 0.4)"
+      }
+    };
+    let currentTheme = themes.cerrado;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      stars = Array.from({ length: Math.min(110, Math.floor((w * h) / 11000)) }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.6,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.6 + 0.4
+      }));
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function spawnShootingStar(x = Math.random() * w * 0.8, y = Math.random() * h * 0.4) {
+      shootingStars.push({
+        x,
+        y,
+        vx: 9 + Math.random() * 5,
+        vy: 5 + Math.random() * 3,
+        life: 1
+      });
+      playStarChime();
+    }
+
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    canvas.addEventListener("click", (e) => spawnShootingStar(e.clientX, e.clientY));
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+
+      // Atualiza e desenha estrelas
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.x < 0) s.x = w;
+        if (s.x > w) s.x = 0;
+        if (s.y < 0) s.y = h;
+        if (s.y > h) s.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = currentTheme.star;
+        ctx.globalAlpha = s.alpha;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        // Conecta ao cursor formando constelação
+        const dxm = s.x - mouse.x;
+        const dym = s.y - mouse.y;
+        const distMouse = Math.hypot(dxm, dym);
+        if (distMouse < 160) {
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = currentTheme.line;
+          ctx.lineWidth = 1 - distMouse / 160;
+          ctx.stroke();
+        }
+
+        // Conecta estrelas próximas entre si
+        for (let j = i + 1; j < stars.length; j++) {
+          const s2 = stars[j];
+          const d = Math.hypot(s.x - s2.x, s.y - s2.y);
+          if (d < 95) {
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(s2.x, s2.y);
+            ctx.strokeStyle = currentTheme.line;
+            ctx.lineWidth = (1 - d / 95) * 0.6;
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Estrelas cadentes
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.x += st.vx;
+        st.y += st.vy;
+        st.life -= 0.022;
+
+        const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(1, "transparent");
+
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        if (st.life <= 0) shootingStars.splice(i, 1);
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // --- 3. Sincronização do Cartão ---
+    const statusMap = {
+      online: { label: "(Online)", color: "#22c55e" },
+      away: { label: "(Ausente)", color: "#f59e0b" },
+      busy: { label: "(Ocupado)", color: "#ef4444" },
+      cerrado: { label: "(No Cerrado 🦊)", color: "#fb923c" }
+    };
+
+    let uploadedAvatarImg = null;
+
+    document.getElementById("inName").addEventListener("input", (e) => {
+      document.getElementById("outName").textContent = e.target.value || "Guará";
+    });
+
+    document.getElementById("inMood").addEventListener("input", (e) => {
+      document.getElementById("outMood").textContent = e.target.value || "...";
+    });
+
+    document.getElementById("inSong").addEventListener("input", (e) => {
+      document.getElementById("outSong").textContent = e.target.value || "Sem música";
+    });
+
+    document.getElementById("inArtist").addEventListener("input", (e) => {
+      document.getElementById("outArtist").textContent = e.target.value || "Desconhecido";
+    });
+
+    document.getElementById("inStatus").addEventListener("change", (e) => {
+      const st = statusMap[e.target.value];
+      document.getElementById("outStatusText").textContent = st.label;
+      const orb = document.getElementById("statusOrb");
+      orb.style.background = st.color;
+      orb.style.boxShadow = `0 0 10px ${st.color}`;
+    });
+
+    document.getElementById("inTheme").addEventListener("change", (e) => {
+      currentTheme = themes[e.target.value];
+      document.documentElement.style.setProperty("--bg1", currentTheme.bg1);
+      document.documentElement.style.setProperty("--bg2", currentTheme.bg2);
+      document.documentElement.style.setProperty("--accent", currentTheme.accent);
+      document.documentElement.style.setProperty("--glass", currentTheme.glass);
+      document.documentElement.style.setProperty("--border", currentTheme.border);
+    });
+
+    document.getElementById("inAvatar").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          uploadedAvatarImg = img;
+          document.getElementById("avatarDisplay").innerHTML = `<img src="${ev.target.result}" />`;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("toggleUiBtn").addEventListener("click", () => {
+      document.getElementById("controlsPanel").classList.toggle("hidden");
+    });
+
+    document.getElementById("shootingStarBtn").addEventListener("click", () => spawnShootingStar());
+
+    document.getElementById("nudgeBtn").addEventListener("click", () => {
+      const win = document.getElementById("cardWindow");
+      win.classList.remove("shaking");
+      void win.offsetWidth;
+      win.classList.add("shaking");
+      playNudgeSound();
+    });
+
+    // --- 4. Renderização Nativa para Exportar PNG Pronto para Postar ---
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const out = document.createElement("canvas");
+      out.width = 1080;
+      out.height = 1080;
+      const c = out.getContext("2d");
+
+      // Fundo estrelado
+      const bgGrad = c.createRadialGradient(260, 240, 60, 540, 540, 820);
+      bgGrad.addColorStop(0, currentTheme.bg2);
+      bgGrad.addColorStop(1, currentTheme.bg1);
+      c.fillStyle = bgGrad;
+      c.fillRect(0, 0, 1080, 1080);
+
+      // Estrelas e linhas de constelação decorativas
+      const pts = Array.from({ length: 55 }, () => ({
+        x: Math.random() * 1080,
+        y: Math.random() * 1080,
+        r: Math.random() * 2.5 + 1
+      }));
+      pts.forEach((p, i) => {
+        c.beginPath();
+        c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        c.fillStyle = currentTheme.star;
+        c.fill();
+        for (let j = i + 1; j < pts.length; j++) {
+          if (Math.hypot(p.x - pts[j].x, p.y - pts[j].y) < 150) {
+            c.beginPath();
+            c.moveTo(p.x, p.y);
+            c.lineTo(pts[j].x, pts[j].y);
+            c.strokeStyle = currentTheme.line;
+            c.lineWidth = 1;
+            c.stroke();
+          }
+        }
+      });
+
+      // Estrela cadente no canto
+      const sGrad = c.createLinearGradient(880, 210, 680, 110);
+      sGrad.addColorStop(0, "#fff");
+      sGrad.addColorStop(1, "transparent");
+      c.beginPath();
+      c.moveTo(880, 210);
+      c.lineTo(680, 110);
+      c.strokeStyle = sGrad;
+      c.lineWidth = 3;
+      c.stroke();
+
+      // Janela MSN Centralizada (760x450)
+      const x = 160, y = 315, cw = 760, ch = 450;
+      c.save();
+      c.beginPath();
+      c.roundRect(x, y, cw, ch, 28);
+      c.fillStyle = currentTheme.glass;
+      c.fill();
+      c.lineWidth = 2;
+      c.strokeStyle = currentTheme.border;
+      c.stroke();
+      c.clip();
+
+      // Barra superior
+      c.fillStyle = "rgba(255,255,255,0.08)";
+      c.fillRect(x, y, cw, 52);
+      c.fillStyle = "#cbd5e1";
+      c.font = "600 18px Segoe UI, sans-serif";
+      c.fillText("StarStatus Messenger • 2007", x + 26, y + 33);
+
+      // Avatar
+      const ax = x + 42, ay = y + 86, as = 124;
+      c.save();
+      c.beginPath();
+      c.roundRect(ax, ay, as, as, 22);
+      c.clip();
+      if (uploadedAvatarImg) {
+        c.drawImage(uploadedAvatarImg, ax, ay, as, as);
+      } else {
+        c.fillStyle = "#1e1b18";
+        c.fillRect(ax, ay, as, as);
+        c.font = "64px Segoe UI Emoji, sans-serif";
+        c.fillText("🦊", ax + 28, ay + 84);
+      }
+      c.restore();
+
+      // Bolinha de status
+      const stKey = document.getElementById("inStatus").value;
+      const stInfo = statusMap[stKey];
+      c.beginPath();
+      c.arc(ax + as - 6, ay + as - 6, 15, 0, Math.PI * 2);
+      c.fillStyle = stInfo.color;
+      c.fill();
+      c.lineWidth = 4;
+      c.strokeStyle = "#121318";
+      c.stroke();
+
+      // Nome e Humor
+      const name = document.getElementById("outName").textContent;
+      const mood = document.getElementById("outMood").textContent;
+      c.fillStyle = "#ffffff";
+      c.font = "700 30px Segoe UI, sans-serif";
+      c.fillText(`${name} ${stInfo.label}`, ax + as + 26, ay + 42);
+
+      c.fillStyle = "rgba(255,255,255,0.08)";
+      c.beginPath();
+      c.roundRect(ax + as + 26, ay + 60, 500, 56, 14);
+      c.fill();
+      c.fillStyle = "#f1f5f9";
+      c.font = "400 21px Segoe UI, sans-serif";
+      c.fillText(mood.slice(0, 44), ax + as + 42, ay + 95);
+
+      // Capinha de CD Acrílica
+      const cdx = x + 42, cdy = y + 245, cdw = cw - 84, cdh = 160;
+      c.fillStyle = "rgba(255,255,255,0.08)";
+      c.beginPath();
+      c.roundRect(cdx, cdy, cdw, cdh, 20);
+      c.fill();
+      c.strokeStyle = "rgba(255,255,255,0.2)";
+      c.stroke();
+
+      // Disco CD
+      const cx = cdx + 95, cy = cdy + 80;
+      const discGrad = c.createConicGradient(0, cx, cy);
+      discGrad.addColorStop(0, "#e2e8f0");
+      discGrad.addColorStop(0.25, "#fde68a");
+      discGrad.addColorStop(0.5, "#38bdf8");
+      discGrad.addColorStop(0.75, "#f472b6");
+      discGrad.addColorStop(1, "#e2e8f0");
+      c.beginPath();
+      c.arc(cx, cy, 56, 0, Math.PI * 2);
+      c.fillStyle = discGrad;
+      c.fill();
+
+      c.beginPath();
+      c.arc(cx, cy, 15, 0, Math.PI * 2);
+      c.fillStyle = "#14161c";
+      c.fill();
+
+      // Texto da Música
+      c.fillStyle = currentTheme.accent;
+      c.font = "700 17px Segoe UI, sans-serif";
+      c.fillText("♫ TOCANDO AGORA", cdx + 178, cdy + 54);
+
+      c.fillStyle = "#ffffff";
+      c.font = "700 28px Segoe UI, sans-serif";
+      c.fillText(document.getElementById("outSong").textContent, cdx + 178, cdy + 94);
+
+      c.fillStyle = "#cbd5e1";
+      c.font = "400 22px Segoe UI, sans-serif";
+      c.fillText(document.getElementById("outArtist").textContent, cdx + 178, cdy + 130);
+
+      c.restore();
+
+      const link = document.createElement("a");
+      link.download = "starstatus-card.png";
+      link.href = out.toDataURL("image/png");
+      link.click();
+    });
+  </script>
+</body>
+</html>
