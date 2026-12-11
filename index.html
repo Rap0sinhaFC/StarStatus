@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StarStatus✦ </title>
+  <title>StarStatus XMB ✦ Constelação Social 24h</title>
   <style>
     :root {
       --bg1: #060913;
       --bg2: #181024;
       --accent: #fb923c;
-      --glass: rgba(16, 19, 28, 0.78);
+      --glass: rgba(16, 19, 28, 0.8);
       --border: rgba(255, 255, 255, 0.22);
       --text: #f8fafc;
       --muted: #cbd5e1;
@@ -99,16 +99,16 @@
 
     .btn-launch:active { transform: scale(0.96); }
 
-    /* Pílula dinâmica "Você sabia..." no canto inferior esquerdo */
+    /* Pílula discreta "Você sabia..." (troca a cada 2 minutos) */
     .did-you-know {
       position: fixed;
       bottom: 16px;
       left: 18px;
       z-index: 8;
       max-width: 390px;
-      background: rgba(15, 18, 28, 0.68);
+      background: rgba(15, 18, 28, 0.66);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 16px 22px 22px 10px;
       padding: 9px 14px;
       display: flex;
@@ -120,7 +120,7 @@
       box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
       pointer-events: auto;
       cursor: pointer;
-      transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s;
+      transition: opacity 0.45s ease, transform 0.45s ease, border-color 0.2s;
     }
 
     .did-you-know:hover {
@@ -144,28 +144,43 @@
       margin-right: 4px;
     }
 
-    /* Cartão XMB + MSN com Comentários */
+    /* Cartão XMB + MSN amarrado na estrela */
     .star-card {
       position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: 0;
+      left: 0;
       z-index: 15;
-      width: 420px;
-      max-width: 93vw;
+      width: 395px;
+      max-width: 92vw;
       background: var(--glass);
       backdrop-filter: blur(20px) saturate(150%);
       border: 1px solid var(--border);
       border-radius: 20px;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       overflow: hidden;
-      transition: opacity 0.25s, transform 0.25s;
+      transition: opacity 0.28s ease, scale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: top center;
     }
 
     .star-card.hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translate(-50%, 20px);
+      scale: 0.92;
+    }
+
+    /* Argolinha luminosa onde a corda prende no topo do cartão */
+    .tether-ring {
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff;
+      z-index: 2;
+      pointer-events: none;
     }
 
     .window-bar {
@@ -185,7 +200,10 @@
       color: var(--muted);
       cursor: pointer;
       font-size: 0.95rem;
+      padding: 2px 4px;
     }
+
+    .close-card:hover { color: #fff; }
 
     .card-body { padding: 14px 16px; }
 
@@ -198,8 +216,8 @@
 
     .avatar-box {
       position: relative;
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 14px;
       background: linear-gradient(135deg, rgba(255,255,255,0.55), var(--accent));
       padding: 2px;
@@ -214,7 +232,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
     }
 
     .status-orb {
@@ -230,7 +248,7 @@
 
     .user-meta { flex: 1; min-width: 0; }
     .user-meta h2 {
-      font-size: 1.02rem;
+      font-size: 1rem;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -240,7 +258,7 @@
 
     .mood-bubble {
       margin-top: 4px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       background: rgba(255, 255, 255, 0.08);
       padding: 6px 10px;
       border-radius: 10px;
@@ -256,12 +274,12 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .cd-disc {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: conic-gradient(#e2e8f0, #fde68a, #38bdf8, #f472b6, #e2e8f0);
       display: flex;
@@ -282,21 +300,21 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .track-info { overflow: hidden; }
-    .track-info small { color: var(--accent); font-size: 0.65rem; font-weight: 700; display: block; }
-    .track-info strong { font-size: 0.84rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-info small { color: var(--accent); font-size: 0.64rem; font-weight: 700; display: block; }
+    .track-info strong { font-size: 0.83rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Seção de Comentários */
     .comments-section {
       border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 10px;
+      padding-top: 9px;
     }
 
     .comments-list {
-      max-height: 92px;
+      max-height: 86px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       margin-bottom: 8px;
       padding-right: 4px;
     }
@@ -305,7 +323,7 @@
     .comments-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
 
     .comment-item {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       background: rgba(255, 255, 255, 0.05);
       padding: 5px 9px;
       border-radius: 8px;
@@ -313,7 +331,7 @@
     }
 
     .comment-item strong { color: var(--accent); margin-right: 4px; }
-    .no-comments { font-size: 0.75rem; color: rgba(255, 255, 255, 0.42); font-style: italic; }
+    .no-comments { font-size: 0.74rem; color: rgba(255, 255, 255, 0.42); font-style: italic; }
 
     .comment-form {
       display: flex;
@@ -423,7 +441,6 @@
       justify-content: center;
     }
 
-    /* Prévia viva dentro da gaveta */
     .live-preview {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -501,7 +518,6 @@
       transform: scale(1.1);
     }
 
-    /* Grade de 24 Cores */
     .color-grid {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
@@ -582,7 +598,7 @@
     <button class="btn-launch" id="openDrawerBtn">✦ Lançar minha estrela</button>
   </header>
 
-  <!-- Pílula dinâmica "Você sabia..." -->
+  <!-- Pílula dinâmica "Você sabia..." (troca de 2 em 2 minutos) -->
   <div class="did-you-know" id="dykBox" title="Clique para ver outra curiosidade">
     <span class="dyk-icon">💡</span>
     <div class="dyk-text" id="dykText">
@@ -590,11 +606,12 @@
     </div>
   </div>
 
-  <!-- Cartão XMB/MSN da Estrela Selecionada -->
+  <!-- Cartão XMB/MSN amarrado por uma corda à estrela selecionada -->
   <section class="star-card hidden" id="starCard">
+    <span class="tether-ring" id="tetherRing"></span>
     <div class="window-bar">
       <span>StarStatus XMB • Ativa por 24h</span>
-      <button class="close-card" id="closeCardBtn">✕</button>
+      <button class="close-card" id="closeCardBtn" title="Soltar cordinha">✕</button>
     </div>
     <div class="card-body">
       <div class="profile-row">
@@ -636,7 +653,6 @@
       <button class="drawer-close" id="closeDrawerBtn">✕</button>
     </div>
 
-    <!-- Prévia em tempo real -->
     <div class="live-preview">
       <div class="preview-orb" id="previewOrb">🦊</div>
       <div class="preview-info">
@@ -714,7 +730,6 @@
 
     let selectedColor = PRESET_COLORS[0];
 
-    // Compatibilidade com estrelas antigas que usavam 'theme'
     const legacyPalette = {
       amber: { color: "#fb923c", emoji: "🦊" },
       aero: { color: "#38bdf8", emoji: "💠" },
@@ -730,13 +745,13 @@
       };
     }
 
-    // --- Curiosidades "Você sabia..." ---
+    // --- Curiosidades "Você sabia..." (troca a cada 2 minutos) ---
     const TRIVIA_LIST = [
-      "Arraste qualquer estrela para longe até romper as cordinhas — ela fica tristinha, mas faz festa com patinhas quando reconecta!",
+      "Arraste qualquer estrela para longe até esticar e romper as cordinhas — ela fica tristinha, mas faz festa com patinhas quando reconecta!",
       "As ondas no fundo são inspiradas na XMB (XrossMediaBar) do PlayStation 3, que mudava de cor conforme a hora e o mês.",
       "O Lobo-Guará não é um lobo nem uma raposa: ele é o único representante do gênero Chrysocyon e ama fruta-do-conde (lobeira).",
       "Cada estrela publicada aqui brilha por exatamente 24 horas e depois desaparece sozinha, como os recados nostálgicos do MSN.",
-      "Clique em qualquer estrela flutuando na correnteza para abrir o disco girando e deixar um comentário ao vivo!",
+      "Clique em qualquer estrela flutuando na correnteza para abrir o disco girando amarrado a ela e deixar um comentário ao vivo!",
       "Você pode colar qualquer emoji do seu teclado e escolher entre 24 tons de aura para personalizar sua estrela.",
       "Na astronomia, uma constelação não significa que as estrelas estão perto no espaço — elas só formam desenhos vistas daqui.",
       "O som de cristal ao clicar nas estrelas é gerado em tempo real pelo seu navegador usando a Web Audio API, sem arquivos MP3."
@@ -752,10 +767,11 @@
         triviaIndex = (triviaIndex + 1) % TRIVIA_LIST.length;
         dykText.innerHTML = `<strong>Você sabia?</strong> ${TRIVIA_LIST[triviaIndex]}`;
         dykBox.classList.remove("fading");
-      }, 400);
+      }, 450);
     }
 
-    setInterval(rotateTrivia, 9500);
+    // 2 minutos (120.000 ms) para não parecer notificação pulando
+    setInterval(rotateTrivia, 120000);
     dykBox.addEventListener("click", rotateTrivia);
 
     // --- Efeitos Sonoros ---
@@ -788,15 +804,22 @@
     // --- Canvas XMB + Física de Cordinhas ---
     const canvas = document.getElementById("skyCanvas");
     const ctx = canvas.getContext("2d");
+    const starCard = document.getElementById("starCard");
+
     let w, h;
     let sparkles = [];
     let snapParticles = [];
+    let brokenTethers = []; // Cordinhas partidas que se mesclam ao cenário por ~11s
     let liveNodes = [];
     let selectedNodeId = null;
     let draggedNode = null;
     let dragOffset = { x: 0, y: 0 };
     let pointerDownPos = { x: 0, y: 0 };
     let waveTime = 0;
+
+    // Posição atual e âncora da cordinha do cartão
+    let cardPos = { x: 0, y: 0, initialized: false };
+    let lastCardTether = null;
 
     const CONNECT_DIST = 250;
     const BREAK_DIST = 285;
@@ -830,6 +853,55 @@
       }
     }
 
+    // Cria os dois lados da cordinha partida que se dissolvem no fundo em 11s
+    function spawnBrokenCardTether(tetherData) {
+      if (!tetherData) return;
+      const { x1, y1, cx, cy, x2, y2, color } = tetherData;
+
+      // Calcula o ponto médio real na curva quadrática (t = 0.5)
+      const mx = 0.25 * x1 + 0.5 * cx + 0.25 * x2;
+      const my = 0.25 * y1 + 0.5 * cy + 0.25 * y2;
+
+      // Pontos de controle intermediários para dividir a curva em duas metades
+      const c1x = 0.5 * x1 + 0.5 * cx;
+      const c1y = 0.5 * y1 + 0.5 * cy;
+      const c2x = 0.5 * cx + 0.5 * x2;
+      const c2y = 0.5 * cy + 0.5 * y2;
+
+      spawnParticles(mx, my, color, 10);
+
+      const now = performance.now();
+      const duration = 11000; // 11 segundos até desaparecer totalmente
+
+      // Metade presa perto da estrela
+      brokenTethers.push({
+        ax: x1, ay: y1,
+        cx: c1x, cy: c1y,
+        bx: mx, by: my,
+        vax: 0.22, vay: -0.08,
+        vcx: 0.35, vcy: 0.28,
+        vbx: 0.45, vby: 0.55,
+        phase: Math.random() * Math.PI * 2,
+        color,
+        bornAt: now,
+        duration
+      });
+
+      // Metade que estava presa na janelinha
+      brokenTethers.push({
+        ax: mx, ay: my,
+        cx: c2x, cy: c2y,
+        bx: x2, by: y2,
+        vax: 0.48, vay: -0.45,
+        vcx: 0.32, vcy: -0.18,
+        vbx: 0.18, vby: 0.22,
+        phase: Math.random() * Math.PI * 2 + 1.5,
+        color,
+        bornAt: now,
+        duration
+      });
+    }
+
     // Sincronização em tempo real com Firebase
     const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -848,7 +920,7 @@
       liveNodes = validEntries.map(([id, item], idx) => {
         const old = existingMap.get(id);
         const startX = w * 0.25 + ((idx * 130) % (w * 0.5));
-        const startY = h * 0.42 + Math.sin(idx * 1.3) * 65;
+        const startY = h * 0.38 + Math.sin(idx * 1.3) * 65;
 
         return {
           id,
@@ -868,8 +940,7 @@
         if (current) {
           renderCardContent(current);
         } else {
-          selectedNodeId = null;
-          document.getElementById("starCard").classList.add("hidden");
+          closeStarCard();
         }
       }
     });
@@ -894,6 +965,8 @@
       document.getElementById("cardAvatarBox").style.background = `linear-gradient(135deg, rgba(255,255,255,0.55), ${activeColor})`;
       document.getElementById("cardOrb").style.background = activeColor;
       document.getElementById("cardOrb").style.boxShadow = `0 0 10px ${activeColor}`;
+      document.getElementById("tetherRing").style.background = activeColor;
+      document.getElementById("tetherRing").style.boxShadow = `0 0 12px ${activeColor}`;
       document.getElementById("cardSongLabel").style.color = activeColor;
       document.getElementById("cardName").textContent = node.name;
       document.getElementById("cardTime").textContent = timeAgo(node.createdAt);
@@ -913,11 +986,49 @@
       }
     }
 
+    function getTargetCardCoords(node) {
+      const cardW = starCard.offsetWidth || 395;
+      const cardH = starCard.offsetHeight || 265;
+      const margin = 16;
+
+      // Centraliza horizontalmente perto da estrela, mas travado dentro da tela
+      let targetX = node.x - cardW / 2;
+      targetX = Math.max(margin, Math.min(w - cardW - margin, targetX));
+
+      // Fica pendurado abaixo da estrela; se a estrela estiver muito baixa, sobe acima dela
+      let targetY = node.y + 68;
+      if (targetY + cardH > h - margin) {
+        targetY = Math.max(66, node.y - cardH - 58);
+      }
+
+      return { x: targetX, y: targetY };
+    }
+
     function openStarCard(node, sound = true) {
+      if (selectedNodeId && selectedNodeId !== node.id && lastCardTether) {
+        spawnBrokenCardTether(lastCardTether);
+      }
       selectedNodeId = node.id;
       renderCardContent(node);
-      document.getElementById("starCard").classList.remove("hidden");
+      starCard.classList.remove("hidden");
+
+      const target = getTargetCardCoords(node);
+      cardPos.x = target.x;
+      cardPos.y = target.y;
+      cardPos.initialized = true;
+      starCard.style.transform = `translate3d(${cardPos.x}px, ${cardPos.y}px, 0)`;
+
       if (sound) playChime(783.99);
+    }
+
+    function closeStarCard() {
+      if (lastCardTether) {
+        spawnBrokenCardTether(lastCardTether);
+        lastCardTether = null;
+      }
+      selectedNodeId = null;
+      cardPos.initialized = false;
+      starCard.classList.add("hidden");
     }
 
     // --- Interação de Arrastar e Clicar ---
@@ -1018,6 +1129,7 @@
     // --- Loop Principal ---
     function animate() {
       ctx.clearRect(0, 0, w, h);
+      const perfNow = performance.now();
 
       // 1. Onda XMB do PS3
       drawXMBWaves();
@@ -1034,7 +1146,7 @@
         ctx.fill();
       });
 
-      // 3. Partículas de rompimento/reconexão (corrigido sem raio negativo)
+      // 3. Partículas de rompimento/reconexão
       for (let i = snapParticles.length - 1; i >= 0; i--) {
         const p = snapParticles[i];
         p.x += p.vx;
@@ -1052,9 +1164,59 @@
         ctx.globalAlpha = 1;
       }
 
+      // 4. Cordinhas da janelinha que se romperam e vão se dissolvendo na correnteza por ~11s
+      for (let i = brokenTethers.length - 1; i >= 0; i--) {
+        const bt = brokenTethers[i];
+        const age = perfNow - bt.bornAt;
+        if (age >= bt.duration) {
+          brokenTethers.splice(i, 1);
+          continue;
+        }
+
+        const progress = age / bt.duration;
+        const fade = Math.pow(1 - progress, 1.5);
+        bt.phase += 0.035;
+
+        // Pontas soltas balançam na correnteza e desaceleram suavemente
+        bt.ax += bt.vax + Math.sin(bt.phase) * 0.25;
+        bt.ay += bt.vay + Math.cos(bt.phase * 0.8) * 0.2;
+        bt.cx += bt.vcx + Math.cos(bt.phase) * 0.45;
+        bt.cy += bt.vcy + Math.sin(bt.phase * 1.1) * 0.4;
+        bt.bx += bt.vbx + Math.sin(bt.phase * 1.3) * 0.65;
+        bt.by += bt.vby + Math.cos(bt.phase) * 0.5;
+
+        bt.vax *= 0.992; bt.vay *= 0.992;
+        bt.vcx *= 0.992; bt.vcy *= 0.992;
+        bt.vbx *= 0.992; bt.vby *= 0.992;
+
+        // Halo suave que ajuda o fio a se mesclar ao fundo
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(bt.ax, bt.ay);
+        ctx.quadraticCurveTo(bt.cx, bt.cy, bt.bx, bt.by);
+        ctx.strokeStyle = bt.color;
+        ctx.globalAlpha = fade * 0.3;
+        ctx.lineWidth = 4 + progress * 6;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        // Núcleo fino da cordinha se desfazendo
+        ctx.beginPath();
+        ctx.moveTo(bt.ax, bt.ay);
+        ctx.quadraticCurveTo(bt.cx, bt.cy, bt.bx, bt.by);
+        ctx.strokeStyle = "#ffffff";
+        ctx.globalAlpha = fade * 0.65;
+        ctx.lineWidth = Math.max(0.2, 1.8 * (1 - progress * 0.7));
+        if (progress > 0.35) {
+          ctx.setLineDash([Math.max(1, 8 * (1 - progress)), 2 + progress * 10]);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
       const now = Date.now();
 
-      // 4. Movimento solto na correnteza
+      // 5. Movimento solto das estrelas na correnteza
       liveNodes.forEach((n) => {
         if (n === draggedNode) return;
         n.phase += 0.02;
@@ -1067,7 +1229,7 @@
         if (n.y > h - 130) n.vy = -Math.abs(n.vy) - 0.05;
       });
 
-      // 5. Verifica conexões, rompimentos e reconexões
+      // 6. Verifica conexões, rompimentos e reconexões entre estrelas
       if (liveNodes.length >= 2) {
         liveNodes.forEach((n) => {
           let minDist = Infinity;
@@ -1102,7 +1264,7 @@
         liveNodes[0].disconnected = false;
       }
 
-      // 6. Desenha cordinhas curvas orgânicas entre estrelas próximas
+      // 7. Desenha cordinhas curvas orgânicas entre estrelas próximas
       for (let i = 0; i < liveNodes.length; i++) {
         for (let j = i + 1; j < liveNodes.length; j++) {
           const a = liveNodes[i];
@@ -1133,7 +1295,62 @@
         }
       }
 
-      // 7. Desenha cada estrela com rosto, emoção e patinhas
+      // 8. Atualiza posição da janelinha e desenha a cordinha ligada à estrela ativa
+      if (selectedNodeId) {
+        const sel = liveNodes.find((n) => n.id === selectedNodeId);
+        if (sel) {
+          const target = getTargetCardCoords(sel);
+          if (!cardPos.initialized) {
+            cardPos.x = target.x;
+            cardPos.y = target.y;
+            cardPos.initialized = true;
+          } else {
+            // Segue suavemente a estrela como um balão flutuante
+            cardPos.x += (target.x - cardPos.x) * 0.08;
+            cardPos.y += (target.y - cardPos.y) * 0.08;
+          }
+          starCard.style.transform = `translate3d(${cardPos.x.toFixed(1)}px, ${cardPos.y.toFixed(1)}px, 0)`;
+
+          const cardW = starCard.offsetWidth || 395;
+          const anchorX = cardPos.x + cardW / 2;
+          const anchorY = cardPos.y;
+          const sway = Math.sin(waveTime * 2.4) * 18;
+          const ctrlX = (sel.x + anchorX) / 2 + sway;
+          const ctrlY = (sel.y + anchorY) / 2 + 16;
+          const cordColor = sel.disconnected ? "#94a3b8" : getNodeStyle(sel).color;
+
+          lastCardTether = {
+            x1: sel.x, y1: sel.y,
+            cx: ctrlX, cy: ctrlY,
+            x2: anchorX, y2: anchorY,
+            color: cordColor
+          };
+
+          // Brilho externo da corda da janela
+          ctx.beginPath();
+          ctx.moveTo(sel.x, sel.y);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, anchorX, anchorY);
+          ctx.strokeStyle = cordColor;
+          ctx.globalAlpha = 0.35;
+          ctx.lineWidth = 5;
+          ctx.stroke();
+
+          // Fio luminoso interno
+          const grad = ctx.createLinearGradient(sel.x, sel.y, anchorX, anchorY);
+          grad.addColorStop(0, cordColor);
+          grad.addColorStop(1, "#ffffff");
+          ctx.beginPath();
+          ctx.moveTo(sel.x, sel.y);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, anchorX, anchorY);
+          ctx.strokeStyle = grad;
+          ctx.globalAlpha = 0.88;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      // 9. Desenha cada estrela com rosto, emoção e patinhas
       liveNodes.forEach((n) => {
         const style = getNodeStyle(n);
         const isSelected = selectedNodeId === n.id;
@@ -1222,7 +1439,6 @@
       document.getElementById("publishBtn").style.background = selectedColor;
     }
 
-    // Monta as 24 bolinhas de cor
     PRESET_COLORS.forEach((hex) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -1238,7 +1454,6 @@
       colorGrid.appendChild(btn);
     });
 
-    // Atalhos rápidos de emoji
     document.querySelectorAll(".emoji-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
         inEmoji.value = chip.textContent;
@@ -1271,11 +1486,7 @@
     document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
     document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
     backdrop.addEventListener("click", closeDrawer);
-
-    document.getElementById("closeCardBtn").addEventListener("click", () => {
-      selectedNodeId = null;
-      document.getElementById("starCard").classList.add("hidden");
-    });
+    document.getElementById("closeCardBtn").addEventListener("click", closeStarCard);
 
     document.getElementById("publishBtn").addEventListener("click", async () => {
       const name = inName.value.trim() || "Guará";
@@ -1317,8 +1528,7 @@
       }
       await remove(ref(db, `constellation_stars/${myStarId}`));
       playSnapSad();
-      selectedNodeId = null;
-      document.getElementById("starCard").classList.add("hidden");
+      closeStarCard();
       closeDrawer();
     });
   </script>
