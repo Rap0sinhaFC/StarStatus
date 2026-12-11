@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StarStatus XMB ✦ Constelação Social 24h</title>
+  <title>StarStatus✦ </title>
   <style>
     :root {
       --bg1: #060913;
       --bg2: #181024;
       --accent: #fb923c;
-      --glass: rgba(16, 19, 28, 0.76);
+      --glass: rgba(16, 19, 28, 0.78);
       --border: rgba(255, 255, 255, 0.22);
       --text: #f8fafc;
       --muted: #cbd5e1;
@@ -36,9 +36,7 @@
       cursor: grab;
     }
 
-    canvas#skyCanvas:active {
-      cursor: grabbing;
-    }
+    canvas#skyCanvas:active { cursor: grabbing; }
 
     /* Topo estilo XMB minimalista */
     .topbar {
@@ -51,6 +49,7 @@
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
+      gap: 10px;
     }
 
     .pill-badge {
@@ -75,6 +74,7 @@
       background: #22c55e;
       box-shadow: 0 0 10px #22c55e;
       animation: pulse 2s infinite;
+      flex-shrink: 0;
     }
 
     @keyframes pulse {
@@ -94,19 +94,54 @@
       cursor: pointer;
       box-shadow: 0 4px 20px rgba(251, 146, 60, 0.45);
       transition: transform 0.15s;
+      white-space: nowrap;
     }
 
     .btn-launch:active { transform: scale(0.96); }
 
-    .sky-hint {
+    /* Pílula dinâmica "Você sabia..." no canto inferior esquerdo */
+    .did-you-know {
       position: fixed;
-      bottom: 12px;
-      right: 16px;
-      z-index: 5;
-      font-size: 0.73rem;
-      color: rgba(255, 255, 255, 0.45);
-      pointer-events: none;
-      text-align: right;
+      bottom: 16px;
+      left: 18px;
+      z-index: 8;
+      max-width: 390px;
+      background: rgba(15, 18, 28, 0.68);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px 22px 22px 10px;
+      padding: 9px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.77rem;
+      line-height: 1.38;
+      color: var(--muted);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.2s;
+    }
+
+    .did-you-know:hover {
+      border-color: rgba(251, 146, 60, 0.45);
+    }
+
+    .did-you-know.fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .dyk-icon {
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .dyk-text strong {
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 4px;
     }
 
     /* Cartão XMB + MSN com Comentários */
@@ -121,7 +156,7 @@
       background: var(--glass);
       backdrop-filter: blur(20px) saturate(150%);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       box-shadow: 0 24px 55px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       overflow: hidden;
       transition: opacity 0.25s, transform 0.25s;
@@ -165,7 +200,7 @@
       position: relative;
       width: 54px;
       height: 54px;
-      border-radius: 12px;
+      border-radius: 14px;
       background: linear-gradient(135deg, rgba(255,255,255,0.55), var(--accent));
       padding: 2px;
       flex-shrink: 0;
@@ -174,7 +209,7 @@
     .avatar-inner {
       width: 100%;
       height: 100%;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #141722;
       display: flex;
       align-items: center;
@@ -216,7 +251,7 @@
     .cd-box {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 11px;
+      border-radius: 12px;
       padding: 8px 11px;
       display: flex;
       align-items: center;
@@ -312,63 +347,227 @@
 
     .comment-form button:hover { background: var(--accent); color: #111; }
 
-    /* Modal de Publicação */
-    .modal-backdrop {
+    /* Gaveta Lateral Orgânica de Nova Nota */
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(8px);
+      background: rgba(4, 6, 12, 0.42);
+      backdrop-filter: blur(4px);
+      z-index: 28;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      bottom: 14px;
+      width: 375px;
+      max-width: calc(100vw - 28px);
       z-index: 30;
+      background: linear-gradient(160deg, rgba(22, 26, 38, 0.88), rgba(13, 15, 24, 0.94));
+      backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 32px 20px 20px 32px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: -18px 0 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      overflow-y: auto;
+      transform: translateX(0);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .side-drawer.hidden {
+      transform: translateX(calc(100% + 30px));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .side-drawer::-webkit-scrollbar { width: 4px; }
+    .side-drawer::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .drawer-header h3 {
+      color: var(--text);
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .drawer-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
     }
 
-    .modal-backdrop.hidden { display: none; }
-
-    .modal {
-      width: 360px;
-      max-width: 100%;
-      background: #141722;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 18px;
-      padding: 20px;
+    /* Prévia viva dentro da gaveta */
+    .live-preview {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      padding: 12px 14px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       gap: 12px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
     }
 
-    .modal h3 { color: var(--accent); font-size: 1.05rem; }
+    .preview-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      background: #141722;
+      border: 2px solid #fff;
+      box-shadow: 0 0 18px var(--accent);
+      flex-shrink: 0;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
 
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 0.76rem; color: var(--muted); }
-    .field input, .field select {
+    .preview-info { min-width: 0; flex: 1; }
+    .preview-info strong { display: block; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .preview-info span { display: block; font-size: 0.77rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+    .field input {
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 9px;
-      padding: 9px 11px;
+      border-radius: 13px;
+      padding: 9px 12px;
       color: #fff;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       outline: none;
+      transition: border-color 0.2s;
     }
     .field input:focus { border-color: var(--accent); }
-    .field select option { background: #141722; }
 
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .name-emoji-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 8px;
+    }
 
-    .modal-actions { display: flex; gap: 8px; margin-top: 4px; }
-    .btn-save { flex: 1; background: var(--accent); color: #111; border: none; padding: 10px; border-radius: 10px; font-weight: 700; cursor: pointer; }
-    .btn-cancel { background: rgba(255,255,255,0.08); color: #fff; border: none; padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+    .emoji-input {
+      text-align: center;
+      font-size: 1.25rem !important;
+      padding: 6px !important;
+    }
+
+    .emoji-quick {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .emoji-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 3px 7px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .emoji-chip:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: scale(1.1);
+    }
+
+    /* Grade de 24 Cores */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 7px;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .color-swatch {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .color-swatch:hover { transform: scale(1.15); }
+    .color-swatch.active {
+      border-color: #ffffff;
+      transform: scale(1.18);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+    }
+
+    .drawer-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .btn-save {
+      flex: 1;
+      background: var(--accent);
+      color: #111;
+      border: none;
+      padding: 11px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .btn-save:hover { filter: brightness(1.08); }
+    .btn-save:active { transform: scale(0.97); }
+
     .btn-delete {
-      background: rgba(239, 68, 68, 0.16);
+      background: rgba(239, 68, 68, 0.15);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .did-you-know {
+        top: 62px;
+        bottom: auto;
+        left: 18px;
+        right: 18px;
+        max-width: none;
+      }
     }
   </style>
 </head>
@@ -380,10 +579,16 @@
       <span class="live-dot"></span>
       <span id="starCounter">Conectando à XMB...</span>
     </div>
-    <button class="btn-launch" id="openModalBtn">✦ Lançar minha estrela</button>
+    <button class="btn-launch" id="openDrawerBtn">✦ Lançar minha estrela</button>
   </header>
 
-  <div class="sky-hint">Clique para comentar • Arraste para esticar ou romper as cordinhas 🐾</div>
+  <!-- Pílula dinâmica "Você sabia..." -->
+  <div class="did-you-know" id="dykBox" title="Clique para ver outra curiosidade">
+    <span class="dyk-icon">💡</span>
+    <div class="dyk-text" id="dykText">
+      <strong>Você sabia?</strong> Arraste qualquer estrela para longe até esticar e romper as cordinhas — ela fica tristinha, mas faz festa com patinhas quando reconecta!
+    </div>
+  </div>
 
   <!-- Cartão XMB/MSN da Estrela Selecionada -->
   <section class="star-card hidden" id="starCard">
@@ -393,7 +598,7 @@
     </div>
     <div class="card-body">
       <div class="profile-row">
-        <div class="avatar-box">
+        <div class="avatar-box" id="cardAvatarBox">
           <div class="avatar-inner" id="cardEmoji">🦊</div>
           <span class="status-orb" id="cardOrb"></span>
         </div>
@@ -406,7 +611,7 @@
       <div class="cd-box">
         <div class="cd-disc"></div>
         <div class="track-info">
-          <small>♫ TOCANDO AGORA</small>
+          <small id="cardSongLabel">♫ TOCANDO AGORA</small>
           <strong id="cardSong">Terra - ANAVITÓRIA</strong>
         </div>
       </div>
@@ -423,43 +628,61 @@
     </div>
   </section>
 
-  <!-- Modal de Nova Nota -->
-  <div class="modal-backdrop hidden" id="postModal">
-    <div class="modal">
-      <h3>🌠 Nova Estrela na Correnteza (24h)</h3>
-      <div class="row">
-        <div class="field">
-          <label>Seu Nome / Nick</label>
-          <input type="text" id="inName" placeholder="Ex: Guará" maxlength="20" />
-        </div>
-        <div class="field">
-          <label>Ícone & Cor</label>
-          <select id="inTheme">
-            <option value="amber">🦊 Âmbar Cerrado</option>
-            <option value="aero">💠 Azul XMB</option>
-            <option value="pink">🌸 Rosa Pastel</option>
-            <option value="emerald">🌿 Verde Mata</option>
-          </select>
-        </div>
-      </div>
+  <!-- Gaveta Lateral Orgânica -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="side-drawer hidden" id="postDrawer">
+    <div class="drawer-header">
+      <h3>🌠 Sua Estrela na XMB</h3>
+      <button class="drawer-close" id="closeDrawerBtn">✕</button>
+    </div>
 
-      <div class="field">
-        <label>Sua nota de hoje</label>
-        <input type="text" id="inMood" placeholder="Ex: mexendo na Lander e ouvindo MPB ✨" maxlength="60" />
-      </div>
-
-      <div class="field">
-        <label>Música & Artista</label>
-        <input type="text" id="inSong" placeholder="Ex: Terra - ANAVITÓRIA" maxlength="45" />
-      </div>
-
-      <div class="modal-actions">
-        <button class="btn-delete" id="deleteStarBtn" title="Apagar minha estrela">🗑️</button>
-        <button class="btn-cancel" id="closeModalBtn">Cancelar</button>
-        <button class="btn-save" id="publishBtn">Publicar</button>
+    <!-- Prévia em tempo real -->
+    <div class="live-preview">
+      <div class="preview-orb" id="previewOrb">🦊</div>
+      <div class="preview-info">
+        <strong id="previewName">Guará</strong>
+        <span id="previewMood">Sua notinha aparece flutuando aqui...</span>
       </div>
     </div>
-  </div>
+
+    <div class="field">
+      <label>Emoji & Nome / Nick</label>
+      <div class="name-emoji-row">
+        <input type="text" class="emoji-input" id="inEmoji" value="🦊" maxlength="4" title="Digite ou cole qualquer emoji" />
+        <input type="text" id="inName" placeholder="Ex: Guará" maxlength="20" />
+      </div>
+      <div class="emoji-quick" id="emojiQuick">
+        <button type="button" class="emoji-chip">🦊</button>
+        <button type="button" class="emoji-chip">🐾</button>
+        <button type="button" class="emoji-chip">✨</button>
+        <button type="button" class="emoji-chip">💿</button>
+        <button type="button" class="emoji-chip">🌙</button>
+        <button type="button" class="emoji-chip">🎧</button>
+        <button type="button" class="emoji-chip">🌸</button>
+        <button type="button" class="emoji-chip">🔥</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Cor da Aura (24 tons)</label>
+      <div class="color-grid" id="colorGrid"></div>
+    </div>
+
+    <div class="field">
+      <label>Sua nota de hoje (dura 24h)</label>
+      <input type="text" id="inMood" placeholder="Ex: mexendo na Lander e ouvindo MPB ✨" maxlength="60" />
+    </div>
+
+    <div class="field">
+      <label>Música & Artista</label>
+      <input type="text" id="inSong" placeholder="Ex: Terra - ANAVITÓRIA" maxlength="45" />
+    </div>
+
+    <div class="drawer-actions">
+      <button class="btn-delete" id="deleteStarBtn" title="Apagar minha estrela do céu">🗑️</button>
+      <button class="btn-save" id="publishBtn">✦ Lançar no Céu</button>
+    </div>
+  </aside>
 
   <!-- Firebase SDK -->
   <script type="module">
@@ -480,6 +703,60 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const starsRef = ref(db, "constellation_stars");
+
+    // --- 24 Cores Pré-selecionadas ---
+    const PRESET_COLORS = [
+      "#fb923c", "#f97316", "#f59e0b", "#facc15", "#fde047", "#a3e635",
+      "#4ade80", "#34d399", "#2dd4bf", "#22d3ee", "#38bdf8", "#60a5fa",
+      "#818cf8", "#a78bfa", "#c084fc", "#e879f9", "#f472b6", "#fb7185",
+      "#f87171", "#ef4444", "#d97706", "#ca8a04", "#e2e8f0", "#ffffff"
+    ];
+
+    let selectedColor = PRESET_COLORS[0];
+
+    // Compatibilidade com estrelas antigas que usavam 'theme'
+    const legacyPalette = {
+      amber: { color: "#fb923c", emoji: "🦊" },
+      aero: { color: "#38bdf8", emoji: "💠" },
+      pink: { color: "#f472b6", emoji: "🌸" },
+      emerald: { color: "#34d399", emoji: "🌿" }
+    };
+
+    function getNodeStyle(node) {
+      const legacy = legacyPalette[node.theme] || legacyPalette.amber;
+      return {
+        color: node.color || legacy.color,
+        emoji: node.emoji || legacy.emoji
+      };
+    }
+
+    // --- Curiosidades "Você sabia..." ---
+    const TRIVIA_LIST = [
+      "Arraste qualquer estrela para longe até romper as cordinhas — ela fica tristinha, mas faz festa com patinhas quando reconecta!",
+      "As ondas no fundo são inspiradas na XMB (XrossMediaBar) do PlayStation 3, que mudava de cor conforme a hora e o mês.",
+      "O Lobo-Guará não é um lobo nem uma raposa: ele é o único representante do gênero Chrysocyon e ama fruta-do-conde (lobeira).",
+      "Cada estrela publicada aqui brilha por exatamente 24 horas e depois desaparece sozinha, como os recados nostálgicos do MSN.",
+      "Clique em qualquer estrela flutuando na correnteza para abrir o disco girando e deixar um comentário ao vivo!",
+      "Você pode colar qualquer emoji do seu teclado e escolher entre 24 tons de aura para personalizar sua estrela.",
+      "Na astronomia, uma constelação não significa que as estrelas estão perto no espaço — elas só formam desenhos vistas daqui.",
+      "O som de cristal ao clicar nas estrelas é gerado em tempo real pelo seu navegador usando a Web Audio API, sem arquivos MP3."
+    ];
+
+    let triviaIndex = 0;
+    const dykBox = document.getElementById("dykBox");
+    const dykText = document.getElementById("dykText");
+
+    function rotateTrivia() {
+      dykBox.classList.add("fading");
+      setTimeout(() => {
+        triviaIndex = (triviaIndex + 1) % TRIVIA_LIST.length;
+        dykText.innerHTML = `<strong>Você sabia?</strong> ${TRIVIA_LIST[triviaIndex]}`;
+        dykBox.classList.remove("fading");
+      }, 400);
+    }
+
+    setInterval(rotateTrivia, 9500);
+    dykBox.addEventListener("click", rotateTrivia);
 
     // --- Efeitos Sonoros ---
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -523,13 +800,6 @@
 
     const CONNECT_DIST = 250;
     const BREAK_DIST = 285;
-
-    const palette = {
-      amber: { color: "#fb923c", emoji: "🦊" },
-      aero: { color: "#38bdf8", emoji: "💠" },
-      pink: { color: "#f472b6", emoji: "🌸" },
-      emerald: { color: "#34d399", emoji: "🌿" }
-    };
 
     function resize() {
       w = canvas.width = window.innerWidth;
@@ -577,7 +847,6 @@
 
       liveNodes = validEntries.map(([id, item], idx) => {
         const old = existingMap.get(id);
-        // Posiciona inicialmente perto do centro em onda suave para já nascerem conectadas
         const startX = w * 0.25 + ((idx * 130) % (w * 0.5));
         const startY = h * 0.42 + Math.sin(idx * 1.3) * 65;
 
@@ -619,11 +888,13 @@
     }
 
     function renderCardContent(node) {
-      const style = palette[node.theme] || palette.amber;
+      const style = getNodeStyle(node);
       const activeColor = node.disconnected ? "#64748b" : style.color;
       document.getElementById("cardEmoji").textContent = node.disconnected ? "😿" : style.emoji;
+      document.getElementById("cardAvatarBox").style.background = `linear-gradient(135deg, rgba(255,255,255,0.55), ${activeColor})`;
       document.getElementById("cardOrb").style.background = activeColor;
       document.getElementById("cardOrb").style.boxShadow = `0 0 10px ${activeColor}`;
+      document.getElementById("cardSongLabel").style.color = activeColor;
       document.getElementById("cardName").textContent = node.name;
       document.getElementById("cardTime").textContent = timeAgo(node.createdAt);
       document.getElementById("cardMood").textContent = node.mood;
@@ -636,7 +907,7 @@
       } else {
         listEl.innerHTML = comments
           .sort((a, b) => a.createdAt - b.createdAt)
-          .map((c) => `<div class="comment-item"><strong>${escapeHtml(c.author)}:</strong>${escapeHtml(c.text)}</div>`)
+          .map((c) => `<div class="comment-item"><strong style="color:${activeColor}">${escapeHtml(c.author)}:</strong>${escapeHtml(c.text)}</div>`)
           .join("");
         listEl.scrollTop = listEl.scrollHeight;
       }
@@ -685,11 +956,9 @@
       const pos = e.changedTouches ? { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY } : { x: e.clientX, y: e.clientY };
       const moved = Math.hypot(pos.x - pointerDownPos.x, pos.y - pointerDownPos.y);
 
-      // Se foi só um clique rápido (não arrastou longe), abre o cartão e comentários
       if (moved < 8) {
         openStarCard(draggedNode, true);
       } else {
-        // Devolve um impulso suave na correnteza
         draggedNode.vx = 0.35;
       }
       draggedNode = null;
@@ -731,7 +1000,6 @@
         ctx.fillStyle = grad;
         ctx.fill();
 
-        // Linha brilhante na borda superior da seda XMB
         ctx.beginPath();
         for (let x = 0; x <= w; x += 18) {
           const y =
@@ -766,31 +1034,33 @@
         ctx.fill();
       });
 
-      // 3. Partículas de rompimento/reconexão
+      // 3. Partículas de rompimento/reconexão (corrigido sem raio negativo)
       for (let i = snapParticles.length - 1; i >= 0; i--) {
         const p = snapParticles[i];
         p.x += p.vx;
         p.y += p.vy;
         p.life -= 0.025;
+        if (p.life <= 0) {
+          snapParticles.splice(i, 1);
+          continue;
+        }
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.5 * p.life, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, Math.max(0.1, 2.5 * p.life), 0, Math.PI * 2);
         ctx.fillStyle = p.color;
-        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.globalAlpha = p.life;
         ctx.fill();
         ctx.globalAlpha = 1;
-        if (p.life <= 0) snapParticles.splice(i, 1);
       }
 
       const now = Date.now();
 
-      // 4. Movimento solto na correnteza (não em linha reta!)
+      // 4. Movimento solto na correnteza
       liveNodes.forEach((n) => {
         if (n === draggedNode) return;
         n.phase += 0.02;
         n.x += n.vx;
         n.y += Math.sin(n.phase) * 0.45 + n.vy;
 
-        // Dá a volta suavemente na tela como uma correnteza contínua
         if (n.x > w + 55) n.x = -55;
         if (n.x < -55) n.x = w + 55;
         if (n.y < 85) n.vy = Math.abs(n.vy) + 0.05;
@@ -807,23 +1077,19 @@
             if (d < minDist) minDist = d;
           });
 
-          // Rompeu todas as cordinhas!
           if (!n.disconnected && minDist > BREAK_DIST) {
             n.disconnected = true;
             n.happyUntil = 0;
             spawnParticles(n.x, n.y, "#94a3b8", 16);
             playSnapSad();
             if (selectedNodeId === n.id) renderCardContent(n);
-          }
-          // Reconectou com a galera!
-          else if (n.disconnected && minDist <= CONNECT_DIST) {
+          } else if (n.disconnected && minDist <= CONNECT_DIST) {
             n.disconnected = false;
             n.happyUntil = now + 5000;
-            const style = palette[n.theme] || palette.amber;
+            const style = getNodeStyle(n);
             spawnParticles(n.x, n.y, style.color, 20);
             playHappyChord();
 
-            // As outras estrelas também ficam felizes!
             liveNodes.forEach((other) => {
               if (!other.disconnected) {
                 other.happyUntil = now + 5000;
@@ -850,8 +1116,8 @@
             const midY = (a.y + b.y) / 2 + Math.sin(waveTime * 2 + i) * (18 * tension);
 
             const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-            grad.addColorStop(0, (palette[a.theme] || palette.amber).color);
-            grad.addColorStop(1, (palette[b.theme] || palette.amber).color);
+            grad.addColorStop(0, getNodeStyle(a).color);
+            grad.addColorStop(1, getNodeStyle(b).color);
 
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -859,7 +1125,7 @@
             ctx.strokeStyle = grad;
             ctx.globalAlpha = 0.25 + tension * 0.65;
             ctx.lineWidth = dist > CONNECT_DIST ? 1.1 : 2.1;
-            if (dist > CONNECT_DIST) ctx.setLineDash([5, 5]); // Cordinha esticando antes de romper!
+            if (dist > CONNECT_DIST) ctx.setLineDash([5, 5]);
             ctx.stroke();
             ctx.setLineDash([]);
             ctx.globalAlpha = 1;
@@ -869,12 +1135,11 @@
 
       // 7. Desenha cada estrela com rosto, emoção e patinhas
       liveNodes.forEach((n) => {
-        const style = palette[n.theme] || palette.amber;
+        const style = getNodeStyle(n);
         const isSelected = selectedNodeId === n.id;
         const isHappy = !n.disconnected && now < n.happyUntil;
         const coreColor = n.disconnected ? "#64748b" : style.color;
 
-        // Aura externa
         const radiusGlow = isSelected || isHappy ? 38 : 26;
         const glow = ctx.createRadialGradient(n.x, n.y, 4, n.x, n.y, radiusGlow);
         glow.addColorStop(0, coreColor);
@@ -884,7 +1149,6 @@
         ctx.fillStyle = glow;
         ctx.fill();
 
-        // Núcleo da estrela
         ctx.beginPath();
         ctx.arc(n.x, n.y, isSelected ? 12 : 10, 0, Math.PI * 2);
         ctx.fillStyle = n.disconnected ? "#334155" : "#141722";
@@ -893,7 +1157,6 @@
         ctx.strokeStyle = n.disconnected ? "#94a3b8" : "#ffffff";
         ctx.stroke();
 
-        // Rostinho expressivo acima/dentro conforme estado
         ctx.textAlign = "center";
         if (n.disconnected) {
           ctx.font = "700 12px Segoe UI, sans-serif";
@@ -905,12 +1168,10 @@
           ctx.fillText("ฅ^•ﻌ•^ฅ 🐾", n.x, n.y - 29);
         }
 
-        // Nome + Ícone
         ctx.font = "600 12px Segoe UI, sans-serif";
         ctx.fillStyle = n.disconnected ? "#94a3b8" : "#ffffff";
         ctx.fillText(`${n.disconnected ? "💧" : style.emoji} ${n.name}`, n.x, n.y - 15);
 
-        // Nota resumida embaixo
         ctx.font = "400 11px Segoe UI, sans-serif";
         ctx.fillStyle = n.disconnected ? "rgba(148,163,184,0.8)" : "rgba(255,255,255,0.82)";
         const shortMood = n.mood.length > 26 ? n.mood.slice(0, 26) + "..." : n.mood;
@@ -939,28 +1200,94 @@
       playChime(987.77, "sine", 0.5);
     });
 
-    // --- Modal de Nova Nota e Remoção ---
-    const modal = document.getElementById("postModal");
-    document.getElementById("openModalBtn").addEventListener("click", () => {
-      document.getElementById("inName").value = localStorage.getItem("star_name") || "";
-      modal.classList.remove("hidden");
+    // --- Controles da Gaveta Lateral, Paleta de 24 Cores e Prévia ---
+    const drawer = document.getElementById("postDrawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    const colorGrid = document.getElementById("colorGrid");
+    const inEmoji = document.getElementById("inEmoji");
+    const inName = document.getElementById("inName");
+    const inMood = document.getElementById("inMood");
+    const inSong = document.getElementById("inSong");
+
+    function updateDrawerPreview() {
+      const emoji = inEmoji.value.trim() || "✨";
+      const name = inName.value.trim() || "Guará";
+      const mood = inMood.value.trim() || "Sua notinha aparece flutuando aqui...";
+      const previewOrb = document.getElementById("previewOrb");
+      previewOrb.textContent = emoji;
+      previewOrb.style.boxShadow = `0 0 18px ${selectedColor}`;
+      previewOrb.style.borderColor = selectedColor;
+      document.getElementById("previewName").textContent = `${emoji} ${name}`;
+      document.getElementById("previewMood").textContent = mood;
+      document.getElementById("publishBtn").style.background = selectedColor;
+    }
+
+    // Monta as 24 bolinhas de cor
+    PRESET_COLORS.forEach((hex) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "color-swatch" + (hex === selectedColor ? " active" : "");
+      btn.style.background = hex;
+      btn.title = hex;
+      btn.addEventListener("click", () => {
+        selectedColor = hex;
+        document.querySelectorAll(".color-swatch").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        updateDrawerPreview();
+      });
+      colorGrid.appendChild(btn);
     });
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
+    // Atalhos rápidos de emoji
+    document.querySelectorAll(".emoji-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        inEmoji.value = chip.textContent;
+        updateDrawerPreview();
+      });
+    });
+
+    [inEmoji, inName, inMood].forEach((el) => el.addEventListener("input", updateDrawerPreview));
+
+    function openDrawer() {
+      inName.value = localStorage.getItem("star_name") || "";
+      inEmoji.value = localStorage.getItem("star_emoji") || "🦊";
+      const savedColor = localStorage.getItem("star_color");
+      if (savedColor && PRESET_COLORS.includes(savedColor)) {
+        selectedColor = savedColor;
+        document.querySelectorAll(".color-swatch").forEach((s) => {
+          s.classList.toggle("active", s.title === savedColor);
+        });
+      }
+      updateDrawerPreview();
+      drawer.classList.remove("hidden");
+      backdrop.classList.remove("hidden");
+    }
+
+    function closeDrawer() {
+      drawer.classList.add("hidden");
+      backdrop.classList.add("hidden");
+    }
+
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+
     document.getElementById("closeCardBtn").addEventListener("click", () => {
       selectedNodeId = null;
       document.getElementById("starCard").classList.add("hidden");
     });
 
     document.getElementById("publishBtn").addEventListener("click", async () => {
-      const name = document.getElementById("inName").value.trim() || "Guará";
-      const mood = document.getElementById("inMood").value.trim();
-      const song = document.getElementById("inSong").value.trim();
-      const theme = document.getElementById("inTheme").value;
+      const name = inName.value.trim() || "Guará";
+      const emoji = inEmoji.value.trim() || "✨";
+      const mood = inMood.value.trim();
+      const song = inSong.value.trim();
 
       if (!mood) return alert("Escreve uma notinha curta primeiro!");
 
       localStorage.setItem("star_name", name);
+      localStorage.setItem("star_emoji", emoji);
+      localStorage.setItem("star_color", selectedColor);
 
       let myStarId = localStorage.getItem("star_device_id");
       if (!myStarId) {
@@ -970,28 +1297,29 @@
 
       await set(ref(db, `constellation_stars/${myStarId}`), {
         name,
+        emoji,
+        color: selectedColor,
         mood,
         song,
-        theme,
         createdAt: Date.now()
       });
 
       playHappyChord();
-      modal.classList.add("hidden");
-      document.getElementById("inMood").value = "";
+      closeDrawer();
+      inMood.value = "";
     });
 
     document.getElementById("deleteStarBtn").addEventListener("click", async () => {
       const myStarId = localStorage.getItem("star_device_id");
       if (!myStarId) {
-        modal.classList.add("hidden");
+        closeDrawer();
         return;
       }
       await remove(ref(db, `constellation_stars/${myStarId}`));
       playSnapSad();
       selectedNodeId = null;
       document.getElementById("starCard").classList.add("hidden");
-      modal.classList.add("hidden");
+      closeDrawer();
     });
   </script>
 </body>
