@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StarStatus Live ✦ Constelação Social 24h</title>
+  <title>StarStatus XMB ✦ Constelação Social 24h</title>
   <style>
     :root {
-      --bg1: #07080d;
-      --bg2: #1f1209;
+      --bg1: #060913;
+      --bg2: #181024;
       --accent: #fb923c;
-      --star: #fde68a;
-      --glass: rgba(20, 17, 15, 0.72);
-      --border: rgba(251, 146, 60, 0.4);
+      --glass: rgba(16, 19, 28, 0.76);
+      --border: rgba(255, 255, 255, 0.22);
       --text: #f8fafc;
       --muted: #cbd5e1;
     }
@@ -23,8 +22,9 @@
       color: var(--text);
       height: 100vh;
       overflow: hidden;
-      background: radial-gradient(circle at 25% 25%, var(--bg2), var(--bg1) 75%);
+      background: linear-gradient(135deg, #050811 0%, #111827 45%, #1e1318 100%);
       user-select: none;
+      touch-action: none;
     }
 
     canvas#skyCanvas {
@@ -33,10 +33,14 @@
       width: 100%;
       height: 100%;
       z-index: 1;
-      cursor: crosshair;
+      cursor: grab;
     }
 
-    /* Topo discreto com contador ao vivo */
+    canvas#skyCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Topo estilo XMB minimalista */
     .topbar {
       position: fixed;
       top: 16px;
@@ -51,16 +55,17 @@
 
     .pill-badge {
       pointer-events: auto;
-      background: rgba(15, 17, 23, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 8px 14px;
+      background: rgba(15, 18, 28, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 0.82rem;
       display: flex;
       align-items: center;
       gap: 8px;
       color: var(--text);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     }
 
     .live-dot {
@@ -68,7 +73,7 @@
       height: 8px;
       border-radius: 50%;
       background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
+      box-shadow: 0 0 10px #22c55e;
       animation: pulse 2s infinite;
     }
 
@@ -79,15 +84,15 @@
 
     .btn-launch {
       pointer-events: auto;
-      background: var(--accent);
+      background: linear-gradient(135deg, #fb923c, #f97316);
       color: #111;
-      border: none;
-      padding: 9px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 9px 17px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.84rem;
       cursor: pointer;
-      box-shadow: 0 4px 20px rgba(251, 146, 60, 0.4);
+      box-shadow: 0 4px 20px rgba(251, 146, 60, 0.45);
       transition: transform 0.15s;
     }
 
@@ -98,25 +103,26 @@
       bottom: 12px;
       right: 16px;
       z-index: 5;
-      font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.38);
+      font-size: 0.73rem;
+      color: rgba(255, 255, 255, 0.45);
       pointer-events: none;
+      text-align: right;
     }
 
-    /* Cartão MSN Flutuante da Estrela Selecionada */
+    /* Cartão XMB + MSN com Comentários */
     .star-card {
       position: fixed;
-      bottom: 24px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 15;
-      width: 410px;
-      max-width: 92vw;
+      width: 420px;
+      max-width: 93vw;
       background: var(--glass);
-      backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(20px) saturate(150%);
       border: 1px solid var(--border);
       border-radius: 18px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       overflow: hidden;
       transition: opacity 0.25s, transform 0.25s;
     }
@@ -124,17 +130,17 @@
     .star-card.hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translate(-50%, 18px);
+      transform: translate(-50%, 20px);
     }
 
     .window-bar {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02));
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02));
       padding: 8px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -143,24 +149,24 @@
       border: none;
       color: var(--muted);
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
 
-    .card-body { padding: 16px; }
+    .card-body { padding: 14px 16px; }
 
     .profile-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .avatar-box {
       position: relative;
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.5), var(--accent));
+      background: linear-gradient(135deg, rgba(255,255,255,0.55), var(--accent));
       padding: 2px;
       flex-shrink: 0;
     }
@@ -169,55 +175,58 @@
       width: 100%;
       height: 100%;
       border-radius: 10px;
-      background: #181512;
+      background: #141722;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.7rem;
+      font-size: 1.65rem;
     }
 
     .status-orb {
       position: absolute;
       bottom: -2px;
       right: -2px;
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       border: 2px solid #121318;
       background: #22c55e;
     }
 
+    .user-meta { flex: 1; min-width: 0; }
     .user-meta h2 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .time-ago { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+    .time-ago { font-size: 0.71rem; color: var(--muted); font-weight: 400; }
 
     .mood-bubble {
       margin-top: 4px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       background: rgba(255, 255, 255, 0.08);
       padding: 6px 10px;
       border-radius: 10px;
       line-height: 1.35;
+      word-break: break-word;
     }
 
     .cd-box {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 11px;
-      padding: 9px 12px;
+      padding: 8px 11px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
+      margin-bottom: 12px;
     }
 
     .cd-disc {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: conic-gradient(#e2e8f0, #fde68a, #38bdf8, #f472b6, #e2e8f0);
       display: flex;
@@ -229,8 +238,8 @@
 
     .cd-disc::after {
       content: "";
-      width: 12px;
-      height: 12px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: #14161c;
     }
@@ -238,10 +247,72 @@
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .track-info { overflow: hidden; }
-    .track-info small { color: var(--accent); font-size: 0.68rem; font-weight: 700; display: block; }
-    .track-info strong { font-size: 0.88rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-info small { color: var(--accent); font-size: 0.65rem; font-weight: 700; display: block; }
+    .track-info strong { font-size: 0.84rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Modal para Postar ou Apagar Nota */
+    /* Seção de Comentários */
+    .comments-section {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 10px;
+    }
+
+    .comments-list {
+      max-height: 92px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+      padding-right: 4px;
+    }
+
+    .comments-list::-webkit-scrollbar { width: 4px; }
+    .comments-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
+
+    .comment-item {
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 5px 9px;
+      border-radius: 8px;
+      line-height: 1.3;
+    }
+
+    .comment-item strong { color: var(--accent); margin-right: 4px; }
+    .no-comments { font-size: 0.75rem; color: rgba(255, 255, 255, 0.42); font-style: italic; }
+
+    .comment-form {
+      display: flex;
+      gap: 6px;
+    }
+
+    .comment-form input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 9px;
+      padding: 7px 10px;
+      color: #fff;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .comment-form input:focus { border-color: var(--accent); }
+
+    .comment-form button {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 9px;
+      padding: 0 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .comment-form button:hover { background: var(--accent); color: #111; }
+
+    /* Modal de Publicação */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -259,14 +330,14 @@
     .modal {
       width: 360px;
       max-width: 100%;
-      background: #141720;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #141722;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 18px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
     }
 
     .modal h3 { color: var(--accent); font-size: 1.05rem; }
@@ -283,7 +354,7 @@
       outline: none;
     }
     .field input:focus { border-color: var(--accent); }
-    .field select option { background: #141720; }
+    .field select option { background: #141722; }
 
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
@@ -298,9 +369,7 @@
       border-radius: 10px;
       cursor: pointer;
       font-size: 0.9rem;
-      transition: background 0.15s;
     }
-    .btn-delete:hover { background: rgba(239, 68, 68, 0.28); }
   </style>
 </head>
 <body>
@@ -309,17 +378,17 @@
   <header class="topbar">
     <div class="pill-badge">
       <span class="live-dot"></span>
-      <span id="starCounter">Conectando ao céu...</span>
+      <span id="starCounter">Conectando à XMB...</span>
     </div>
     <button class="btn-launch" id="openModalBtn">✦ Lançar minha estrela</button>
   </header>
 
-  <div class="sky-hint">Clique no céu para estrela cadente 🌠</div>
+  <div class="sky-hint">Clique para comentar • Arraste para esticar ou romper as cordinhas 🐾</div>
 
-  <!-- Cartão MSN da Estrela Clicada -->
+  <!-- Cartão XMB/MSN da Estrela Selecionada -->
   <section class="star-card hidden" id="starCard">
     <div class="window-bar">
-      <span>StarStatus • Nota ativa por 24h</span>
+      <span>StarStatus XMB • Ativa por 24h</span>
       <button class="close-card" id="closeCardBtn">✕</button>
     </div>
     <div class="card-body">
@@ -333,6 +402,7 @@
           <div class="mood-bubble" id="cardMood">...</div>
         </div>
       </div>
+
       <div class="cd-box">
         <div class="cd-disc"></div>
         <div class="track-info">
@@ -340,13 +410,23 @@
           <strong id="cardSong">Terra - ANAVITÓRIA</strong>
         </div>
       </div>
+
+      <div class="comments-section">
+        <div class="comments-list" id="commentsList">
+          <span class="no-comments">Nenhum comentário ainda. Seja o primeiro!</span>
+        </div>
+        <form class="comment-form" id="commentForm">
+          <input type="text" id="commentInput" placeholder="Comentar nesta estrela..." maxlength="80" autocomplete="off" />
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
     </div>
   </section>
 
   <!-- Modal de Nova Nota -->
   <div class="modal-backdrop hidden" id="postModal">
     <div class="modal">
-      <h3>🌠 Nova Estrela no Céu (24h)</h3>
+      <h3>🌠 Nova Estrela na Correnteza (24h)</h3>
       <div class="row">
         <div class="field">
           <label>Seu Nome / Nick</label>
@@ -356,7 +436,7 @@
           <label>Ícone & Cor</label>
           <select id="inTheme">
             <option value="amber">🦊 Âmbar Cerrado</option>
-            <option value="aero">💠 Azul Aero</option>
+            <option value="aero">💠 Azul XMB</option>
             <option value="pink">🌸 Rosa Pastel</option>
             <option value="emerald">🌿 Verde Mata</option>
           </select>
@@ -364,7 +444,7 @@
       </div>
 
       <div class="field">
-        <label>Sua nota de hoje (aparece flutuando no céu)</label>
+        <label>Sua nota de hoje</label>
         <input type="text" id="inMood" placeholder="Ex: mexendo na Lander e ouvindo MPB ✨" maxlength="60" />
       </div>
 
@@ -374,7 +454,7 @@
       </div>
 
       <div class="modal-actions">
-        <button class="btn-delete" id="deleteStarBtn" title="Apagar minha estrela do céu">🗑️</button>
+        <button class="btn-delete" id="deleteStarBtn" title="Apagar minha estrela">🗑️</button>
         <button class="btn-cancel" id="closeModalBtn">Cancelar</button>
         <button class="btn-save" id="publishBtn">Publicar</button>
       </div>
@@ -384,7 +464,7 @@
   <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, onValue, set, remove, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCkhFbXFY2vHoFR3WxnED4FKRz9uRxx1oB",
@@ -401,32 +481,48 @@
     const db = getDatabase(app);
     const starsRef = ref(db, "constellation_stars");
 
-    // --- Áudio suave ---
+    // --- Efeitos Sonoros ---
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playChime(freq = 659.25) {
+    function playChime(freq = 659.25, type = "sine", duration = 0.9) {
       if (audioCtx.state === "suspended") audioCtx.resume();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = "sine";
+      osc.type = type;
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+      gain.gain.setValueAtTime(0.055, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
-      osc.stop(audioCtx.currentTime + 1.1);
+      osc.stop(audioCtx.currentTime + duration);
     }
 
-    // --- Canvas e Efeitos Atmosféricos ---
+    function playHappyChord() {
+      playChime(523.25, "sine", 0.7);
+      setTimeout(() => playChime(659.25, "sine", 0.7), 80);
+      setTimeout(() => playChime(783.99, "sine", 0.9), 160);
+    }
+
+    function playSnapSad() {
+      playChime(320, "triangle", 0.45);
+      setTimeout(() => playChime(240, "triangle", 0.6), 90);
+    }
+
+    // --- Canvas XMB + Física de Cordinhas ---
     const canvas = document.getElementById("skyCanvas");
     const ctx = canvas.getContext("2d");
     let w, h;
-    let bgStars = [];
-    let nebulas = [];
-    let shootingStars = [];
+    let sparkles = [];
+    let snapParticles = [];
     let liveNodes = [];
-    let selectedNode = null;
-    const mouse = { x: -999, y: -999 };
+    let selectedNodeId = null;
+    let draggedNode = null;
+    let dragOffset = { x: 0, y: 0 };
+    let pointerDownPos = { x: 0, y: 0 };
+    let waveTime = 0;
+
+    const CONNECT_DIST = 250;
+    const BREAK_DIST = 285;
 
     const palette = {
       amber: { color: "#fb923c", emoji: "🦊" },
@@ -438,43 +534,33 @@
     function resize() {
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
-
-      // Estrelas de fundo com brilho pulsante
-      bgStars = Array.from({ length: 110 }, () => ({
+      sparkles = Array.from({ length: 75 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 1.6 + 0.4,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.015 + Math.random() * 0.025
+        r: Math.random() * 1.8 + 0.5,
+        vx: 0.25 + Math.random() * 0.45,
+        phase: Math.random() * Math.PI * 2
       }));
-
-      // Nebulosas suaves flutuantes
-      nebulas = [
-        { x: w * 0.25, y: h * 0.3, r: Math.max(w, h) * 0.32, color: "rgba(251, 146, 60, 0.06)", vx: 0.12, vy: 0.08 },
-        { x: w * 0.78, y: h * 0.65, r: Math.max(w, h) * 0.35, color: "rgba(56, 189, 248, 0.05)", vx: -0.1, vy: -0.07 },
-        { x: w * 0.55, y: h * 0.2, r: Math.max(w, h) * 0.28, color: "rgba(244, 114, 182, 0.04)", vx: -0.08, vy: 0.1 }
-      ];
     }
     window.addEventListener("resize", resize);
     resize();
 
-    function spawnShootingStar(x = Math.random() * w * 0.75, y = Math.random() * h * 0.35, silent = false) {
-      shootingStars.push({
-        x,
-        y,
-        vx: 8 + Math.random() * 5,
-        vy: 4.5 + Math.random() * 3,
-        life: 1
-      });
-      if (!silent) playChime(880);
+    function spawnParticles(x, y, color, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 1.5 + Math.random() * 3;
+        snapParticles.push({
+          x,
+          y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          color,
+          life: 1
+        });
+      }
     }
 
-    // Estrela cadente automática ocasional a cada ~14s
-    setInterval(() => {
-      if (document.visibilityState === "visible") spawnShootingStar(undefined, undefined, true);
-    }, 14000);
-
-    // Escuta em tempo real as notas das últimas 24 horas
+    // Sincronização em tempo real com Firebase
     const DAY_MS = 24 * 60 * 60 * 1000;
 
     onValue(starsRef, (snapshot) => {
@@ -484,30 +570,38 @@
 
       document.getElementById("starCounter").textContent =
         validEntries.length === 1
-          ? "1 estrela brilhando hoje"
-          : `${validEntries.length} estrelas conectadas hoje`;
+          ? "1 estrela na correnteza XMB"
+          : `${validEntries.length} estrelas conectadas na XMB`;
 
       const existingMap = new Map(liveNodes.map((n) => [n.id, n]));
 
-      liveNodes = validEntries.map(([id, item]) => {
+      liveNodes = validEntries.map(([id, item], idx) => {
         const old = existingMap.get(id);
+        // Posiciona inicialmente perto do centro em onda suave para já nascerem conectadas
+        const startX = w * 0.25 + ((idx * 130) % (w * 0.5));
+        const startY = h * 0.42 + Math.sin(idx * 1.3) * 65;
+
         return {
           id,
           ...item,
-          x: old ? old.x : (item.rx || Math.random() * 0.7 + 0.15) * w,
-          y: old ? old.y : (item.ry || Math.random() * 0.65 + 0.18) * h,
-          vx: old ? old.vx : (Math.random() - 0.5) * 0.35,
-          vy: old ? old.vy : (Math.random() - 0.5) * 0.35
+          x: old ? old.x : startX,
+          y: old ? old.y : startY,
+          vx: old ? old.vx : 0.35,
+          vy: old ? old.vy : (Math.random() - 0.5) * 0.25,
+          phase: old ? old.phase : idx * 1.1,
+          disconnected: old ? old.disconnected : false,
+          happyUntil: old ? old.happyUntil : 0
         };
       });
 
-      if (selectedNode && !liveNodes.some((n) => n.id === selectedNode.id)) {
-        selectedNode = null;
-        document.getElementById("starCard").classList.add("hidden");
-      }
-
-      if (liveNodes.length > 0 && !selectedNode) {
-        openStarCard(liveNodes[liveNodes.length - 1], false);
+      if (selectedNodeId) {
+        const current = liveNodes.find((n) => n.id === selectedNodeId);
+        if (current) {
+          renderCardContent(current);
+        } else {
+          selectedNodeId = null;
+          document.getElementById("starCard").classList.add("hidden");
+        }
       }
     });
 
@@ -518,155 +612,334 @@
       return `• há ${Math.floor(mins / 60)}h`;
     }
 
-    function openStarCard(node, sound = true) {
-      selectedNode = node;
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderCardContent(node) {
       const style = palette[node.theme] || palette.amber;
-      document.getElementById("cardEmoji").textContent = style.emoji;
-      document.getElementById("cardOrb").style.background = style.color;
-      document.getElementById("cardOrb").style.boxShadow = `0 0 10px ${style.color}`;
+      const activeColor = node.disconnected ? "#64748b" : style.color;
+      document.getElementById("cardEmoji").textContent = node.disconnected ? "😿" : style.emoji;
+      document.getElementById("cardOrb").style.background = activeColor;
+      document.getElementById("cardOrb").style.boxShadow = `0 0 10px ${activeColor}`;
       document.getElementById("cardName").textContent = node.name;
       document.getElementById("cardTime").textContent = timeAgo(node.createdAt);
       document.getElementById("cardMood").textContent = node.mood;
       document.getElementById("cardSong").textContent = node.song || "Sem música";
+
+      const listEl = document.getElementById("commentsList");
+      const comments = node.comments ? Object.values(node.comments) : [];
+      if (comments.length === 0) {
+        listEl.innerHTML = `<span class="no-comments">Nenhum comentário ainda. Deixe um recado!</span>`;
+      } else {
+        listEl.innerHTML = comments
+          .sort((a, b) => a.createdAt - b.createdAt)
+          .map((c) => `<div class="comment-item"><strong>${escapeHtml(c.author)}:</strong>${escapeHtml(c.text)}</div>`)
+          .join("");
+        listEl.scrollTop = listEl.scrollHeight;
+      }
+    }
+
+    function openStarCard(node, sound = true) {
+      selectedNodeId = node.id;
+      renderCardContent(node);
       document.getElementById("starCard").classList.remove("hidden");
       if (sound) playChime(783.99);
     }
 
-    window.addEventListener("mousemove", (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
+    // --- Interação de Arrastar e Clicar ---
+    function getPointerPos(e) {
+      if (e.touches && e.touches.length > 0) {
+        return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+      return { x: e.clientX, y: e.clientY };
+    }
 
-    canvas.addEventListener("click", (e) => {
-      for (const node of liveNodes) {
-        if (Math.hypot(e.clientX - node.x, e.clientY - node.y) < 34) {
-          openStarCard(node, true);
-          return;
+    function onPointerDown(e) {
+      const pos = getPointerPos(e);
+      pointerDownPos = pos;
+      for (let i = liveNodes.length - 1; i >= 0; i--) {
+        const n = liveNodes[i];
+        if (Math.hypot(pos.x - n.x, pos.y - n.y) < 38) {
+          draggedNode = n;
+          dragOffset.x = pos.x - n.x;
+          dragOffset.y = pos.y - n.y;
+          break;
         }
       }
-      // Se clicou no espaço vazio, lança estrela cadente
-      spawnShootingStar(e.clientX, e.clientY, false);
-    });
+    }
 
+    function onPointerMove(e) {
+      if (!draggedNode) return;
+      const pos = getPointerPos(e);
+      draggedNode.x = Math.max(45, Math.min(w - 45, pos.x - dragOffset.x));
+      draggedNode.y = Math.max(70, Math.min(h - 90, pos.y - dragOffset.y));
+      draggedNode.vx = 0;
+      draggedNode.vy = 0;
+    }
+
+    function onPointerUp(e) {
+      if (!draggedNode) return;
+      const pos = e.changedTouches ? { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY } : { x: e.clientX, y: e.clientY };
+      const moved = Math.hypot(pos.x - pointerDownPos.x, pos.y - pointerDownPos.y);
+
+      // Se foi só um clique rápido (não arrastou longe), abre o cartão e comentários
+      if (moved < 8) {
+        openStarCard(draggedNode, true);
+      } else {
+        // Devolve um impulso suave na correnteza
+        draggedNode.vx = 0.35;
+      }
+      draggedNode = null;
+    }
+
+    canvas.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("mousemove", onPointerMove);
+    window.addEventListener("mouseup", onPointerUp);
+
+    canvas.addEventListener("touchstart", onPointerDown, { passive: true });
+    window.addEventListener("touchmove", onPointerMove, { passive: true });
+    window.addEventListener("touchend", onPointerUp);
+
+    // --- Desenho da Onda XMB do PS3 ---
+    function drawXMBWaves() {
+      waveTime += 0.012;
+      const ribbons = [
+        { amp: 48, freq: 0.0032, speed: 1.0, yOff: 0.48, alpha: 0.16, color: "rgba(251, 146, 60, 0.25)" },
+        { amp: 65, freq: 0.0024, speed: -0.7, yOff: 0.54, alpha: 0.14, color: "rgba(56, 189, 248, 0.22)" },
+        { amp: 36, freq: 0.0041, speed: 1.3, yOff: 0.43, alpha: 0.12, color: "rgba(255, 255, 255, 0.2)" }
+      ];
+
+      ribbons.forEach((r) => {
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 18) {
+          const y =
+            h * r.yOff +
+            Math.sin(x * r.freq + waveTime * r.speed) * r.amp +
+            Math.cos(x * r.freq * 0.5 - waveTime * 0.6) * (r.amp * 0.45);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, h * 0.3, 0, h);
+        grad.addColorStop(0, r.color);
+        grad.addColorStop(1, "transparent");
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Linha brilhante na borda superior da seda XMB
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 18) {
+          const y =
+            h * r.yOff +
+            Math.sin(x * r.freq + waveTime * r.speed) * r.amp +
+            Math.cos(x * r.freq * 0.5 - waveTime * 0.6) * (r.amp * 0.45);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(255, 255, 255, ${r.alpha})`;
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+      });
+    }
+
+    // --- Loop Principal ---
     function animate() {
       ctx.clearRect(0, 0, w, h);
 
-      // 1. Nebulosas atmosféricas suaves
-      nebulas.forEach((neb) => {
-        neb.x += neb.vx;
-        neb.y += neb.vy;
-        if (neb.x < 0 || neb.x > w) neb.vx *= -1;
-        if (neb.y < 0 || neb.y > h) neb.vy *= -1;
+      // 1. Onda XMB do PS3
+      drawXMBWaves();
 
-        const g = ctx.createRadialGradient(neb.x, neb.y, 10, neb.x, neb.y, neb.r);
-        g.addColorStop(0, neb.color);
-        g.addColorStop(1, "transparent");
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
-      });
-
-      // 2. Estrelas de fundo piscando + teia sutil no cursor
-      bgStars.forEach((s) => {
-        s.phase += s.speed;
-        const alpha = 0.25 + ((Math.sin(s.phase) + 1) / 2) * 0.65;
-
+      // 2. Partículas XMB flutuando na correnteza
+      sparkles.forEach((s) => {
+        s.x += s.vx;
+        s.phase += 0.03;
+        if (s.x > w + 10) s.x = -10;
+        const yFloat = s.y + Math.sin(s.phase) * 8;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 250, 235, ${alpha})`;
+        ctx.arc(s.x, yFloat, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.18 + Math.sin(s.phase) * 0.14})`;
         ctx.fill();
-
-        const distMouse = Math.hypot(s.x - mouse.x, s.y - mouse.y);
-        if (distMouse < 130) {
-          ctx.beginPath();
-          ctx.moveTo(s.x, s.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(253, 230, 138, ${(1 - distMouse / 130) * 0.22})`;
-          ctx.lineWidth = 0.8;
-          ctx.stroke();
-        }
       });
 
-      // 3. Estrelas cadentes
-      for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const st = shootingStars[i];
-        st.x += st.vx;
-        st.y += st.vy;
-        st.life -= 0.022;
-
-        const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 9, st.y - st.vy * 9);
-        grad.addColorStop(0, `rgba(255, 255, 255, ${st.life})`);
-        grad.addColorStop(1, "transparent");
-
+      // 3. Partículas de rompimento/reconexão
+      for (let i = snapParticles.length - 1; i >= 0; i--) {
+        const p = snapParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.025;
         ctx.beginPath();
-        ctx.moveTo(st.x, st.y);
-        ctx.lineTo(st.x - st.vx * 9, st.y - st.vy * 9);
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        if (st.life <= 0) shootingStars.splice(i, 1);
+        ctx.arc(p.x, p.y, 2.5 * p.life, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        if (p.life <= 0) snapParticles.splice(i, 1);
       }
 
-      // 4. Atualiza posição das notas sociais
+      const now = Date.now();
+
+      // 4. Movimento solto na correnteza (não em linha reta!)
       liveNodes.forEach((n) => {
+        if (n === draggedNode) return;
+        n.phase += 0.02;
         n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 70 || n.x > w - 70) n.vx *= -1;
-        if (n.y < 80 || n.y > h - 180) n.vy *= -1;
+        n.y += Math.sin(n.phase) * 0.45 + n.vy;
+
+        // Dá a volta suavemente na tela como uma correnteza contínua
+        if (n.x > w + 55) n.x = -55;
+        if (n.x < -55) n.x = w + 55;
+        if (n.y < 85) n.vy = Math.abs(n.vy) + 0.05;
+        if (n.y > h - 130) n.vy = -Math.abs(n.vy) - 0.05;
       });
 
-      // 5. Conecta as estrelas sociais formando a constelação do dia
+      // 5. Verifica conexões, rompimentos e reconexões
+      if (liveNodes.length >= 2) {
+        liveNodes.forEach((n) => {
+          let minDist = Infinity;
+          liveNodes.forEach((other) => {
+            if (n.id === other.id) return;
+            const d = Math.hypot(n.x - other.x, n.y - other.y);
+            if (d < minDist) minDist = d;
+          });
+
+          // Rompeu todas as cordinhas!
+          if (!n.disconnected && minDist > BREAK_DIST) {
+            n.disconnected = true;
+            n.happyUntil = 0;
+            spawnParticles(n.x, n.y, "#94a3b8", 16);
+            playSnapSad();
+            if (selectedNodeId === n.id) renderCardContent(n);
+          }
+          // Reconectou com a galera!
+          else if (n.disconnected && minDist <= CONNECT_DIST) {
+            n.disconnected = false;
+            n.happyUntil = now + 5000;
+            const style = palette[n.theme] || palette.amber;
+            spawnParticles(n.x, n.y, style.color, 20);
+            playHappyChord();
+
+            // As outras estrelas também ficam felizes!
+            liveNodes.forEach((other) => {
+              if (!other.disconnected) {
+                other.happyUntil = now + 5000;
+              }
+            });
+            if (selectedNodeId === n.id) renderCardContent(n);
+          }
+        });
+      } else if (liveNodes.length === 1) {
+        liveNodes[0].disconnected = false;
+      }
+
+      // 6. Desenha cordinhas curvas orgânicas entre estrelas próximas
       for (let i = 0; i < liveNodes.length; i++) {
         for (let j = i + 1; j < liveNodes.length; j++) {
           const a = liveNodes[i];
           const b = liveNodes[j];
-          const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
-          grad.addColorStop(0, (palette[a.theme] || palette.amber).color + "66");
-          grad.addColorStop(1, (palette[b.theme] || palette.amber).color + "66");
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
+          if (a.disconnected || b.disconnected) continue;
+
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist <= BREAK_DIST) {
+            const tension = 1 - dist / BREAK_DIST;
+            const midX = (a.x + b.x) / 2;
+            const midY = (a.y + b.y) / 2 + Math.sin(waveTime * 2 + i) * (18 * tension);
+
+            const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+            grad.addColorStop(0, (palette[a.theme] || palette.amber).color);
+            grad.addColorStop(1, (palette[b.theme] || palette.amber).color);
+
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.quadraticCurveTo(midX, midY, b.x, b.y);
+            ctx.strokeStyle = grad;
+            ctx.globalAlpha = 0.25 + tension * 0.65;
+            ctx.lineWidth = dist > CONNECT_DIST ? 1.1 : 2.1;
+            if (dist > CONNECT_DIST) ctx.setLineDash([5, 5]); // Cordinha esticando antes de romper!
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.globalAlpha = 1;
+          }
         }
       }
 
-      // 6. Desenha cada estrela social + balãozinho flutuante
+      // 7. Desenha cada estrela com rosto, emoção e patinhas
       liveNodes.forEach((n) => {
         const style = palette[n.theme] || palette.amber;
-        const isSelected = selectedNode && selectedNode.id === n.id;
-        const hovered = Math.hypot(mouse.x - n.x, mouse.y - n.y) < 30;
+        const isSelected = selectedNodeId === n.id;
+        const isHappy = !n.disconnected && now < n.happyUntil;
+        const coreColor = n.disconnected ? "#64748b" : style.color;
 
-        const glow = ctx.createRadialGradient(n.x, n.y, 2, n.x, n.y, isSelected || hovered ? 34 : 22);
-        glow.addColorStop(0, style.color);
+        // Aura externa
+        const radiusGlow = isSelected || isHappy ? 38 : 26;
+        const glow = ctx.createRadialGradient(n.x, n.y, 4, n.x, n.y, radiusGlow);
+        glow.addColorStop(0, coreColor);
         glow.addColorStop(1, "transparent");
         ctx.beginPath();
-        ctx.arc(n.x, n.y, isSelected || hovered ? 34 : 22, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, radiusGlow, 0, Math.PI * 2);
         ctx.fillStyle = glow;
         ctx.fill();
 
+        // Núcleo da estrela
         ctx.beginPath();
-        ctx.arc(n.x, n.y, isSelected ? 7 : 5, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
+        ctx.arc(n.x, n.y, isSelected ? 12 : 10, 0, Math.PI * 2);
+        ctx.fillStyle = n.disconnected ? "#334155" : "#141722";
         ctx.fill();
+        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = n.disconnected ? "#94a3b8" : "#ffffff";
+        ctx.stroke();
 
-        ctx.font = "600 12px Segoe UI, sans-serif";
-        ctx.fillStyle = "#ffffff";
+        // Rostinho expressivo acima/dentro conforme estado
         ctx.textAlign = "center";
-        ctx.fillText(`${style.emoji} ${n.name}`, n.x, n.y - 14);
+        if (n.disconnected) {
+          ctx.font = "700 12px Segoe UI, sans-serif";
+          ctx.fillStyle = "#cbd5e1";
+          ctx.fillText("(｡•́︿•̀｡)", n.x, n.y - 28);
+        } else if (isHappy) {
+          ctx.font = "700 12px Segoe UI, sans-serif";
+          ctx.fillStyle = "#fde68a";
+          ctx.fillText("ฅ^•ﻌ•^ฅ 🐾", n.x, n.y - 29);
+        }
 
+        // Nome + Ícone
+        ctx.font = "600 12px Segoe UI, sans-serif";
+        ctx.fillStyle = n.disconnected ? "#94a3b8" : "#ffffff";
+        ctx.fillText(`${n.disconnected ? "💧" : style.emoji} ${n.name}`, n.x, n.y - 15);
+
+        // Nota resumida embaixo
         ctx.font = "400 11px Segoe UI, sans-serif";
-        ctx.fillStyle = "rgba(255,255,255,0.75)";
+        ctx.fillStyle = n.disconnected ? "rgba(148,163,184,0.8)" : "rgba(255,255,255,0.82)";
         const shortMood = n.mood.length > 26 ? n.mood.slice(0, 26) + "..." : n.mood;
-        ctx.fillText(shortMood, n.x, n.y + 22);
+        ctx.fillText(shortMood, n.x, n.y + 24);
       });
 
       requestAnimationFrame(animate);
     }
     animate();
 
-    // --- Controles de Modal, Publicação e Remoção ---
+    // --- Comentários em Tempo Real ---
+    document.getElementById("commentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedNodeId) return;
+      const input = document.getElementById("commentInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const author = localStorage.getItem("star_name") || "Visitante";
+      input.value = "";
+      await push(ref(db, `constellation_stars/${selectedNodeId}/comments`), {
+        author,
+        text,
+        createdAt: Date.now()
+      });
+      playChime(987.77, "sine", 0.5);
+    });
+
+    // --- Modal de Nova Nota e Remoção ---
     const modal = document.getElementById("postModal");
     document.getElementById("openModalBtn").addEventListener("click", () => {
       document.getElementById("inName").value = localStorage.getItem("star_name") || "";
@@ -675,7 +948,7 @@
 
     document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
     document.getElementById("closeCardBtn").addEventListener("click", () => {
-      selectedNode = null;
+      selectedNodeId = null;
       document.getElementById("starCard").classList.add("hidden");
     });
 
@@ -700,12 +973,10 @@
         mood,
         song,
         theme,
-        rx: Math.random() * 0.65 + 0.18,
-        ry: Math.random() * 0.55 + 0.2,
         createdAt: Date.now()
       });
 
-      playChime(1046.5);
+      playHappyChord();
       modal.classList.add("hidden");
       document.getElementById("inMood").value = "";
     });
@@ -717,8 +988,8 @@
         return;
       }
       await remove(ref(db, `constellation_stars/${myStarId}`));
-      playChime(392.0);
-      selectedNode = null;
+      playSnapSad();
+      selectedNodeId = null;
       document.getElementById("starCard").classList.add("hidden");
       modal.classList.add("hidden");
     });
