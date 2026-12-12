@@ -1,10 +1,13 @@
 <div align="center">
-  <h1>✦ StarStatus Live</h1>
-  <p><strong>Constelação social em tempo real com estética MSN Messenger 2007 & capinha de CD acrílica.</strong></p>
+  <h1>✦ StarStatus • Archive Furrus TO</h1>
+  <p><strong>Arquivo estelar interativo em tempo real da comunidade furry do Tocantins.</strong></p>
 
   <p>
-    <a href="https://rap0sinhafc.github.io/StarStatus/"><img src="https://img.shields.io/badge/Acessar_Céu_ao_Vivo-fb923c?style=for-the-badge&logo=githubpages&logoColor=111111" alt="Abrir no Pages" /></a>
-    <img src="https://img.shields.io/badge/Firebase-Realtime_Database-ffca28?style=for-the-badge&logo=firebase&logoColor=111111" alt="Firebase" />
+    <a href="https://rap0sinhafc.github.io/StarStatus/" target="_blank">
+      <img src="https://img.shields.io/badge/ACESSAR_CÉU_AO_VIVO-fb923c?style=for-the-badge&logo=googlechrome&logoColor=111111" alt="Acessar céu ao vivo" />
+    </a>
+    <img src="https://img.shields.io/badge/FIREBASE-1f2937?style=for-the-badge&logo=firebase&logoColor=FFCA28" alt="Firebase" />
+    <img src="https://img.shields.io/badge/REALTIME_DATABASE-facc15?style=for-the-badge&logo=firebase&logoColor=111111" alt="Realtime Database" />
   </p>
 </div>
 
@@ -12,18 +15,23 @@
 
 ### 🌠 Como funciona
 
-Cada pessoa que entra no link pode lançar sua própria estrela no céu com seu **nome**, **recado do dia** e a **música que está ouvindo**. As estrelas ficam flutuando e se conectam automaticamente por feixes luminosos formando uma constelação coletiva que se renova a cada **24 horas**.
+Cada registro adicionado transforma-se em uma estrela permanente na constelação do Tocantins, orbitando o núcleo gravitacional da sua cidade de origem. Ao clicar em uma memória, um cartão informativo abre ancorado na tela e ligado à estrela por uma corda luminosa — e, caso o rolê tenha cidade de origem e destino, a estrela ativa uma **órbita em loop (`∞`)** navegando entre os dois pontos.
+
+---
 
 ### ✨ Destaques
 
-- **Sincronização em Tempo Real:** Powered by **Firebase Realtime Database** — quando um amigo posta uma nota, ela aparece e se liga à sua estrela instantaneamente sem precisar atualizar a página.
-- **Nostalgia 2007:** Janela translúcida estilo *Windows Live Messenger* com status colorido, balão de humor e disco girando dentro de uma capinha acrílica.
-- **Ciclo de 24 Horas:** Notas antigas desaparecem automaticamente após um dia, mantendo o céu sempre vivo e atualizado.
-- **Feedback Sonoro:** Acordes sintetizados via *Web Audio API* ao interagir com as estrelas.
+* **Sistemas Estelares & Órbitas em Loop (`∞`):** As memórias orbitam organizadas por cidade do Tocantins sem se misturar e traçam rotas binárias animadas quando selecionadas.
+* **Física & Cordinhas Orgânicas:** Arraste qualquer estrela para esticar ou romper sua ligação (com reações expressivas e partículas) ou feche o cartão para ver o fio se dissolver suavemente no céu.
+* **Álbuns & Avatar Fursona:** Integração direta com links do **Google Fotos** para galerias completas e upload com compressão automática do avatar do fursona para representar cada perfil.
+* **Interação ao Vivo & Moderação:** Barra de reações rápidas (`🐾 🦊 ❤️ 🔥 ✨`), comentários em tempo real via **Firebase Realtime Database**, 24 cores de aura personalizáveis e exclusão protegida por PIN administrativo.
+* **Feedback Sonoro:** Acordes e efeitos cristalinos sintetizados em tempo real via *Web Audio API*.
+
+---
 
 ### 🛠️ Tecnologias
 
-- `HTML5 Canvas` (física leve das partículas, constelações e gradientes)
-- `CSS3` (`backdrop-filter`, animações e layout responsivo)
-- `JavaScript (ES Modules)` + `Firebase Realtime Database`
-- `Web Audio API`
+* `HTML5 Canvas` (céu estrelado, física orbital, curvas de Bézier e partículas)
+* `CSS3` (`backdrop-filter`, gaveta lateral orgânica e layout responsivo)
+* `JavaScript (ES Modules)` + `Firebase Realtime Database`
+* `Web Audio API`
