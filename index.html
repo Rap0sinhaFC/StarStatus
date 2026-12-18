@@ -129,6 +129,156 @@
     .dyk-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
     .dyk-text strong { color: var(--accent); font-weight: 700; margin-right: 4px; }
 
+    /* Toast de feedback */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 60;
+      background: rgba(14, 17, 27, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(251, 146, 60, 0.5);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal do Buraco Negro */
+    .bh-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(3, 4, 10, 0.68);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 1;
+      transition: opacity 0.25s ease;
+    }
+
+    .bh-modal-backdrop.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bh-modal {
+      width: 390px;
+      max-width: 100%;
+      background: linear-gradient(160deg, rgba(20, 16, 28, 0.95), rgba(9, 10, 18, 0.98));
+      border: 1px solid rgba(251, 146, 60, 0.42);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(249, 115, 22, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+      transform: scale(1);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bh-modal-backdrop.hidden .bh-modal {
+      transform: scale(0.92);
+    }
+
+    .bh-orb-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle, #000 38%, #f97316 68%, rgba(251, 146, 60, 0) 100%);
+      box-shadow: 0 0 24px rgba(249, 115, 22, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .bh-modal h3 {
+      font-size: 1.04rem;
+      color: #fff;
+    }
+
+    .bh-modal p {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .bh-star-preview {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      color: #fed7aa;
+    }
+
+    .bh-modal input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 9px 12px;
+      color: #fff;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .bh-modal input:focus {
+      border-color: var(--accent);
+    }
+
+    .bh-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .btn-bh-cancel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-bh-cancel:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .btn-bh-confirm {
+      background: linear-gradient(135deg, #fb923c, #dc2626);
+      border: none;
+      color: #fff;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35);
+    }
+
+    .btn-bh-confirm:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
     /* Cartão Ancorado no canto com cordinha ligada à estrela */
     .star-card {
       position: fixed;
@@ -698,11 +848,31 @@
     <button class="btn-launch" id="openDrawerBtn">✦ Registrar Memória</button>
   </header>
 
+  <div class="toast" id="toastMsg"></div>
+
   <!-- Pílula discreta "Você sabia..." (troca de 2 em 2 minutos) -->
   <div class="did-you-know" id="dykBox" title="Clique para ver outra curiosidade">
     <span class="dyk-icon">🦊</span>
     <div class="dyk-text" id="dykText">
       <strong>Você sabia?</strong> Memórias com cidade de origem e destino criam uma órbita de loop (∞) entre as duas estrelas quando você clica nelas!
+    </div>
+  </div>
+
+  <!-- Modal de Confirmação do Buraco Negro -->
+  <div class="bh-modal-backdrop hidden" id="bhModalBackdrop">
+    <div class="bh-modal">
+      <div class="bh-orb-icon">🕳️</div>
+      <h3>Enviar ao Horizonte de Eventos?</h3>
+      <p>
+        Você tem certeza que deseja pedir a remoção desta memória?
+        O pedido será enviado ao admin pelo Discord para aprovação — até lá, a estrela continua segura em órbita.
+      </p>
+      <div class="bh-star-preview" id="bhStarPreview">🦊 Memória</div>
+      <input type="text" id="bhReasonInput" placeholder="Motivo opcional (ex: duplicada, pedida pelo autor...)" maxlength="140" autocomplete="off" />
+      <div class="bh-actions">
+        <button type="button" class="btn-bh-cancel" id="bhCancelBtn">Deixar em órbita</button>
+        <button type="button" class="btn-bh-confirm" id="bhConfirmBtn">Enviar pedido</button>
+      </div>
     </div>
   </div>
 
@@ -713,7 +883,7 @@
       <div class="window-bar">
         <span>Archive Furrus TO • Sistema Estelar</span>
         <div class="window-actions">
-          <button class="delete-memory-btn" id="deleteMemoryBtn" title="Apagar memória (requer PIN)">🗑️ Mod</button>
+          <button class="delete-memory-btn" id="deleteMemoryBtn" title="Solicitar remoção no buraco negro">🕳️ Remover</button>
           <button class="close-card" id="closeCardBtn" title="Soltar cordinha">✕</button>
         </div>
       </div>
@@ -866,8 +1036,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, set, remove, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // 🔐 SENHA (PIN) PARA APAGAR MEMÓRIAS DO ARCHIVE
-    const ADMIN_PIN = "2026";
+    // 🕳️ WEBHOOK DO DISCORD PARA PEDIDOS DE EXCLUSÃO (BURACO NEGRO)
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1583283218361352324/8ODAC0eObiApajQXU3n_tHuzChnvuAyajXJB26CeQVWda-R7GHeEkF5iblRyTADFbYeU";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCkhFbXFY2vHoFR3WxnED4FKRz9uRxx1oB",
@@ -904,12 +1074,22 @@
     let sonaAvatarDataUrl = "";
     const imageCache = new Map();
 
+    // --- Toast Helper ---
+    const toastEl = document.getElementById("toastMsg");
+    let toastTimer = null;
+    function showToast(msg, duration = 3600) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), duration);
+    }
+
     // --- Curiosidades "Você sabia..." (troca a cada 2 minutos) ---
     const TRIVIA_LIST = [
       "Memórias com cidade de origem e destino criam uma órbita de loop (∞) entre as duas estrelas quando você clica nelas!",
       "Cada cidade do Tocantins forma seu próprio sistema estelar — as memórias orbitam juntas sem se misturar e você pode subir a arte do seu sona!",
       "O Lobo-Guará (Chrysocyon brachyurus) é o maior canídeo da América do Sul, símbolo do Cerrado tocantinense e adorador de fruta-do-conde (lobeira).",
-      "Arraste qualquer memória para longe da órbita da sua cidade até romper a cordinha — ela fica tristinha, mas faz festa com patinhas quando volta!",
+      "Arraste qualquer memória até o buraco negro na parte inferior da tela para abrir um pedido de remoção enviado direto ao admin!",
       "Quando você fecha um card, a cordinha se rompe e vai se dissolvendo suavemente no céu durante 11 segundos.",
       "O Tocantins é o estado mais jovem do Brasil (criado em 1988) e reúne paisagens de Cerrado, Floresta Amazônica e as dunas do Jalapão."
     ];
@@ -957,6 +1137,29 @@
       setTimeout(() => playChime(240, "triangle", 0.6), 90);
     }
 
+    function playBlackHoleSwallow() {
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(320, audioCtx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(60, audioCtx.currentTime + 0.65);
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(190, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(42, audioCtx.currentTime + 0.65);
+
+      gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.68);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.7);
+    }
+
     // --- Compressão leve do Avatar do Fursona no navegador ---
     function compressSonaAvatar(file) {
       return new Promise((resolve) => {
@@ -981,7 +1184,7 @@
       });
     }
 
-    // --- Canvas Céu Estrelado + Sistemas Orbitais & Loop Binário ---
+    // --- Canvas Céu Estrelado + Sistemas Orbitais & Buraco Negro ---
     const canvas = document.getElementById("skyCanvas");
     const ctx = canvas.getContext("2d");
     const starCard = document.getElementById("starCard");
@@ -991,7 +1194,7 @@
     let shootingStars = [];
     let snapParticles = [];
     let brokenTethers = [];
-    let fadingLoops = []; // Trilhas de loop (∞) que vão desaparecendo após fechar o card
+    let fadingLoops = [];
     let liveNodes = [];
     let locationClusters = [];
     let selectedNodeId = null;
@@ -1001,6 +1204,17 @@
     let timeTick = 0;
 
     let lastCardTether = null;
+
+    // Estado do Buraco Negro
+    let bhOpacity = 0;
+    let bhCaptureRadius = 74;
+    let bhWarnRadius = 240;
+    let swallowingState = null; // { node, startX, startY, startTime, duration }
+    let pendingDeleteNode = null;
+
+    function getBlackHoleCenter() {
+      return { x: w * 0.5, y: h - 78 };
+    }
 
     const BREAK_ORBIT_DIST = 215;
     const RECONNECT_ORBIT_DIST = 165;
@@ -1093,7 +1307,6 @@
       return entry;
     }
 
-    // Calcula posição na trilha de loop (∞) ao redor das duas estrelas de cidade
     function getLoopPoint(c1, c2, t) {
       const mx = (c1.cx + c2.cx) / 2;
       const my = (c1.cy + c2.cy) / 2;
@@ -1106,7 +1319,6 @@
       const wrapRadius = 46;
       const lobeWidth = Math.min(82, Math.max(46, halfDist * 0.46));
 
-      // Curva em infinito (∞) que contorna c1 (-halfDist) e c2 (+halfDist)
       const u = (halfDist + wrapRadius) * Math.cos(t);
       const v = lobeWidth * Math.sin(2 * t);
 
@@ -1132,13 +1344,11 @@
       }
       ctx.closePath();
 
-      // Brilho externo suave da órbita de loop
       ctx.strokeStyle = color;
       ctx.globalAlpha = alpha * 0.32;
       ctx.lineWidth = 6;
       ctx.stroke();
 
-      // Trilha pontilhada luminosa interna
       ctx.strokeStyle = "#ffffff";
       ctx.globalAlpha = alpha * 0.65;
       ctx.lineWidth = 1.4;
@@ -1148,7 +1358,6 @@
       ctx.restore();
     }
 
-    // Calcula posições na tela para todas as cidades (origens e destinos)
     function recomputeClusterCenters() {
       const locSet = new Set();
       liveNodes.forEach((n) => {
@@ -1232,7 +1441,7 @@
           orbitAngle: old ? old.orbitAngle : startAngle,
           orbitSpeed: old ? old.orbitSpeed : (0.0032 + (idxInLoc % 3) * 0.001) * (idxInLoc % 2 === 0 ? 1 : -1),
           orbitRadius: old ? old.orbitRadius : baseRadius,
-          loopAngle: old ? old.loopAngle : Math.PI, // Começa no lado da origem
+          loopAngle: old ? old.loopAngle : Math.PI,
           loopAlpha: old ? old.loopAlpha : 0,
           x: old ? old.x : w * 0.5,
           y: old ? old.y : h * 0.5,
@@ -1303,7 +1512,6 @@
       document.getElementById("cardAuthor").textContent = `por ${node.author || "Guará"}`;
       document.getElementById("cardDesc").textContent = node.desc || "";
 
-      // Área de Prévia / Google Fotos
       const showcase = document.getElementById("photoShowcase");
       const cardImg = document.getElementById("cardPhotoImg");
       const overlayBtn = document.getElementById("photoOverlayBtn");
@@ -1337,7 +1545,6 @@
         cardImg.src = link;
       }
 
-      // Reações ao vivo
       const reactionsBar = document.getElementById("reactionsBar");
       const reactionsData = node.reactions || {};
       reactionsBar.innerHTML = "";
@@ -1362,7 +1569,6 @@
         reactionsBar.appendChild(btn);
       });
 
-      // Comentários
       const listEl = document.getElementById("commentsList");
       const comments = node.comments ? Object.values(node.comments) : [];
       if (comments.length === 0) {
@@ -1398,7 +1604,7 @@
         if (lastCardTether) spawnBrokenCardTether(lastCardTether);
       }
       selectedNodeId = node.id;
-      node.loopAngle = Math.PI; // Inicia o percurso saindo da cidade de origem
+      node.loopAngle = Math.PI;
       renderCardContent(node);
       starCard.classList.remove("hidden");
 
@@ -1421,18 +1627,111 @@
       starCard.classList.add("hidden");
     }
 
-    // --- Apagar Memória com Senha (PIN) ---
-    document.getElementById("deleteMemoryBtn").addEventListener("click", async () => {
-      if (!selectedNodeId) return;
-      const typed = prompt("🔐 Digite o PIN de moderação para remover esta memória do Archive:");
-      if (typed === null) return;
-      if (typed.trim() !== ADMIN_PIN) {
-        alert("PIN incorreto!");
-        return;
+    // --- Modal e Disparo do Pedido de Exclusão (Buraco Negro + Discord) ---
+    const bhModalBackdrop = document.getElementById("bhModalBackdrop");
+    const bhStarPreview = document.getElementById("bhStarPreview");
+    const bhReasonInput = document.getElementById("bhReasonInput");
+    const bhCancelBtn = document.getElementById("bhCancelBtn");
+    const bhConfirmBtn = document.getElementById("bhConfirmBtn");
+
+    function openBlackHoleModal(node) {
+      pendingDeleteNode = node;
+      const locText = hasValidRoute(node)
+        ? `${node.location} ➔ ${node.destination}`
+        : (node.location || "Tocantins");
+      bhStarPreview.textContent = `${node.emoji || "🦊"} ${node.title || "Sem título"} • ${locText} (por ${node.author || "Guará"})`;
+      bhReasonInput.value = "";
+      bhConfirmBtn.disabled = false;
+      bhConfirmBtn.textContent = "Enviar pedido";
+      bhModalBackdrop.classList.remove("hidden");
+    }
+
+    function closeBlackHoleModal() {
+      pendingDeleteNode = null;
+      bhModalBackdrop.classList.add("hidden");
+    }
+
+    async function sendDeleteRequestToDiscord(node, motivo) {
+      const safeTitle = String(node.title || "Sem título");
+      const safeAuthor = String(node.author || "Anônimo");
+      const safeCity = hasValidRoute(node)
+        ? `${node.location} ➔ ${node.destination}`
+        : String(node.location || "Não informada");
+      const safeReason = String(motivo || "Não informado").slice(0, 280);
+
+      // 1. Tenta salvar em delete_requests no Firebase (não bloqueia o Discord se regras ainda não estiverem ativas)
+      try {
+        const reqRef = push(ref(db, "delete_requests"));
+        await set(reqRef, {
+          starId: node.id,
+          title: safeTitle,
+          author: safeAuthor,
+          location: safeCity,
+          motivo: safeReason,
+          timestamp: Date.now()
+        });
+      } catch (fbErr) {
+        console.warn("Aviso: não foi possível gravar em delete_requests:", fbErr);
       }
-      await remove(ref(db, `furrus_to_archive/${selectedNodeId}`));
-      playSnapSad();
-      closeStarCard();
+
+      // 2. Dispara o embed no Webhook do Discord
+      const res = await fetch(DISCORD_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: "StarStatus • Buraco Negro",
+          embeds: [
+            {
+              title: "🕳️ Pedido de sucção recebido!",
+              description: "Alguém enviou uma memória ao horizonte de eventos do **Archive Furrus TO**.",
+              color: 0xfb923c,
+              fields: [
+                { name: "Estrela", value: `${node.emoji || "🦊"} ${safeTitle}`, inline: true },
+                { name: "Autor", value: safeAuthor, inline: true },
+                { name: "Local / Rota", value: safeCity, inline: true },
+                { name: "ID da Memória", value: `\`${node.id}\``, inline: false },
+                { name: "Motivo", value: safeReason, inline: false }
+              ],
+              footer: { text: "StarStatus • Archive Furrus TO" },
+              timestamp: new Date().toISOString()
+            }
+          ]
+        })
+      });
+
+      if (!res.ok) throw new Error("Falha ao enviar para o Discord: " + res.status);
+    }
+
+    bhCancelBtn.addEventListener("click", closeBlackHoleModal);
+    bhModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === bhModalBackdrop) closeBlackHoleModal();
+    });
+
+    bhConfirmBtn.addEventListener("click", async () => {
+      if (!pendingDeleteNode) return;
+      const targetNode = pendingDeleteNode;
+      const motivo = bhReasonInput.value.trim();
+
+      bhConfirmBtn.disabled = true;
+      bhConfirmBtn.textContent = "Enviando...";
+
+      try {
+        await sendDeleteRequestToDiscord(targetNode, motivo);
+        closeBlackHoleModal();
+        showToast("🕳️ Pedido enviado ao Horizonte de Eventos! Aguardando aprovação.");
+      } catch (err) {
+        console.error(err);
+        bhConfirmBtn.disabled = false;
+        bhConfirmBtn.textContent = "Tentar novamente";
+        showToast("⚠️ Erro ao enviar o pedido. Tente novamente em instantes.");
+      }
+    });
+
+    // Botão Remover dentro do Card abre o mesmo modal do buraco negro
+    document.getElementById("deleteMemoryBtn").addEventListener("click", () => {
+      if (!selectedNodeId) return;
+      const node = liveNodes.find((n) => n.id === selectedNodeId);
+      if (node) openBlackHoleModal(node);
     });
 
     // --- Interação de Arrastar e Clicar ---
@@ -1444,6 +1743,7 @@
     }
 
     function onPointerDown(e) {
+      if (swallowingState) return;
       const pos = getPointerPos(e);
       pointerDownPos = pos;
       for (let i = liveNodes.length - 1; i >= 0; i--) {
@@ -1461,13 +1761,34 @@
       if (!draggedNode) return;
       const pos = getPointerPos(e);
       draggedNode.x = Math.max(48, Math.min(w - 48, pos.x - dragOffset.x));
-      draggedNode.y = Math.max(75, Math.min(h - 95, pos.y - dragOffset.y));
+      draggedNode.y = Math.max(75, Math.min(h - 52, pos.y - dragOffset.y));
     }
 
     function onPointerUp(e) {
       if (!draggedNode) return;
-      const pos = e.changedTouches ? { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY } : { x: e.clientX, y: e.clientY };
+      const pos = e.changedTouches
+        ? { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY }
+        : { x: e.clientX, y: e.clientY };
       const moved = Math.hypot(pos.x - pointerDownPos.x, pos.y - pointerDownPos.y);
+
+      const bh = getBlackHoleCenter();
+      const distToBh = Math.hypot(draggedNode.x - bh.x, draggedNode.y - bh.y);
+
+      if (distToBh <= bhCaptureRadius && moved >= 8) {
+        // Inicia animação de espaguetificação e abre o modal ao final
+        const targetNode = draggedNode;
+        draggedNode = null;
+        playBlackHoleSwallow();
+        spawnParticles(bh.x, bh.y, "#fb923c", 22);
+        swallowingState = {
+          node: targetNode,
+          startX: targetNode.x,
+          startY: targetNode.y,
+          startTime: performance.now(),
+          duration: 620
+        };
+        return;
+      }
 
       if (moved < 8) {
         openStarCard(draggedNode, true);
@@ -1483,11 +1804,87 @@
     window.addEventListener("touchmove", onPointerMove, { passive: true });
     window.addEventListener("touchend", onPointerUp);
 
+    // --- Desenha o Buraco Negro (Disco de Acreção) ---
+    function drawBlackHole(bh, opacity, pullIntensity) {
+      if (opacity <= 0.01) return;
+      ctx.save();
+      ctx.globalAlpha = opacity;
+      ctx.translate(bh.x, bh.y);
+
+      const baseR = 30 + pullIntensity * 12;
+
+      // Halo gravitacional externo
+      const halo = ctx.createRadialGradient(0, 0, baseR * 0.5, 0, 0, baseR * 2.9);
+      halo.addColorStop(0, "rgba(249, 115, 22, 0.55)");
+      halo.addColorStop(0.45, "rgba(234, 88, 12, 0.18)");
+      halo.addColorStop(1, "transparent");
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 2.9, 0, Math.PI * 2);
+      ctx.fillStyle = halo;
+      ctx.fill();
+
+      // Disco de acreção girando (elipse inclinada)
+      ctx.save();
+      ctx.rotate(timeTick * (1.8 + pullIntensity * 3.5));
+      const diskGrad = ctx.createConicGradient(0, 0, 0);
+      diskGrad.addColorStop(0, "#fb923c");
+      diskGrad.addColorStop(0.25, "#fde68a");
+      diskGrad.addColorStop(0.5, "#dc2626");
+      diskGrad.addColorStop(0.75, "#f97316");
+      diskGrad.addColorStop(1, "#fb923c");
+      ctx.strokeStyle = diskGrad;
+      ctx.lineWidth = 5 + pullIntensity * 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, baseR * 1.45, baseR * 0.92, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Anel de fótons brilhante
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 0.92, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(254, 215, 170, 0.85)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Núcleo escuro (horizonte de eventos)
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 0.85, 0, Math.PI * 2);
+      ctx.fillStyle = "#020205";
+      ctx.fill();
+
+      // Legenda abaixo
+      ctx.font = "600 11px Segoe UI, sans-serif";
+      ctx.fillStyle = pullIntensity > 0.65 ? "#fed7aa" : "rgba(255,255,255,0.72)";
+      ctx.textAlign = "center";
+      ctx.fillText(
+        pullIntensity > 0.72 ? "Solte para enviar ao buraco negro" : "Horizonte de Eventos",
+        0,
+        baseR + 24
+      );
+
+      ctx.restore();
+    }
+
     // --- Loop Principal ---
     function animate() {
       ctx.clearRect(0, 0, w, h);
       const perfNow = performance.now();
       timeTick += 0.015;
+
+      const bh = getBlackHoleCenter();
+      let pullIntensity = 0;
+      if (draggedNode) {
+        const d = Math.hypot(draggedNode.x - bh.x, draggedNode.y - bh.y);
+        if (d < bhWarnRadius) {
+          pullIntensity = Math.min(1, 1 - (d - bhCaptureRadius) / (bhWarnRadius - bhCaptureRadius));
+          pullIntensity = Math.max(0, pullIntensity);
+        }
+      } else if (swallowingState) {
+        pullIntensity = 1;
+      }
+
+      const targetBhOpacity = draggedNode || swallowingState ? 1 : 0;
+      bhOpacity += (targetBhOpacity - bhOpacity) * 0.1;
 
       // 1. Céu estrelado cintilante
       bgStars.forEach((s) => {
@@ -1522,7 +1919,7 @@
         ctx.stroke();
       }
 
-      // 3. Partículas de rompimento/reconexão
+      // 3. Partículas
       for (let i = snapParticles.length - 1; i >= 0; i--) {
         const p = snapParticles[i];
         p.x += p.vx;
@@ -1540,7 +1937,7 @@
         ctx.globalAlpha = 1;
       }
 
-      // 4. Trilhas de loop (∞) que vão desaparecendo após fechar o card
+      // 4. Trilhas de loop (∞) que vão desaparecendo
       for (let i = fadingLoops.length - 1; i >= 0; i--) {
         const fl = fadingLoops[i];
         fl.alpha -= 0.008;
@@ -1551,7 +1948,7 @@
         drawLoopTrack(fl.c1, fl.c2, fl.color, fl.alpha);
       }
 
-      // 5. Cordinhas da janela que se partiram e se dissolvem em 11s
+      // 5. Cordinhas rompidas
       for (let i = brokenTethers.length - 1; i >= 0; i--) {
         const bt = brokenTethers[i];
         const age = perfNow - bt.bornAt;
@@ -1629,10 +2026,26 @@
         ctx.fillText(`✦ ${cluster.name}`, cluster.cx, cluster.cy + 15);
       });
 
+      // Buraco negro desenhado atrás das estrelas arrastadas
+      drawBlackHole(bh, bhOpacity, pullIntensity);
+
       const now = Date.now();
 
-      // 7. Órbita local (repouso) vs Órbita de Loop ∞ (quando selecionada)
+      // Verifica término da animação de sucção (espaguetificação)
+      let swallowProgress = 0;
+      if (swallowingState) {
+        swallowProgress = (perfNow - swallowingState.startTime) / swallowingState.duration;
+        if (swallowProgress >= 1) {
+          const doneNode = swallowingState.node;
+          swallowingState = null;
+          openBlackHoleModal(doneNode);
+        }
+      }
+
+      // 7. Física orbital
       liveNodes.forEach((n) => {
+        if (swallowingState && swallowingState.node.id === n.id) return;
+
         const locName = (n.location || "Tocantins").trim();
         const originCluster = locationClusters.find((c) => c.name === locName) || { cx: w * 0.5, cy: h * 0.48 };
         const isLooping = selectedNodeId === n.id && hasValidRoute(n) && n !== draggedNode;
@@ -1722,7 +2135,7 @@
         }
       }
 
-      // 9. Cordinha elástica do Card Ancorado até a estrela selecionada
+      // 9. Cordinha elástica do Card Ancorado
       if (selectedNodeId) {
         const sel = liveNodes.find((n) => n.id === selectedNodeId);
         if (sel) {
@@ -1763,25 +2176,70 @@
         }
       }
 
-      // 10. Desenha cada memória (orbe com avatar do fursona/emoji, título e rota)
+      // 10. Desenha cada memória (com tremor gravitacional e espaguetificação)
       liveNodes.forEach((n) => {
         const isSelected = selectedNodeId === n.id;
         const isHappy = !n.disconnected && now < n.happyUntil;
-        const coreColor = n.disconnected ? "#64748b" : (n.color || "#fb923c");
+        const isSwallowing = swallowingState && swallowingState.node.id === n.id;
+        const coreColor = isSwallowing ? "#f97316" : (n.disconnected ? "#64748b" : (n.color || "#fb923c"));
         const orbR = isSelected ? 22 : 18;
 
+        let drawX = n.x;
+        let drawY = n.y;
+        let scaleX = 1;
+        let scaleY = 1;
+        let rotAngle = 0;
+        let nodeAlpha = 1;
+
+        // Tremor de gravidade quando uma estrela se aproxima do buraco negro
+        if (pullIntensity > 0 && !isSwallowing) {
+          const shakeAmp = n === draggedNode ? pullIntensity * 6.5 : pullIntensity * 2.2;
+          drawX += (Math.random() - 0.5) * shakeAmp * 2;
+          drawY += (Math.random() - 0.5) * shakeAmp * 2;
+        }
+
+        // Espaguetificação em espiral ao soltar no buraco negro
+        if (isSwallowing) {
+          const p = Math.min(1, swallowProgress);
+          const ease = p * p;
+          const dx = swallowingState.startX - bh.x;
+          const dy = swallowingState.startY - bh.y;
+          const startAng = Math.atan2(dy, dx);
+          const startDist = Math.hypot(dx, dy);
+
+          const curAng = startAng + ease * Math.PI * 2.8;
+          const curDist = startDist * (1 - ease);
+
+          drawX = bh.x + Math.cos(curAng) * curDist;
+          drawY = bh.y + Math.sin(curAng) * curDist;
+
+          const stretch = 1 + ease * 2.1;
+          scaleX = stretch * (1 - ease * 0.85);
+          scaleY = (1 / stretch) * (1 - ease * 0.85);
+          rotAngle = Math.atan2(bh.y - drawY, bh.x - drawX);
+          nodeAlpha = 1 - p * 0.9;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = nodeAlpha;
+        ctx.translate(drawX, drawY);
+        if (isSwallowing) {
+          ctx.rotate(rotAngle);
+          ctx.scale(scaleX, scaleY);
+        }
+
         const radiusGlow = isSelected || isHappy ? 44 : 32;
-        const glow = ctx.createRadialGradient(n.x, n.y, 6, n.x, n.y, radiusGlow);
+        const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, radiusGlow);
         glow.addColorStop(0, coreColor);
         glow.addColorStop(1, "transparent");
         ctx.beginPath();
-        ctx.arc(n.x, n.y, radiusGlow, 0, Math.PI * 2);
+        ctx.arc(0, 0, radiusGlow, 0, Math.PI * 2);
         ctx.fillStyle = glow;
         ctx.fill();
 
         ctx.save();
         ctx.beginPath();
-        ctx.arc(n.x, n.y, orbR, 0, Math.PI * 2);
+        ctx.arc(0, 0, orbR, 0, Math.PI * 2);
         ctx.fillStyle = n.disconnected ? "#334155" : "#141722";
         ctx.fill();
         ctx.clip();
@@ -1789,46 +2247,51 @@
         const avatarSrc = n.sonaAvatar || n.thumb || "";
         const imgEntry = getCachedImage(avatarSrc);
         if (imgEntry && imgEntry.loaded && !imgEntry.error && !n.disconnected) {
-          ctx.drawImage(imgEntry.img, n.x - orbR, n.y - orbR, orbR * 2, orbR * 2);
+          ctx.drawImage(imgEntry.img, -orbR, -orbR, orbR * 2, orbR * 2);
         } else {
           ctx.font = "17px Segoe UI Emoji, sans-serif";
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(n.disconnected ? "😿" : (n.emoji || "🦊"), n.x, n.y + 1);
+          ctx.fillText(n.disconnected ? "😿" : (n.emoji || "🦊"), 0, 1);
         }
         ctx.restore();
 
         ctx.beginPath();
-        ctx.arc(n.x, n.y, orbR, 0, Math.PI * 2);
+        ctx.arc(0, 0, orbR, 0, Math.PI * 2);
         ctx.lineWidth = 2.4;
-        ctx.strokeStyle = n.disconnected ? "#94a3b8" : "#ffffff";
+        ctx.strokeStyle = isSwallowing ? "#fde68a" : (n.disconnected ? "#94a3b8" : "#ffffff");
         ctx.stroke();
 
-        ctx.textAlign = "center";
-        ctx.textBaseline = "alphabetic";
-        if (n.disconnected) {
-          ctx.font = "700 12px Segoe UI, sans-serif";
-          ctx.fillStyle = "#cbd5e1";
-          ctx.fillText("(｡•́︿•̀｡)", n.x, n.y - orbR - 20);
-        } else if (isHappy) {
-          ctx.font = "700 12px Segoe UI, sans-serif";
-          ctx.fillStyle = "#fde68a";
-          ctx.fillText("ฅ^•ﻌ•^ฅ 🐾", n.x, n.y - orbR - 20);
-        }
+        ctx.restore();
 
-        ctx.font = "600 11.5px Segoe UI, sans-serif";
-        ctx.fillStyle = n.disconnected ? "#94a3b8" : "#ffffff";
-        const shortTitle = (n.title || "Memória").length > 22 ? n.title.slice(0, 22) + "..." : (n.title || "Memória");
-        ctx.fillText(`${n.disconnected ? "💧" : (n.emoji || "🦊")} ${shortTitle}`, n.x, n.y - orbR - 6);
+        // Textos apenas quando não está sendo engolida
+        if (!isSwallowing) {
+          ctx.textAlign = "center";
+          ctx.textBaseline = "alphabetic";
+          if (n.disconnected) {
+            ctx.font = "700 12px Segoe UI, sans-serif";
+            ctx.fillStyle = "#cbd5e1";
+            ctx.fillText("(｡•́︿•̀｡)", drawX, drawY - orbR - 20);
+          } else if (isHappy) {
+            ctx.font = "700 12px Segoe UI, sans-serif";
+            ctx.fillStyle = "#fde68a";
+            ctx.fillText("ฅ^•ﻌ•^ฅ 🐾", drawX, drawY - orbR - 20);
+          }
 
-        ctx.font = "400 10px Segoe UI, sans-serif";
-        ctx.fillStyle = n.disconnected ? "rgba(148,163,184,0.8)" : "rgba(255,255,255,0.78)";
-        if (hasValidRoute(n)) {
-          const origShort = n.location.replace(/\s*-\s*TO$/i, "").trim();
-          const destShort = n.destination.replace(/\s*-\s*TO$/i, "").trim();
-          ctx.fillText(`∞ ${origShort} ➔ ${destShort}`, n.x, n.y + orbR + 13);
-        } else {
-          ctx.fillText(`${n.author || "Guará"} • ${n.date || "2026"}`, n.x, n.y + orbR + 13);
+          ctx.font = "600 11.5px Segoe UI, sans-serif";
+          ctx.fillStyle = n.disconnected ? "#94a3b8" : "#ffffff";
+          const shortTitle = (n.title || "Memória").length > 22 ? n.title.slice(0, 22) + "..." : (n.title || "Memória");
+          ctx.fillText(`${n.disconnected ? "💧" : (n.emoji || "🦊")} ${shortTitle}`, drawX, drawY - orbR - 6);
+
+          ctx.font = "400 10px Segoe UI, sans-serif";
+          ctx.fillStyle = n.disconnected ? "rgba(148,163,184,0.8)" : "rgba(255,255,255,0.78)";
+          if (hasValidRoute(n)) {
+            const origShort = n.location.replace(/\s*-\s*TO$/i, "").trim();
+            const destShort = n.destination.replace(/\s*-\s*TO$/i, "").trim();
+            ctx.fillText(`∞ ${origShort} ➔ ${destShort}`, drawX, drawY + orbR + 13);
+          } else {
+            ctx.fillText(`${n.author || "Guará"} • ${n.date || "2026"}`, drawX, drawY + orbR + 13);
+          }
         }
       });
 
