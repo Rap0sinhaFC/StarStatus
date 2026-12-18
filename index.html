@@ -1775,7 +1775,6 @@
       const distToBh = Math.hypot(draggedNode.x - bh.x, draggedNode.y - bh.y);
 
       if (distToBh <= bhCaptureRadius && moved >= 8) {
-        // Inicia animação de espaguetificação e abre o modal ao final
         const targetNode = draggedNode;
         draggedNode = null;
         playBlackHoleSwallow();
@@ -1804,62 +1803,126 @@
     window.addEventListener("touchmove", onPointerMove, { passive: true });
     window.addEventListener("touchend", onPointerUp);
 
-    // --- Desenha o Buraco Negro (Disco de Acreção) ---
+    // --- Desenha o Buraco Negro estilo Gargântua (Lente Gravitacional + Plasma) ---
     function drawBlackHole(bh, opacity, pullIntensity) {
       if (opacity <= 0.01) return;
       ctx.save();
       ctx.globalAlpha = opacity;
       ctx.translate(bh.x, bh.y);
 
-      const baseR = 30 + pullIntensity * 12;
+      const baseR = 26 + pullIntensity * 11;
+      const tilt = -0.14; // inclinação leve estilo Interstellar
 
-      // Halo gravitacional externo
-      const halo = ctx.createRadialGradient(0, 0, baseR * 0.5, 0, 0, baseR * 2.9);
-      halo.addColorStop(0, "rgba(249, 115, 22, 0.55)");
-      halo.addColorStop(0.45, "rgba(234, 88, 12, 0.18)");
+      // 1. Halo gravitacional suave (luz quente + profundidade)
+      const halo = ctx.createRadialGradient(0, 0, baseR * 0.6, 0, 0, baseR * 3.8);
+      halo.addColorStop(0, "rgba(253, 224, 71, 0.35)");
+      halo.addColorStop(0.28, "rgba(249, 115, 22, 0.32)");
+      halo.addColorStop(0.58, "rgba(154, 52, 18, 0.14)");
       halo.addColorStop(1, "transparent");
       ctx.beginPath();
-      ctx.arc(0, 0, baseR * 2.9, 0, Math.PI * 2);
+      ctx.arc(0, 0, baseR * 3.8, 0, Math.PI * 2);
       ctx.fillStyle = halo;
       ctx.fill();
 
-      // Disco de acreção girando (elipse inclinada)
-      ctx.save();
-      ctx.rotate(timeTick * (1.8 + pullIntensity * 3.5));
-      const diskGrad = ctx.createConicGradient(0, 0, 0);
-      diskGrad.addColorStop(0, "#fb923c");
-      diskGrad.addColorStop(0.25, "#fde68a");
-      diskGrad.addColorStop(0.5, "#dc2626");
-      diskGrad.addColorStop(0.75, "#f97316");
-      diskGrad.addColorStop(1, "#fb923c");
-      ctx.strokeStyle = diskGrad;
-      ctx.lineWidth = 5 + pullIntensity * 4;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, baseR * 1.45, baseR * 0.92, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
+      // 2. Poeira / partículas de plasma girando em espiral pra dentro
+      const emberCount = 16;
+      for (let i = 0; i < emberCount; i++) {
+        const seed = i * 1.73;
+        const cycle = (timeTick * (0.45 + pullIntensity * 0.9) + seed) % 1;
+        const ang = seed * 3.1 + cycle * Math.PI * 3.6;
+        const dist = baseR * (2.6 - cycle * 1.75);
+        const ex = Math.cos(ang) * dist;
+        const ey = Math.sin(ang) * dist * 0.42;
 
-      // Anel de fótons brilhante
+        ctx.save();
+        ctx.rotate(tilt);
+        ctx.beginPath();
+        ctx.arc(ex, ey, 0.9 + (1 - cycle) * 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = cycle > 0.6 ? "#fef08a" : "#fb923c";
+        ctx.globalAlpha = opacity * Math.sin(cycle * Math.PI) * (0.55 + pullIntensity * 0.4);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.rotate(tilt);
+
+      // 3. Arco traseiro (lente gravitacional dobrando a luz por cima e por baixo)
+      const backLensGrad = ctx.createRadialGradient(0, 0, baseR * 0.88, 0, 0, baseR * 1.48);
+      backLensGrad.addColorStop(0, "rgba(255, 251, 235, 0.95)");
+      backLensGrad.addColorStop(0.25, "rgba(251, 191, 36, 0.8)");
+      backLensGrad.addColorStop(0.65, "rgba(234, 88, 12, 0.35)");
+      backLensGrad.addColorStop(1, "transparent");
+
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 1.38, Math.PI, Math.PI * 2);
+      ctx.strokeStyle = backLensGrad;
+      ctx.lineWidth = 10 + pullIntensity * 6;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Arco inferior mais sutil
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 1.18, 0.15, Math.PI - 0.15);
+      ctx.strokeStyle = "rgba(249, 115, 22, 0.42)";
+      ctx.lineWidth = 5 + pullIntensity * 3;
+      ctx.stroke();
+
+      // 4. Sombra central (Horizonte de Eventos)
       ctx.beginPath();
       ctx.arc(0, 0, baseR * 0.92, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(254, 215, 170, 0.85)";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      // Núcleo escuro (horizonte de eventos)
-      ctx.beginPath();
-      ctx.arc(0, 0, baseR * 0.85, 0, Math.PI * 2);
-      ctx.fillStyle = "#020205";
+      ctx.fillStyle = "#010104";
       ctx.fill();
 
-      // Legenda abaixo
+      // 5. Anel de fótons fininho e super brilhante
+      ctx.beginPath();
+      ctx.arc(0, 0, baseR * 0.95, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255, 247, 237, 0.92)";
+      ctx.lineWidth = 1.6 + pullIntensity * 0.8;
+      ctx.stroke();
+
+      // 6. Disco de acreção frontal (atravessando na frente do buraco negro)
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(-baseR * 3.2, -2, baseR * 6.4, baseR * 2.2);
+      ctx.clip();
+
+      const diskGrad = ctx.createLinearGradient(-baseR * 2.5, 0, baseR * 2.5, 0);
+      diskGrad.addColorStop(0, "rgba(154, 52, 18, 0)");
+      diskGrad.addColorStop(0.22, "rgba(234, 88, 12, 0.85)");
+      diskGrad.addColorStop(0.45, "#fef3c7");
+      diskGrad.addColorStop(0.55, "#ffffff");
+      diskGrad.addColorStop(0.78, "rgba(249, 115, 22, 0.9)");
+      diskGrad.addColorStop(1, "rgba(154, 52, 18, 0)");
+
+      // Camada difusa de plasma
+      ctx.beginPath();
+      ctx.ellipse(0, 0, baseR * 2.45, baseR * 0.44, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = diskGrad;
+      ctx.lineWidth = 9 + pullIntensity * 6;
+      ctx.stroke();
+
+      // Camada interna brilhante em movimento
+      ctx.beginPath();
+      ctx.ellipse(0, 0, baseR * 2.05, baseR * 0.34, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255, 251, 235, 0.85)";
+      ctx.lineWidth = 2.2 + pullIntensity * 1.4;
+      ctx.setLineDash([28, 14, 10, 18]);
+      ctx.lineDashOffset = -timeTick * (42 + pullIntensity * 90);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.restore();
+      ctx.restore();
+
+      // 7. Legenda minimalista abaixo
       ctx.font = "600 11px Segoe UI, sans-serif";
-      ctx.fillStyle = pullIntensity > 0.65 ? "#fed7aa" : "rgba(255,255,255,0.72)";
       ctx.textAlign = "center";
+      ctx.fillStyle = pullIntensity > 0.7 ? "#fef08a" : "rgba(255, 237, 213, 0.78)";
       ctx.fillText(
-        pullIntensity > 0.72 ? "Solte para enviar ao buraco negro" : "Horizonte de Eventos",
+        pullIntensity > 0.72 ? "✦ Solte para enviar ao Horizonte" : "Horizonte de Eventos",
         0,
-        baseR + 24
+        baseR + 30
       );
 
       ctx.restore();
