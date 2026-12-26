@@ -44,12 +44,20 @@
       top: 16px;
       left: 18px;
       right: 18px;
-      z-index: 10;
+      z-index: 20;
       display: flex;
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
       gap: 10px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      flex-shrink: 0;
     }
 
     .pill-badge {
@@ -65,6 +73,46 @@
       gap: 8px;
       color: var(--text);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      min-width: 0;
+      max-width: 48vw;
+    }
+
+    .pill-badge #starCounter {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Alternância Órbita / Álbum */
+    .view-switcher {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(13, 16, 26, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .view-switcher button {
+      border: none;
+      background: transparent;
+      color: rgba(248, 250, 252, 0.72);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .view-switcher button:hover { color: #fff; }
+    .view-switcher button.active {
+      background: rgba(251, 146, 60, 0.34);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.55);
     }
 
     .live-dot {
@@ -818,14 +866,355 @@
     }
     .btn-save:hover { filter: brightness(1.08); }
 
+    /* Chips rápidos de motivo no modal Horizonte de Eventos */
+    .horizon-reasons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 2px 0;
+    }
+
+    .reason-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f3ede6;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .reason-chip:hover { background: rgba(255, 255, 255, 0.12); }
+    .reason-chip.active {
+      background: rgba(217, 119, 54, 0.3);
+      border-color: #fb923c;
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Botão Copiar Link na barra do card */
+    .card-action-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      border-radius: 7px;
+      padding: 2px 7px;
+      font-size: 0.71rem;
+      cursor: pointer;
+    }
+    .card-action-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Selinho postal retrô (crossover Estúdio Postal) */
+    .user-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .postal-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      border: 1.5px dashed rgba(246, 239, 228, 0.68);
+      border-radius: 5px;
+      background: rgba(28, 23, 20, 0.62);
+      backdrop-filter: blur(6px);
+      color: #f6efe4;
+      font-family: "Courier New", monospace;
+      font-size: 0.58rem;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transform: rotate(-3deg);
+      pointer-events: none;
+      flex-shrink: 0;
+      text-align: center;
+      max-width: 112px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .postal-badge strong {
+      font-size: 0.64rem;
+      color: #f3c89b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .postal-badge span {
+      white-space: nowrap;
+      opacity: 0.88;
+    }
+
+    /* Anel de efemeridade (frescor da memória) */
+    .ephemeral-ring {
+      --life: 100%;
+      --ring-color: #fb923c;
+      padding: 3px;
+      background: conic-gradient(
+        var(--ring-color) var(--life),
+        rgba(255, 255, 255, 0.12) 0
+      );
+      transition: opacity 0.25s ease;
+    }
+
+    .btn-save:disabled { opacity: 0.65; cursor: wait; }
+
+    /* Alternância Órbita / Álbum */
+    body.mode-album canvas#skyCanvas,
+    body.mode-album .did-you-know,
+    body.mode-album .star-card {
+      display: none !important;
+    }
+
+    body.mode-album .album-view {
+      display: block !important;
+    }
+
+    .album-view {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      overflow-y: auto;
+      touch-action: pan-y;
+      user-select: text;
+      padding: 78px 18px 40px;
+      background: radial-gradient(ellipse at 50% 10%, rgba(28, 35, 68, 0.72) 0%, rgba(7, 10, 23, 0.96) 62%, #03040a 100%);
+    }
+
+    .album-view::-webkit-scrollbar { width: 6px; }
+    .album-view::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 6px; }
+
+    .album-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .album-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(14, 17, 27, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 12px 14px;
+      backdrop-filter: blur(14px);
+    }
+
+    .album-search {
+      flex: 1;
+      min-width: 200px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 8px 12px;
+      color: #fff;
+      font-size: 0.83rem;
+      outline: none;
+    }
+
+    .album-search:focus { border-color: var(--accent); }
+
+    .album-city-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .city-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .city-chip:hover { color: #fff; }
+    .city-chip.active {
+      background: rgba(251, 146, 60, 0.25);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .album-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: rgba(14, 17, 27, 0.55);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+    }
+
+    .album-card {
+      background: rgba(18, 22, 34, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 20px;
+      padding: 14px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .album-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 146, 60, 0.4);
+    }
+
+    .album-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .album-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .album-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      flex-shrink: 0;
+    }
+
+    .album-avatar .avatar-inner {
+      border-radius: 10px;
+      font-size: 1.3rem;
+    }
+
+    .album-meta { min-width: 0; }
+    .album-meta h4 {
+      font-size: 0.9rem;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .album-meta span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .album-desc {
+      font-size: 0.79rem;
+      line-height: 1.38;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 7px 10px;
+      word-break: break-word;
+    }
+
+    .album-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+
+    .album-card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    .album-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .album-btn:hover {
+      background: rgba(251, 146, 60, 0.22);
+      border-color: rgba(251, 146, 60, 0.55);
+    }
+
+    .album-btn.icon-only {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+    }
+
+    .album-btn.danger:hover {
+      background: rgba(239, 68, 68, 0.24);
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
     @media (max-width: 820px) {
+      .topbar {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pill-badge {
+        max-width: 100%;
+        flex: 1 1 100%;
+        justify-content: center;
+      }
+      .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .btn-launch {
+        padding: 8px 13px;
+        font-size: 0.78rem;
+      }
+      .toast { top: 106px; }
       .did-you-know {
-        top: 62px;
+        top: 108px;
         bottom: auto;
-        left: 18px;
-        right: 18px;
+        left: 14px;
+        right: 14px;
         max-width: none;
       }
+      .album-view { padding: 114px 14px 36px; }
       .star-card {
         left: 50%;
         right: auto;
@@ -845,10 +1234,27 @@
       <span class="live-dot"></span>
       <span id="starCounter">Conectando ao Archive Furrus TO...</span>
     </div>
-    <button class="btn-launch" id="openDrawerBtn">✦ Registrar Memória</button>
+    <div class="topbar-actions">
+      <div class="view-switcher" role="tablist" aria-label="Modo de visualização">
+        <button type="button" class="active" data-view="orbit" role="tab" aria-selected="true">✦ Órbita</button>
+        <button type="button" data-view="album" role="tab" aria-selected="false">▦ Álbum</button>
+      </div>
+      <button class="btn-launch" id="openDrawerBtn">✦ Registrar Memória</button>
+    </div>
   </header>
 
   <div class="toast" id="toastMsg"></div>
+
+  <!-- Visualização em Álbum / Linha do Tempo -->
+  <section class="album-view" id="albumView" aria-label="Álbum de memórias">
+    <div class="album-inner">
+      <div class="album-toolbar">
+        <input type="search" class="album-search" id="albumSearch" placeholder="Buscar por título, autor ou descrição..." autocomplete="off" />
+        <div class="album-city-chips" id="albumCityChips"></div>
+      </div>
+      <div class="album-grid" id="albumGrid"></div>
+    </div>
+  </section>
 
   <!-- Pílula discreta "Você sabia..." (troca de 2 em 2 minutos) -->
   <div class="did-you-know" id="dykBox" title="Clique para ver outra curiosidade">
@@ -868,7 +1274,13 @@
         O pedido será enviado ao admin pelo Discord para aprovação — até lá, a estrela continua segura em órbita.
       </p>
       <div class="bh-star-preview" id="bhStarPreview">🦊 Memória</div>
-      <input type="text" id="bhReasonInput" placeholder="Motivo opcional (ex: duplicada, pedida pelo autor...)" maxlength="140" autocomplete="off" />
+      <div class="horizon-reasons" id="horizonReasons">
+        <button type="button" class="reason-chip active" data-reason="remocao">Pedido de remoção</button>
+        <button type="button" class="reason-chip" data-reason="foto_errada">Foto/avatar errado</button>
+        <button type="button" class="reason-chip" data-reason="dados">Info incorreta</button>
+        <button type="button" class="reason-chip" data-reason="outro">Outro</button>
+      </div>
+      <input type="text" id="bhReasonInput" placeholder="Detalhes opcionais (ex: duplicada, pedida pelo autor...)" maxlength="300" autocomplete="off" />
       <div class="bh-actions">
         <button type="button" class="btn-bh-cancel" id="bhCancelBtn">Deixar em órbita</button>
         <button type="button" class="btn-bh-confirm" id="bhConfirmBtn">Enviar pedido</button>
@@ -883,6 +1295,7 @@
       <div class="window-bar">
         <span>Archive Furrus TO • Sistema Estelar</span>
         <div class="window-actions">
+          <button class="card-action-btn" id="copyLinkBtn" title="Copiar link direto desta memória">🔗 Link</button>
           <button class="delete-memory-btn" id="deleteMemoryBtn" title="Solicitar remoção no buraco negro">🕳️ Remover</button>
           <button class="close-card" id="closeCardBtn" title="Soltar cordinha">✕</button>
         </div>
@@ -905,11 +1318,14 @@
         </div>
 
         <div class="profile-row">
-          <div class="avatar-box" id="cardAvatarBox">
+          <div class="avatar-box ephemeral-ring" id="cardAvatarBox">
             <div class="avatar-inner" id="cardEmoji">🦊</div>
           </div>
           <div class="user-meta">
-            <h2><span id="cardTitle">Furmeet Palmas</span></h2>
+            <div class="user-title-row">
+              <h2 id="cardTitle">Furmeet Palmas</h2>
+              <div id="cardPostalSlot"></div>
+            </div>
             <div class="meta-tags">
               <span class="meta-pill" id="cardLocation">📍 Palmas - TO</span>
               <span class="meta-pill" id="cardDate">📅 2026</span>
@@ -1036,8 +1452,20 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, set, remove, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // 🕳️ WEBHOOK DO DISCORD PARA PEDIDOS DE EXCLUSÃO (BURACO NEGRO)
-    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1583283218361352324/8ODAC0eObiApajQXU3n_tHuzChnvuAyajXJB26CeQVWda-R7GHeEkF5iblRyTADFbYeU";
+    // Proxy seguro no Cloudflare Worker (a URL secreta do Discord fica só nos Secrets da Cloudflare)
+    const MODERATION_PROXY_URL = "https://starstatus-webhook-proxy.luizgustavo2010dantas.workers.dev";
+    const HORIZON_COOLDOWN_KEY = "starstatus_horizon_last_sent";
+    const HORIZON_COOLDOWN_MS = 30_000;
+    const EPHEMERAL_WINDOW_HOURS = 168; // 7 dias para o anel de frescor suavizar lentamente
+
+    const REASON_LABELS = {
+      remocao: "Pedido de remoção",
+      foto_errada: "Foto/avatar errado",
+      dados: "Informação incorreta",
+      outro: "Outro motivo"
+    };
+
+    const MONTHS_PT = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"];
 
     const firebaseConfig = {
       apiKey: "AIzaSyCkhFbXFY2vHoFR3WxnED4FKRz9uRxx1oB",
@@ -1072,7 +1500,144 @@
 
     let selectedColor = PRESET_COLORS[0];
     let sonaAvatarDataUrl = "";
+    let currentView = "orbit"; // "orbit" | "album"
+    let albumCityFilter = "__ALL__";
+    let albumSearchQuery = "";
+    let isPagePaused = document.hidden;
+    let rafId = null;
+    let didCheckInitialSharedId = false;
+    let selectedHorizonReason = "remocao";
+    let horizonCountdownTimer = null;
     const imageCache = new Map();
+
+    // --- Helpers de Segurança e Formatação ---
+    function isSafeExternalUrl(url) {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function isSafeImageSrc(src) {
+      if (!src || typeof src !== "string") return false;
+      return src.startsWith("data:image/") || isSafeExternalUrl(src);
+    }
+
+    function formatStampCity(rawCity) {
+      const clean = String(rawCity || "Tocantins").trim();
+      if (!clean) return "TOCANTINS • TO";
+      if (/\s*-\s*TO$/i.test(clean)) {
+        return clean.replace(/\s*-\s*TO$/i, "").trim().toUpperCase() + " • TO";
+      }
+      if (/online|discord/i.test(clean) || clean.includes("•")) {
+        return clean.toUpperCase();
+      }
+      return clean.toUpperCase();
+    }
+
+    function formatStampDate(createdAtMs, fallbackDate) {
+      const ts = Number(createdAtMs);
+      if (Number.isFinite(ts) && ts > 0) {
+        const d = new Date(ts);
+        return `${String(d.getDate()).padStart(2, "0")} ${MONTHS_PT[d.getMonth()]} ${d.getFullYear()}`;
+      }
+      return String(fallbackDate || "2026").toUpperCase();
+    }
+
+    function createPostalBadge(city, createdAtMs, fallbackDate) {
+      const badge = document.createElement("div");
+      badge.className = "postal-badge";
+      const cityEl = document.createElement("strong");
+      cityEl.textContent = formatStampCity(city);
+      const dateEl = document.createElement("span");
+      dateEl.textContent = formatStampDate(createdAtMs, fallbackDate);
+      badge.append(cityEl, dateEl);
+      return badge;
+    }
+
+    function getEphemeralRatio(createdAtMs, maxAgeHours = EPHEMERAL_WINDOW_HOURS) {
+      const ts = Number(createdAtMs);
+      if (!Number.isFinite(ts) || ts <= 0) return 0.25;
+      const ageHours = Math.max(0, (Date.now() - ts) / 3_600_000);
+      return Math.max(0.14, Math.min(1, 1 - ageHours / maxAgeHours));
+    }
+
+    function formatAgeLabel(createdAtMs) {
+      const ts = Number(createdAtMs);
+      if (!Number.isFinite(ts) || ts <= 0) return "registro antigo";
+      const mins = Math.max(0, Math.floor((Date.now() - ts) / 60_000));
+      if (mins < 1) return "agora mesmo";
+      if (mins < 60) return `há ${mins} min`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `há ${hrs}h`;
+      return `há ${Math.floor(hrs / 24)}d`;
+    }
+
+    function applyEphemeralLife(ringEl, createdAtMs, ringColor) {
+      const ratio = getEphemeralRatio(createdAtMs);
+      ringEl.style.setProperty("--life", `${Math.round(ratio * 100)}%`);
+      if (ringColor) ringEl.style.setProperty("--ring-color", ringColor);
+      ringEl.style.opacity = String(0.68 + ratio * 0.32);
+      ringEl.title = `Frescor da memória: ${Math.round(ratio * 100)}% (${formatAgeLabel(createdAtMs)})`;
+    }
+
+    function renderAvatarContent(container, node) {
+      container.textContent = "";
+      const sonaSrc = node.sonaAvatar || node.thumb || "";
+      if (isSafeImageSrc(sonaSrc) && !node.disconnected) {
+        const img = document.createElement("img");
+        img.src = sonaSrc;
+        img.alt = `Avatar de ${node.author || "Fursona"}`;
+        container.appendChild(img);
+      } else {
+        container.textContent = node.disconnected ? "😿" : (node.emoji || "🦊");
+      }
+    }
+
+    // --- Link direto de memória (?id=...) ---
+    function getSharedMemoryId() {
+      return new URLSearchParams(window.location.search).get("id");
+    }
+
+    function buildMemoryShareUrl(memoryId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("id", memoryId);
+      return url.toString();
+    }
+
+    function clearSharedIdFromUrl() {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has("id")) return;
+      url.searchParams.delete("id");
+      window.history.replaceState({}, "", url.toString());
+    }
+
+    async function copyMemoryLink(memoryId) {
+      const link = buildMemoryShareUrl(memoryId);
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(link);
+          showToast("🔗 Link da memória copiado!");
+          return;
+        }
+      } catch {
+        // Fallback para prompt caso clipboard esteja bloqueado
+      }
+      window.prompt("Copie o link desta memória:", link);
+    }
+
+    // --- Cooldown local do Horizonte de Eventos ---
+    function getHorizonWaitSeconds() {
+      const last = Number(localStorage.getItem(HORIZON_COOLDOWN_KEY) || 0);
+      const diff = HORIZON_COOLDOWN_MS - (Date.now() - last);
+      return diff > 0 ? Math.ceil(diff / 1000) : 0;
+    }
+
+    function markHorizonSent() {
+      localStorage.setItem(HORIZON_COOLDOWN_KEY, String(Date.now()));
+    }
 
     // --- Toast Helper ---
     const toastEl = document.getElementById("toastMsg");
@@ -1099,10 +1664,14 @@
     const dykText = document.getElementById("dykText");
 
     function rotateTrivia() {
+      if (isPagePaused || currentView !== "orbit") return;
       dykBox.classList.add("fading");
       setTimeout(() => {
         triviaIndex = (triviaIndex + 1) % TRIVIA_LIST.length;
-        dykText.innerHTML = `<strong>Você sabia?</strong> ${TRIVIA_LIST[triviaIndex]}`;
+        dykText.textContent = "";
+        const strong = document.createElement("strong");
+        strong.textContent = "Você sabia?";
+        dykText.append(strong, document.createTextNode(" " + TRIVIA_LIST[triviaIndex]));
         dykBox.classList.remove("fading");
       }, 450);
     }
@@ -1160,28 +1729,40 @@
       osc.stop(audioCtx.currentTime + 0.7);
     }
 
-    // --- Compressão leve do Avatar do Fursona no navegador ---
-    function compressSonaAvatar(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const size = 200;
-            const c = document.createElement("canvas");
-            c.width = size;
-            c.height = size;
-            const cctx = c.getContext("2d");
-            const minSide = Math.min(img.width, img.height);
-            const sx = (img.width - minSide) / 2;
-            const sy = (img.height - minSide) / 2;
-            cctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-            resolve(c.toDataURL("image/jpeg", 0.78));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
+    // --- Compressão WebP/JPEG do Avatar do Fursona no navegador ---
+    async function compressSonaAvatar(file, { size = 240, quality = 0.8 } = {}) {
+      if (!file || !file.type.startsWith("image/")) {
+        throw new Error("Selecione um arquivo de imagem válido.");
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        throw new Error("Imagem muito grande (máx. 15 MB).");
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = () => reject(new Error("Não foi possível ler esta imagem."));
+          el.src = objectUrl;
+        });
+
+        const c = document.createElement("canvas");
+        c.width = size;
+        c.height = size;
+        const cctx = c.getContext("2d");
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        cctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+
+        const webp = c.toDataURL("image/webp", quality);
+        return webp.startsWith("data:image/webp")
+          ? webp
+          : c.toDataURL("image/jpeg", 0.78);
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
     }
 
     // --- Canvas Céu Estrelado + Sistemas Orbitais & Buraco Negro ---
@@ -1238,8 +1819,31 @@
     window.addEventListener("resize", resize);
     resize();
 
+    function shouldRunAnimation() {
+      return !isPagePaused && currentView === "orbit";
+    }
+
+    function startAnimationLoop() {
+      if (!rafId && shouldRunAnimation()) {
+        rafId = requestAnimationFrame(animate);
+      }
+    }
+
+    function stopAnimationLoop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      isPagePaused = document.hidden;
+      if (isPagePaused) stopAnimationLoop();
+      else startAnimationLoop();
+    });
+
     setInterval(() => {
-      if (document.visibilityState === "visible") {
+      if (shouldRunAnimation()) {
         shootingStars.push({
           x: Math.random() * w * 0.7,
           y: Math.random() * h * 0.3,
@@ -1295,7 +1899,7 @@
     }
 
     function getCachedImage(src) {
-      if (!src) return null;
+      if (!isSafeImageSrc(src)) return null;
       if (imageCache.has(src)) return imageCache.get(src);
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -1410,6 +2014,203 @@
       });
     }
 
+    // --- Alternador Órbita / Álbum ---
+    const albumCityChips = document.getElementById("albumCityChips");
+    const albumGrid = document.getElementById("albumGrid");
+    const albumSearch = document.getElementById("albumSearch");
+
+    function setStarStatusView(viewMode) {
+      currentView = viewMode === "album" ? "album" : "orbit";
+      const isAlbum = currentView === "album";
+      document.body.classList.toggle("mode-album", isAlbum);
+      document.querySelectorAll(".view-switcher button").forEach((btn) => {
+        const active = btn.dataset.view === currentView;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      if (isAlbum) {
+        stopAnimationLoop();
+        renderAlbumView();
+      } else {
+        startAnimationLoop();
+      }
+    }
+
+    document.querySelectorAll(".view-switcher button").forEach((btn) => {
+      btn.addEventListener("click", () => setStarStatusView(btn.dataset.view));
+    });
+
+    albumSearch.addEventListener("input", () => {
+      albumSearchQuery = albumSearch.value.trim().toLowerCase();
+      renderAlbumGrid();
+    });
+
+    function renderAlbumCityChips() {
+      const cities = [...new Set(
+        liveNodes
+          .flatMap((n) => [n.location, n.destination])
+          .map((s) => String(s || "").trim())
+          .filter(Boolean)
+      )].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+      if (albumCityFilter !== "__ALL__" && !cities.includes(albumCityFilter)) {
+        albumCityFilter = "__ALL__";
+      }
+
+      albumCityChips.textContent = "";
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "city-chip" + (albumCityFilter === "__ALL__" ? " active" : "");
+      allBtn.textContent = "Todas";
+      allBtn.addEventListener("click", () => {
+        albumCityFilter = "__ALL__";
+        renderAlbumView();
+      });
+      albumCityChips.appendChild(allBtn);
+
+      cities.forEach((city) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "city-chip" + (albumCityFilter === city ? " active" : "");
+        btn.textContent = city.replace(/\s*-\s*TO$/i, "").trim();
+        btn.addEventListener("click", () => {
+          albumCityFilter = city;
+          renderAlbumView();
+        });
+        albumCityChips.appendChild(btn);
+      });
+    }
+
+    function renderAlbumGrid() {
+      albumGrid.textContent = "";
+      const filtered = [...liveNodes]
+        .filter((n) => {
+          const matchesCity =
+            albumCityFilter === "__ALL__" ||
+            (n.location || "").trim() === albumCityFilter ||
+            (n.destination || "").trim() === albumCityFilter;
+          if (!matchesCity) return false;
+          if (!albumSearchQuery) return true;
+          const haystack = [n.title, n.author, n.desc, n.location, n.destination, n.date]
+            .map((v) => String(v || "").toLowerCase())
+            .join(" ");
+          return haystack.includes(albumSearchQuery);
+        })
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "album-empty";
+        empty.textContent = liveNodes.length === 0
+          ? "Nenhuma memória registrada ainda. Clique em ✦ Registrar Memória para criar a primeira!"
+          : "Nenhuma memória encontrada com esse filtro.";
+        albumGrid.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((node) => {
+        const card = document.createElement("article");
+        card.className = "album-card";
+
+        const head = document.createElement("div");
+        head.className = "album-card-head";
+
+        const identity = document.createElement("div");
+        identity.className = "album-identity";
+
+        const ring = document.createElement("div");
+        ring.className = "album-avatar ephemeral-ring";
+        applyEphemeralLife(ring, node.createdAt, node.color || "#fb923c");
+
+        const inner = document.createElement("div");
+        inner.className = "avatar-inner";
+        renderAvatarContent(inner, node);
+        ring.appendChild(inner);
+
+        const meta = document.createElement("div");
+        meta.className = "album-meta";
+
+        const h4 = document.createElement("h4");
+        h4.textContent = `${node.emoji || "🦊"} ${node.title || "Memória Furrus TO"}`;
+
+        const sub = document.createElement("span");
+        const locLabel = hasValidRoute(node)
+          ? `∞ ${node.location.trim()} ➔ ${node.destination.trim()}`
+          : (node.location || "Tocantins");
+        sub.textContent = `por ${node.author || "Guará"} • ${locLabel}`;
+
+        meta.append(h4, sub);
+        identity.append(ring, meta);
+        head.append(identity, createPostalBadge(node.location, node.createdAt, node.date));
+        card.appendChild(head);
+
+        if (node.desc) {
+          const desc = document.createElement("div");
+          desc.className = "album-desc";
+          desc.textContent = node.desc;
+          card.appendChild(desc);
+        }
+
+        const totalReactions = Object.values(node.reactions || {}).reduce(
+          (sum, map) => sum + Object.keys(map || {}).length,
+          0
+        );
+        const totalComments = Object.keys(node.comments || {}).length;
+
+        const stats = document.createElement("div");
+        stats.className = "album-stats";
+        stats.textContent = `🐾 ${totalReactions} reações • 💬 ${totalComments} comentários • ⏳ ${formatAgeLabel(node.createdAt)}`;
+        card.appendChild(stats);
+
+        const actions = document.createElement("div");
+        actions.className = "album-card-actions";
+
+        const orbitBtn = document.createElement("button");
+        orbitBtn.type = "button";
+        orbitBtn.className = "album-btn";
+        orbitBtn.textContent = "✦ Ver na Órbita";
+        orbitBtn.addEventListener("click", () => {
+          setStarStatusView("orbit");
+          openStarCard(node, true);
+        });
+
+        const linkBtn = document.createElement("button");
+        linkBtn.type = "button";
+        linkBtn.className = "album-btn icon-only";
+        linkBtn.title = "Copiar link direto";
+        linkBtn.textContent = "🔗";
+        linkBtn.addEventListener("click", () => copyMemoryLink(node.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "album-btn icon-only danger";
+        delBtn.title = "Solicitar remoção no Horizonte de Eventos";
+        delBtn.textContent = "🕳️";
+        delBtn.addEventListener("click", () => openBlackHoleModal(node));
+
+        actions.append(orbitBtn, linkBtn, delBtn);
+
+        if (isSafeExternalUrl((node.photoLink || "").trim())) {
+          const photoA = document.createElement("a");
+          photoA.className = "album-btn icon-only";
+          photoA.href = node.photoLink.trim();
+          photoA.target = "_blank";
+          photoA.rel = "noopener noreferrer";
+          photoA.title = "Abrir no Google Fotos";
+          photoA.textContent = "📸";
+          actions.insertBefore(photoA, linkBtn);
+        }
+
+        card.appendChild(actions);
+        albumGrid.appendChild(card);
+      });
+    }
+
+    function renderAlbumView() {
+      renderAlbumCityChips();
+      renderAlbumGrid();
+    }
+
     // --- Escuta o Arquivo Furrus TO em tempo real ---
     onValue(archiveRef, (snapshot) => {
       const data = snapshot.val() || {};
@@ -1464,10 +2265,24 @@
         }
       });
 
+      if (!didCheckInitialSharedId) {
+        didCheckInitialSharedId = true;
+        const sharedId = getSharedMemoryId();
+        if (sharedId) {
+          const sharedNode = liveNodes.find((n) => n.id === sharedId);
+          if (sharedNode) openStarCard(sharedNode, false);
+          else if (entries.length > 0) showToast("🔎 Memória do link não encontrada.");
+        }
+      }
+
       if (selectedNodeId) {
         const current = liveNodes.find((n) => n.id === selectedNodeId);
         if (current) renderCardContent(current);
         else closeStarCard();
+      }
+
+      if (currentView === "album") {
+        renderAlbumView();
       }
     });
 
@@ -1485,19 +2300,17 @@
 
     function renderCardContent(node) {
       const activeColor = node.disconnected ? "#64748b" : (node.color || "#fb923c");
-      const sonaSrc = node.sonaAvatar || node.thumb || "";
-
       const cardEmojiEl = document.getElementById("cardEmoji");
-      if (sonaSrc && !node.disconnected) {
-        cardEmojiEl.innerHTML = `<img src="${sonaSrc}" alt="Fursona" />`;
-      } else {
-        cardEmojiEl.textContent = node.disconnected ? "😿" : (node.emoji || "🦊");
-      }
+      renderAvatarContent(cardEmojiEl, node);
 
-      document.getElementById("cardAvatarBox").style.background = `linear-gradient(135deg, rgba(255,255,255,0.55), ${activeColor})`;
+      applyEphemeralLife(document.getElementById("cardAvatarBox"), node.createdAt, activeColor);
       document.getElementById("tetherRing").style.background = activeColor;
       document.getElementById("tetherRing").style.boxShadow = `0 0 12px ${activeColor}`;
       document.getElementById("cardTitle").textContent = node.title || "Memória Furrus TO";
+
+      const postalSlot = document.getElementById("cardPostalSlot");
+      postalSlot.textContent = "";
+      postalSlot.appendChild(createPostalBadge(node.location, node.createdAt, node.date));
 
       const locEl = document.getElementById("cardLocation");
       if (hasValidRoute(node)) {
@@ -1520,7 +2333,7 @@
       const urlPreview = document.getElementById("gphotosUrlPreview");
 
       const link = (node.photoLink || "").trim();
-      if (!link) {
+      if (!link || !isSafeExternalUrl(link)) {
         showcase.classList.add("hidden");
       } else {
         showcase.classList.remove("hidden");
@@ -1556,14 +2369,26 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "react-btn" + (userReacted ? " reacted" : "");
-        btn.innerHTML = `<span>${em}</span>${count > 0 ? `<strong>${count}</strong>` : ""}`;
+        const emSpan = document.createElement("span");
+        emSpan.textContent = em;
+        btn.appendChild(emSpan);
+        if (count > 0) {
+          const countStrong = document.createElement("strong");
+          countStrong.textContent = String(count);
+          btn.appendChild(countStrong);
+        }
         btn.addEventListener("click", async () => {
-          const targetRef = ref(db, `furrus_to_archive/${node.id}/reactions/${em}/${deviceId}`);
-          if (userReacted) {
-            await remove(targetRef);
-          } else {
-            await set(targetRef, true);
-            playChime(880, "sine", 0.35);
+          try {
+            const targetRef = ref(db, `furrus_to_archive/${node.id}/reactions/${em}/${deviceId}`);
+            if (userReacted) {
+              await remove(targetRef);
+            } else {
+              await set(targetRef, true);
+              playChime(880, "sine", 0.35);
+            }
+          } catch (err) {
+            console.error(err);
+            showToast("⚠️ Não foi possível atualizar a reação agora.");
           }
         });
         reactionsBar.appendChild(btn);
@@ -1625,7 +2450,12 @@
       }
       selectedNodeId = null;
       starCard.classList.add("hidden");
+      clearSharedIdFromUrl();
     }
+
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      if (selectedNodeId) copyMemoryLink(selectedNodeId);
+    });
 
     // --- Modal e Disparo do Pedido de Exclusão (Buraco Negro + Discord) ---
     const bhModalBackdrop = document.getElementById("bhModalBackdrop");
@@ -1634,6 +2464,41 @@
     const bhCancelBtn = document.getElementById("bhCancelBtn");
     const bhConfirmBtn = document.getElementById("bhConfirmBtn");
 
+    document.querySelectorAll("#horizonReasons .reason-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        selectedHorizonReason = chip.dataset.reason;
+        document.querySelectorAll("#horizonReasons .reason-chip").forEach((c) => {
+          c.classList.toggle("active", c === chip);
+        });
+      });
+    });
+
+    function stopHorizonCountdown() {
+      if (horizonCountdownTimer) {
+        clearInterval(horizonCountdownTimer);
+        horizonCountdownTimer = null;
+      }
+    }
+
+    function syncHorizonCooldownUI() {
+      stopHorizonCountdown();
+      const update = () => {
+        const waitSec = getHorizonWaitSeconds();
+        if (waitSec > 0) {
+          bhConfirmBtn.disabled = true;
+          bhConfirmBtn.textContent = `Aguarde ${waitSec}s...`;
+        } else {
+          bhConfirmBtn.disabled = false;
+          bhConfirmBtn.textContent = "Enviar pedido";
+          stopHorizonCountdown();
+        }
+      };
+      update();
+      if (getHorizonWaitSeconds() > 0) {
+        horizonCountdownTimer = setInterval(update, 500);
+      }
+    }
+
     function openBlackHoleModal(node) {
       pendingDeleteNode = node;
       const locText = hasValidRoute(node)
@@ -1641,25 +2506,48 @@
         : (node.location || "Tocantins");
       bhStarPreview.textContent = `${node.emoji || "🦊"} ${node.title || "Sem título"} • ${locText} (por ${node.author || "Guará"})`;
       bhReasonInput.value = "";
-      bhConfirmBtn.disabled = false;
-      bhConfirmBtn.textContent = "Enviar pedido";
+      selectedHorizonReason = "remocao";
+      document.querySelectorAll("#horizonReasons .reason-chip").forEach((c) => {
+        c.classList.toggle("active", c.dataset.reason === "remocao");
+      });
+      syncHorizonCooldownUI();
       bhModalBackdrop.classList.remove("hidden");
     }
 
     function closeBlackHoleModal() {
+      stopHorizonCountdown();
       pendingDeleteNode = null;
       bhModalBackdrop.classList.add("hidden");
     }
 
-    async function sendDeleteRequestToDiscord(node, motivo) {
-      const safeTitle = String(node.title || "Sem título");
-      const safeAuthor = String(node.author || "Anônimo");
+    async function sendDeleteRequestViaProxy(node, reasonKey, details) {
+      const safeTitle = String(node.title || "Sem título").slice(0, 80);
+      const safeAuthor = String(node.author || "Anônimo").slice(0, 60);
       const safeCity = hasValidRoute(node)
         ? `${node.location} ➔ ${node.destination}`
         : String(node.location || "Não informada");
-      const safeReason = String(motivo || "Não informado").slice(0, 280);
+      const safeDetails = String(details || "").trim().slice(0, 500);
+      const reasonLabel = REASON_LABELS[reasonKey] || "Outro motivo";
 
-      // 1. Tenta salvar em delete_requests no Firebase (não bloqueia o Discord se regras ainda não estiverem ativas)
+      // 1. Envia pelo proxy seguro no Cloudflare Worker (webhook fica oculto nos Secrets)
+      const res = await fetch(MODERATION_PROXY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          memoryId: node.id,
+          author: `${safeAuthor} (${safeTitle})`.slice(0, 60),
+          city: safeCity.slice(0, 50),
+          reason: reasonKey,
+          details: safeDetails || `Estrela: ${node.emoji || "🦊"} ${safeTitle}`
+        })
+      });
+
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(payload.error || `Falha ao enviar pedido (HTTP ${res.status}).`);
+      }
+
+      // 2. Tenta gravar também em delete_requests no Firebase
       try {
         const reqRef = push(ref(db, "delete_requests"));
         await set(reqRef, {
@@ -1667,39 +2555,13 @@
           title: safeTitle,
           author: safeAuthor,
           location: safeCity,
-          motivo: safeReason,
+          reason: reasonKey,
+          motivo: safeDetails ? `${reasonLabel}: ${safeDetails}` : reasonLabel,
           timestamp: Date.now()
         });
       } catch (fbErr) {
         console.warn("Aviso: não foi possível gravar em delete_requests:", fbErr);
       }
-
-      // 2. Dispara o embed no Webhook do Discord
-      const res = await fetch(DISCORD_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: "StarStatus • Buraco Negro",
-          embeds: [
-            {
-              title: "🕳️ Pedido de sucção recebido!",
-              description: "Alguém enviou uma memória ao horizonte de eventos do **Archive Furrus TO**.",
-              color: 0xfb923c,
-              fields: [
-                { name: "Estrela", value: `${node.emoji || "🦊"} ${safeTitle}`, inline: true },
-                { name: "Autor", value: safeAuthor, inline: true },
-                { name: "Local / Rota", value: safeCity, inline: true },
-                { name: "ID da Memória", value: `\`${node.id}\``, inline: false },
-                { name: "Motivo", value: safeReason, inline: false }
-              ],
-              footer: { text: "StarStatus • Archive Furrus TO" },
-              timestamp: new Date().toISOString()
-            }
-          ]
-        })
-      });
-
-      if (!res.ok) throw new Error("Falha ao enviar para o Discord: " + res.status);
     }
 
     bhCancelBtn.addEventListener("click", closeBlackHoleModal);
@@ -1709,21 +2571,30 @@
 
     bhConfirmBtn.addEventListener("click", async () => {
       if (!pendingDeleteNode) return;
-      const targetNode = pendingDeleteNode;
-      const motivo = bhReasonInput.value.trim();
+      const waitSec = getHorizonWaitSeconds();
+      if (waitSec > 0) {
+        showToast(`⏳ Aguarda ${waitSec}s antes de enviar outro pedido.`);
+        syncHorizonCooldownUI();
+        return;
+      }
 
+      const targetNode = pendingDeleteNode;
+      const details = bhReasonInput.value.trim();
+
+      stopHorizonCountdown();
       bhConfirmBtn.disabled = true;
       bhConfirmBtn.textContent = "Enviando...";
 
       try {
-        await sendDeleteRequestToDiscord(targetNode, motivo);
+        await sendDeleteRequestViaProxy(targetNode, selectedHorizonReason, details);
+        markHorizonSent();
         closeBlackHoleModal();
         showToast("🕳️ Pedido enviado ao Horizonte de Eventos! Aguardando aprovação.");
       } catch (err) {
         console.error(err);
         bhConfirmBtn.disabled = false;
         bhConfirmBtn.textContent = "Tentar novamente";
-        showToast("⚠️ Erro ao enviar o pedido. Tente novamente em instantes.");
+        showToast(`⚠️ ${err?.message || "Erro ao enviar o pedido. Tente novamente em instantes."}`);
       }
     });
 
@@ -1743,7 +2614,7 @@
     }
 
     function onPointerDown(e) {
-      if (swallowingState) return;
+      if (swallowingState || currentView !== "orbit") return;
       const pos = getPointerPos(e);
       pointerDownPos = pos;
       for (let i = liveNodes.length - 1; i >= 0; i--) {
@@ -1930,6 +2801,9 @@
 
     // --- Loop Principal ---
     function animate() {
+      rafId = null;
+      if (!shouldRunAnimation()) return;
+
       ctx.clearRect(0, 0, w, h);
       const perfNow = performance.now();
       timeTick += 0.015;
@@ -2291,7 +3165,8 @@
           ctx.scale(scaleX, scaleY);
         }
 
-        const radiusGlow = isSelected || isHappy ? 44 : 32;
+        const lifeRatio = getEphemeralRatio(n.createdAt);
+        const radiusGlow = (isSelected || isHappy ? 44 : 32) * (0.82 + lifeRatio * 0.25);
         const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, radiusGlow);
         glow.addColorStop(0, coreColor);
         glow.addColorStop(1, "transparent");
@@ -2321,7 +3196,14 @@
 
         ctx.beginPath();
         ctx.arc(0, 0, orbR, 0, Math.PI * 2);
-        ctx.lineWidth = 2.4;
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = n.disconnected ? "rgba(148,163,184,0.45)" : "rgba(255,255,255,0.22)";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, orbR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lifeRatio);
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = "round";
         ctx.strokeStyle = isSwallowing ? "#fde68a" : (n.disconnected ? "#94a3b8" : "#ffffff");
         ctx.stroke();
 
@@ -2358,9 +3240,9 @@
         }
       });
 
-      requestAnimationFrame(animate);
+      startAnimationLoop();
     }
-    animate();
+    startAnimationLoop();
 
     // --- Comentários em Tempo Real ---
     document.getElementById("commentForm").addEventListener("submit", async (e) => {
@@ -2372,12 +3254,18 @@
 
       const author = localStorage.getItem("star_name") || "Furro TO";
       input.value = "";
-      await push(ref(db, `furrus_to_archive/${selectedNodeId}/comments`), {
-        author,
-        text,
-        createdAt: Date.now()
-      });
-      playChime(987.77, "sine", 0.5);
+      try {
+        await push(ref(db, `furrus_to_archive/${selectedNodeId}/comments`), {
+          author,
+          text,
+          createdAt: Date.now()
+        });
+        playChime(987.77, "sine", 0.5);
+      } catch (err) {
+        console.error(err);
+        input.value = text;
+        showToast("⚠️ Não foi possível enviar o comentário agora.");
+      }
     });
 
     // --- Controles da Gaveta Lateral ---
@@ -2403,8 +3291,12 @@
       const author = inAuthor.value.trim() || "Guará";
 
       const previewOrb = document.getElementById("previewOrb");
-      if (sonaAvatarDataUrl) {
-        previewOrb.innerHTML = `<img src="${sonaAvatarDataUrl}" alt="Sona" />`;
+      previewOrb.textContent = "";
+      if (isSafeImageSrc(sonaAvatarDataUrl)) {
+        const img = document.createElement("img");
+        img.src = sonaAvatarDataUrl;
+        img.alt = "Sona";
+        previewOrb.appendChild(img);
       } else {
         previewOrb.textContent = emoji;
       }
@@ -2442,12 +3334,24 @@
     inSonaFile.addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      document.getElementById("sonaLabel").textContent = "⏳ Preparando avatar do Sona...";
-      sonaAvatarDataUrl = await compressSonaAvatar(file);
-      localStorage.setItem("star_sona_avatar", sonaAvatarDataUrl);
-      document.getElementById("sonaLabel").textContent = "✅ Avatar do Sona carregado!";
-      clearSonaBtn.classList.remove("hidden");
-      updateDrawerPreview();
+      const sonaLabel = document.getElementById("sonaLabel");
+      sonaLabel.textContent = "⏳ Comprimindo avatar do Sona...";
+      try {
+        sonaAvatarDataUrl = await compressSonaAvatar(file);
+        try {
+          localStorage.setItem("star_sona_avatar", sonaAvatarDataUrl);
+        } catch {
+          // Segue sem persistir localmente se atingir limite de storage
+        }
+        sonaLabel.textContent = "✅ Avatar do Sona pronto!";
+        clearSonaBtn.classList.remove("hidden");
+        updateDrawerPreview();
+      } catch (err) {
+        console.error(err);
+        sonaLabel.textContent = "🐾 Subir imagem do meu Sona";
+        inSonaFile.value = "";
+        showToast(`⚠️ ${err?.message || "Erro ao carregar a imagem."}`);
+      }
     });
 
     clearSonaBtn.addEventListener("click", () => {
@@ -2467,7 +3371,7 @@
       inAuthor.value = localStorage.getItem("star_name") || "";
       inEmoji.value = localStorage.getItem("star_emoji") || "🦊";
       const savedSona = localStorage.getItem("star_sona_avatar") || "";
-      sonaAvatarDataUrl = savedSona;
+      sonaAvatarDataUrl = isSafeImageSrc(savedSona) ? savedSona : "";
       if (savedSona) {
         document.getElementById("sonaLabel").textContent = "✅ Avatar do Sona salvo!";
         clearSonaBtn.classList.remove("hidden");
@@ -2491,41 +3395,65 @@
     document.getElementById("closeCardBtn").addEventListener("click", closeStarCard);
 
     document.getElementById("publishBtn").addEventListener("click", async () => {
+      const publishBtn = document.getElementById("publishBtn");
       const title = inTitle.value.trim();
       const emoji = inEmoji.value.trim() || "🦊";
       const location = inLocation.value.trim() || "Palmas - TO";
       const destination = inDestination.value.trim();
       const date = inDate.value.trim() || "2026";
-      const photoLink = inPhotoLink.value.trim();
+      const rawPhotoLink = inPhotoLink.value.trim();
+      const photoLink = rawPhotoLink && isSafeExternalUrl(rawPhotoLink) ? rawPhotoLink : "";
       const desc = inDesc.value.trim();
       const author = inAuthor.value.trim() || "Guará";
 
-      if (!title) return alert("Coloca um título para essa memória!");
+      if (!title) {
+        showToast("Coloca um título para essa memória!");
+        inTitle.focus();
+        return;
+      }
 
-      localStorage.setItem("star_name", author);
-      localStorage.setItem("star_emoji", emoji);
-      localStorage.setItem("star_color", selectedColor);
+      if (rawPhotoLink && !photoLink) {
+        showToast("⚠️ O link de fotos precisa começar com https:// ou http://.");
+        inPhotoLink.focus();
+        return;
+      }
 
-      await push(archiveRef, {
-        title,
-        emoji,
-        color: selectedColor,
-        location,
-        destination,
-        date,
-        photoLink,
-        sonaAvatar: sonaAvatarDataUrl,
-        desc,
-        author,
-        createdAt: Date.now()
-      });
+      publishBtn.disabled = true;
+      publishBtn.textContent = "Salvando...";
 
-      playHappyChord();
-      closeDrawer();
-      inTitle.value = "";
-      inDestination.value = "";
-      inPhotoLink.value = "";
-      inDesc.value = "";
+      try {
+        localStorage.setItem("star_name", author);
+        localStorage.setItem("star_emoji", emoji);
+        localStorage.setItem("star_color", selectedColor);
+
+        await push(archiveRef, {
+          title,
+          emoji,
+          color: selectedColor,
+          location,
+          destination,
+          date,
+          photoLink,
+          sonaAvatar: sonaAvatarDataUrl,
+          desc,
+          author,
+          createdAt: Date.now()
+        });
+
+        playHappyChord();
+        closeDrawer();
+        inTitle.value = "";
+        inDestination.value = "";
+        inPhotoLink.value = "";
+        inDesc.value = "";
+        showToast("✦ Memória salva na constelação TO!");
+      } catch (err) {
+        console.error(err);
+        showToast("⚠️ Não foi possível salvar agora. Verifique a conexão ou as regras.");
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = "✦ Salvar na Constelação TO";
+      }
     });
   </script>
 </body>
