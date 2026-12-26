@@ -115,6 +115,255 @@
       box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.55);
     }
 
+    .launch-label-short { display: none; }
+
+    /* Botões compactos da barra superior (Constelação & Story) */
+    .btn-topbar-tool {
+      pointer-events: auto;
+      background: rgba(13, 16, 26, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      color: rgba(248, 250, 252, 0.88);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-topbar-tool:hover {
+      border-color: rgba(251, 146, 60, 0.5);
+      color: #fff;
+    }
+
+    .btn-topbar-tool:active { transform: scale(0.95); }
+
+    .btn-topbar-tool.active {
+      background: rgba(250, 204, 21, 0.24);
+      border-color: rgba(250, 204, 21, 0.65);
+      color: #fef08a;
+    }
+
+    .btn-topbar-tool:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Flash suave ao fotografar o céu (Story 9:16) */
+    .camera-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(255, 251, 235, 0.82);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.36s ease-out;
+    }
+    .camera-flash.flash {
+      opacity: 1;
+      transition: opacity 0.04s linear;
+    }
+
+    /* Mini-CD holográfico (música da memória) */
+    @keyframes spinCd {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .mini-cd-widget {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.08), rgba(251, 146, 60, 0.09));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .mini-cd-widget.hidden { display: none; }
+
+    .mini-cd-disc {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.58);
+      cursor: pointer;
+      background:
+        radial-gradient(circle at center, #0d101b 0 18%, rgba(255, 255, 255, 0.85) 19% 25%, rgba(20, 23, 34, 0.45) 26% 30%, transparent 31%),
+        conic-gradient(
+          from 0deg,
+          #e2e8f0,
+          #7dd3fc,
+          #f9a8d4,
+          #fde68a,
+          #c4b5fd,
+          #e2e8f0,
+          #67e8f9,
+          #fbcfe8,
+          #e2e8f0
+        );
+      box-shadow: 0 0 14px rgba(251, 146, 60, 0.25), inset 0 0 6px rgba(255, 255, 255, 0.45);
+      animation: spinCd 4.8s linear infinite;
+    }
+
+    .mini-cd-disc.paused {
+      animation-play-state: paused;
+    }
+
+    .mini-cd-disc::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, transparent 45%, rgba(255, 255, 255, 0.22) 100%);
+      pointer-events: none;
+    }
+
+    .mini-cd-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mini-cd-meta strong {
+      display: block;
+      font-size: 0.78rem;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-cd-meta span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-cd-link {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mini-cd-link.hidden { display: none; }
+    .mini-cd-link:hover { background: var(--accent); color: #111; }
+
+    /* Mini-CD compacto no modo Álbum */
+    .album-music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 100%;
+      padding: 4px 10px 4px 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #e2e8f0;
+      font-size: 0.71rem;
+      text-decoration: none;
+      align-self: flex-start;
+    }
+
+    a.album-music-pill:hover {
+      border-color: rgba(251, 146, 60, 0.5);
+      background: rgba(251, 146, 60, 0.14);
+    }
+
+    .album-music-disc {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background:
+        radial-gradient(circle at center, #0d101b 0 24%, transparent 25%),
+        conic-gradient(#e2e8f0, #7dd3fc, #f9a8d4, #fde68a, #c4b5fd, #e2e8f0);
+      animation: spinCd 4.8s linear infinite;
+    }
+
+    .album-music-pill span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 185px;
+    }
+
+    /* Card da Estrela-Guia (Boas-vindas) */
+    .guide-tips-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guide-tip-item {
+      font-size: 0.75rem;
+      line-height: 1.35;
+      color: #e2e8f0;
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.2);
+      border-radius: 10px;
+      padding: 6px 9px;
+    }
+
+    .guide-tip-item strong { color: #fde68a; }
+
+    .guide-quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .guide-cta-btn {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-radius: 10px;
+      padding: 7px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .guide-cta-btn.primary {
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #111;
+    }
+
+    .guide-card-accent {
+      border-color: rgba(253, 224, 71, 0.5) !important;
+      background: linear-gradient(155deg, rgba(36, 30, 18, 0.88), rgba(18, 22, 34, 0.88)) !important;
+    }
+
+    .postal-badge.guide-stamp {
+      border-color: rgba(253, 224, 71, 0.8);
+      background: rgba(66, 48, 12, 0.65);
+    }
+
+    .postal-badge.guide-stamp strong {
+      color: #fef08a;
+    }
+
     .live-dot {
       width: 8px;
       height: 8px;
@@ -1201,11 +1450,25 @@
       .topbar-actions {
         width: 100%;
         justify-content: space-between;
+        gap: 6px;
+      }
+      .view-switcher button {
+        padding: 6px 9px;
+        font-size: 0.74rem;
+      }
+      .btn-topbar-tool {
+        padding: 7px 10px;
+        font-size: 0.82rem;
+      }
+      .btn-topbar-tool .tool-label {
+        display: none;
       }
       .btn-launch {
-        padding: 8px 13px;
-        font-size: 0.78rem;
+        padding: 8px 12px;
+        font-size: 0.76rem;
       }
+      .launch-label-long { display: none; }
+      .launch-label-short { display: inline; }
       .toast { top: 106px; }
       .did-you-know {
         top: 108px;
@@ -1239,11 +1502,14 @@
         <button type="button" class="active" data-view="orbit" role="tab" aria-selected="true">✦ Órbita</button>
         <button type="button" data-view="album" role="tab" aria-selected="false">▦ Álbum</button>
       </div>
-      <button class="btn-launch" id="openDrawerBtn">✦ Registrar Memória</button>
+      <button type="button" class="btn-topbar-tool" id="toggleLinesBtn" title="Ligar memórias em ordem cronológica" aria-pressed="false">⊹ <span class="tool-label">Constelação</span></button>
+      <button type="button" class="btn-topbar-tool" id="storyShotBtn" title="Gerar PNG 9:16 para Instagram Stories ou Discord">📸 <span class="tool-label">Story</span></button>
+      <button class="btn-launch" id="openDrawerBtn">✦ <span class="launch-label-long">Registrar Memória</span><span class="launch-label-short">Registrar</span></button>
     </div>
   </header>
 
   <div class="toast" id="toastMsg"></div>
+  <div class="camera-flash" id="cameraFlash" aria-hidden="true"></div>
 
   <!-- Visualização em Álbum / Linha do Tempo -->
   <section class="album-view" id="albumView" aria-label="Álbum de memórias">
@@ -1333,6 +1599,16 @@
             </div>
             <div class="mood-bubble" id="cardDesc">...</div>
           </div>
+        </div>
+
+        <!-- Mini-CD holográfico (música opcional da memória) -->
+        <div class="mini-cd-widget hidden" id="miniCdWidget">
+          <button type="button" class="mini-cd-disc" id="miniCdDisc" title="Clique para pausar/retomar o giro do CD" aria-label="Pausar ou retomar giro do CD"></button>
+          <div class="mini-cd-meta">
+            <strong id="miniCdTitle">Música do momento</strong>
+            <span id="miniCdSubtitle">Trilha sonora desta memória</span>
+          </div>
+          <a class="mini-cd-link hidden" id="miniCdLink" href="#" target="_blank" rel="noopener noreferrer">Ouvir ↗</a>
         </div>
 
         <!-- Reações ao vivo -->
@@ -1434,6 +1710,17 @@
       <input type="url" id="inPhotoLink" placeholder="https://photos.app.goo.gl/..." />
     </div>
 
+    <div class="two-col">
+      <div class="field">
+        <label>💿 Música do momento (opcional)</label>
+        <input type="text" id="inMusicTitle" placeholder="Ex: Faixa - Artista" maxlength="60" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>Link da música (opcional)</label>
+        <input type="url" id="inMusicUrl" placeholder="Spotify ou YouTube..." maxlength="500" />
+      </div>
+    </div>
+
     <div class="field">
       <label>Cor da Estrela (24 tons)</label>
       <div class="color-grid" id="colorGrid"></div>
@@ -1508,7 +1795,63 @@
     let didCheckInitialSharedId = false;
     let selectedHorizonReason = "remocao";
     let horizonCountdownTimer = null;
+    let showConstellationLines = false;
+    let focusedClusterName = null;
+    let didShowFocusHint = false;
     const imageCache = new Map();
+
+    // Estrela fixa de boas-vindas (apenas client-side — não ocupa o Firebase nem é apagável)
+    const WELCOME_STAR_ID = "__starstatus_welcome__";
+    const WELCOME_CLUSTER_NAME = "Guia Estelar";
+    const WELCOME_STAR = {
+      id: WELCOME_STAR_ID,
+      isGuide: true,
+      title: "Boas-vindas ao StarStatus!",
+      emoji: "🌟",
+      color: "#fde047",
+      location: WELCOME_CLUSTER_NAME,
+      destination: "",
+      date: "Guia vivo",
+      author: "Guará",
+      desc: "Cada encontro vira uma estrela fixa no céu do Tocantins. Toque nos truques abaixo pra explorar tudo!",
+      musicTitle: "Trilha sonora de cada memória",
+      musicUrl: "",
+      createdAt: 0,
+      orbitAngle: -0.6,
+      orbitSpeed: 0.0024,
+      orbitRadius: 30,
+      loopAngle: Math.PI,
+      loopAlpha: 0,
+      x: 130,
+      y: 170,
+      initializedPos: false,
+      disconnected: false,
+      happyUntil: 0
+    };
+
+    function getAllDisplayNodes() {
+      return [WELCOME_STAR, ...liveNodes];
+    }
+
+    function findNodeById(id) {
+      if (id === WELCOME_STAR_ID) return WELCOME_STAR;
+      return liveNodes.find((n) => n.id === id) || null;
+    }
+
+    function detectMusicPlatform(url) {
+      if (!isSafeExternalUrl(url)) return "Trilha sonora desta memória";
+      try {
+        const host = new URL(url).hostname.toLowerCase();
+        if (host.includes("spotify.com")) return "Ouvir no Spotify";
+        if (host.includes("music.youtube.com")) return "Ouvir no YouTube Music";
+        if (host.includes("youtube.com") || host.includes("youtu.be")) return "Ouvir no YouTube";
+        if (host.includes("deezer.com")) return "Ouvir no Deezer";
+        if (host.includes("soundcloud.com")) return "Ouvir no SoundCloud";
+        return "Abrir link da música";
+      } catch {
+        return "Trilha sonora desta memória";
+      }
+    }
 
     // --- Helpers de Segurança e Formatação ---
     function isSafeExternalUrl(url) {
@@ -1654,7 +1997,9 @@
       "Memórias com cidade de origem e destino criam uma órbita de loop (∞) entre as duas estrelas quando você clica nelas!",
       "Cada cidade do Tocantins forma seu próprio sistema estelar — as memórias orbitam juntas sem se misturar e você pode subir a arte do seu sona!",
       "O Lobo-Guará (Chrysocyon brachyurus) é o maior canídeo da América do Sul, símbolo do Cerrado tocantinense e adorador de fruta-do-conde (lobeira).",
-      "Arraste qualquer memória até o buraco negro na parte inferior da tela para abrir um pedido de remoção enviado direto ao admin!",
+      "Clique no nome de qualquer cidade (✦ Cidade) para focar só naquele sistema estelar — clique fora para mostrar o céu inteiro de novo.",
+      "Use o botão ⊹ Constelação no topo para ligar as memórias em ordem cronológica e 📸 Story para baixar um pôster 9:16 pronto pro Instagram ou Discord!",
+      "Arraste qualquer memória até o buraco negro na parte inferior da tela para abrir um pedido de remoção enviado com segurança ao admin!",
       "Quando você fecha um card, a cordinha se rompe e vai se dissolvendo suavemente no céu durante 11 segundos.",
       "O Tocantins é o estado mais jovem do Brasil (criado em 1988) e reúne paisagens de Cerrado, Floresta Amazônica e as dunas do Jalapão."
     ];
@@ -1680,9 +2025,12 @@
     dykBox.addEventListener("click", rotateTrivia);
 
     // --- Efeitos Sonoros ---
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const AudioCtxCtor = window.AudioContext || window.webkitAudioContext;
+    const audioCtx = AudioCtxCtor ? new AudioCtxCtor() : null;
+
     function playChime(freq = 659.25, type = "sine", duration = 0.85) {
-      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (!audioCtx) return;
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
@@ -1706,8 +2054,14 @@
       setTimeout(() => playChime(240, "triangle", 0.6), 90);
     }
 
+    function playCameraShutter() {
+      playChime(1046.5, "triangle", 0.08);
+      setTimeout(() => playChime(1567.98, "sine", 0.14), 55);
+    }
+
     function playBlackHoleSwallow() {
-      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (!audioCtx) return;
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       const filter = audioCtx.createBiquadFilter();
@@ -1972,14 +2326,30 @@
 
       const uniqueLocs = [...locSet];
       const count = uniqueLocs.length;
+
+      const guideX = w <= 820 ? 90 : 122;
+      const guideY = w <= 820 ? 255 : 168;
+      const guideCluster = {
+        name: WELCOME_CLUSTER_NAME,
+        cx: guideX,
+        cy: guideY,
+        color: "#fde047",
+        isGuideCluster: true
+      };
+
       if (count === 0) {
-        locationClusters = [];
+        locationClusters = [guideCluster];
+        if (!WELCOME_STAR.initializedPos) {
+          WELCOME_STAR.x = guideCluster.cx + Math.cos(WELCOME_STAR.orbitAngle) * WELCOME_STAR.orbitRadius;
+          WELCOME_STAR.y = guideCluster.cy + Math.sin(WELCOME_STAR.orbitAngle) * (WELCOME_STAR.orbitRadius * 0.78);
+          WELCOME_STAR.initializedPos = true;
+        }
         return;
       }
 
-      const safeLeft = Math.min(170, w * 0.2);
+      const safeLeft = w <= 820 ? Math.min(110, w * 0.18) : Math.max(220, w * 0.2);
       const safeRight = w - Math.min(170, w * 0.2);
-      const safeTop = 140;
+      const safeTop = w <= 820 ? 215 : 140;
       const safeBottom = h - 150;
       const spanW = Math.max(120, safeRight - safeLeft);
       const spanH = Math.max(120, safeBottom - safeTop);
@@ -1987,7 +2357,7 @@
       const cols = Math.ceil(Math.sqrt(count * (spanW / spanH)));
       const rows = Math.ceil(count / cols);
 
-      locationClusters = uniqueLocs.map((locName, idx) => {
+      const cityClusters = uniqueLocs.map((locName, idx) => {
         const r = Math.floor(idx / cols);
         const c = idx % cols;
         const itemsInRow = r === rows - 1 ? count - r * cols : cols;
@@ -1999,8 +2369,8 @@
         const jitterX = ((hash % 36) - 18);
         const jitterY = (((hash >> 4) % 32) - 16);
 
-        const cx = count === 1 ? w * 0.5 : safeLeft + cellW * (c + 0.5) + jitterX;
-        const cy = count === 1 ? h * 0.45 : safeTop + cellH * (r + 0.5) + jitterY;
+        const cx = count === 1 ? (w <= 820 ? w * 0.56 : w * 0.54) : safeLeft + cellW * (c + 0.5) + jitterX;
+        const cy = count === 1 ? h * 0.46 : safeTop + cellH * (r + 0.5) + jitterY;
 
         const member = liveNodes.find((n) => (n.location || "").trim() === locName || (n.destination || "").trim() === locName);
         const mainColor = member?.color || "#fb923c";
@@ -2009,9 +2379,22 @@
           name: locName,
           cx: Math.max(115, Math.min(w - 115, cx)),
           cy: Math.max(120, Math.min(h - 130, cy)),
-          color: mainColor
+          color: mainColor,
+          isGuideCluster: false
         };
       });
+
+      locationClusters = [guideCluster, ...cityClusters];
+
+      if (focusedClusterName && !locationClusters.some((c) => !c.isGuideCluster && c.name === focusedClusterName)) {
+        focusedClusterName = null;
+      }
+
+      if (!WELCOME_STAR.initializedPos) {
+        WELCOME_STAR.x = guideCluster.cx + Math.cos(WELCOME_STAR.orbitAngle) * WELCOME_STAR.orbitRadius;
+        WELCOME_STAR.y = guideCluster.cy + Math.sin(WELCOME_STAR.orbitAngle) * (WELCOME_STAR.orbitRadius * 0.78);
+        WELCOME_STAR.initializedPos = true;
+      }
     }
 
     // --- Alternador Órbita / Álbum ---
@@ -2091,14 +2474,17 @@
             (n.destination || "").trim() === albumCityFilter;
           if (!matchesCity) return false;
           if (!albumSearchQuery) return true;
-          const haystack = [n.title, n.author, n.desc, n.location, n.destination, n.date]
+          const haystack = [n.title, n.author, n.desc, n.location, n.destination, n.date, n.musicTitle]
             .map((v) => String(v || "").toLowerCase())
             .join(" ");
           return haystack.includes(albumSearchQuery);
         })
         .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
 
-      if (filtered.length === 0) {
+      const showGuideCard = albumCityFilter === "__ALL__" && !albumSearchQuery;
+      const cardsToRender = showGuideCard ? [WELCOME_STAR, ...filtered] : filtered;
+
+      if (cardsToRender.length === 0) {
         const empty = document.createElement("div");
         empty.className = "album-empty";
         empty.textContent = liveNodes.length === 0
@@ -2108,9 +2494,9 @@
         return;
       }
 
-      filtered.forEach((node) => {
+      cardsToRender.forEach((node) => {
         const card = document.createElement("article");
-        card.className = "album-card";
+        card.className = "album-card" + (node.isGuide ? " guide-card-accent" : "");
 
         const head = document.createElement("div");
         head.className = "album-card-head";
@@ -2120,7 +2506,14 @@
 
         const ring = document.createElement("div");
         ring.className = "album-avatar ephemeral-ring";
-        applyEphemeralLife(ring, node.createdAt, node.color || "#fb923c");
+        if (node.isGuide) {
+          ring.style.setProperty("--life", "100%");
+          ring.style.setProperty("--ring-color", "#fde047");
+          ring.style.opacity = "1";
+          ring.title = "Estrela-guia fixa";
+        } else {
+          applyEphemeralLife(ring, node.createdAt, node.color || "#fb923c");
+        }
 
         const inner = document.createElement("div");
         inner.className = "avatar-inner";
@@ -2137,11 +2530,27 @@
         const locLabel = hasValidRoute(node)
           ? `∞ ${node.location.trim()} ➔ ${node.destination.trim()}`
           : (node.location || "Tocantins");
-        sub.textContent = `por ${node.author || "Guará"} • ${locLabel}`;
+        sub.textContent = node.isGuide
+          ? "Dicas rápidas para explorar o céu"
+          : `por ${node.author || "Guará"} • ${locLabel}`;
 
         meta.append(h4, sub);
         identity.append(ring, meta);
-        head.append(identity, createPostalBadge(node.location, node.createdAt, node.date));
+
+        let stampEl;
+        if (node.isGuide) {
+          stampEl = document.createElement("div");
+          stampEl.className = "postal-badge guide-stamp";
+          const s1 = document.createElement("strong");
+          s1.textContent = "GUIA";
+          const s2 = document.createElement("span");
+          s2.textContent = "FIXA";
+          stampEl.append(s1, s2);
+        } else {
+          stampEl = createPostalBadge(node.location, node.createdAt, node.date);
+        }
+
+        head.append(identity, stampEl);
         card.appendChild(head);
 
         if (node.desc) {
@@ -2151,16 +2560,38 @@
           card.appendChild(desc);
         }
 
-        const totalReactions = Object.values(node.reactions || {}).reduce(
-          (sum, map) => sum + Object.keys(map || {}).length,
-          0
-        );
-        const totalComments = Object.keys(node.comments || {}).length;
+        const mTitle = String(node.musicTitle || "").trim();
+        const mUrl = String(node.musicUrl || "").trim();
+        const hasSafeMusicUrl = isSafeExternalUrl(mUrl);
+        if (!node.isGuide && (mTitle || hasSafeMusicUrl)) {
+          const musicPill = document.createElement(hasSafeMusicUrl ? "a" : "div");
+          musicPill.className = "album-music-pill";
+          if (hasSafeMusicUrl) {
+            musicPill.href = mUrl;
+            musicPill.target = "_blank";
+            musicPill.rel = "noopener noreferrer";
+            musicPill.title = detectMusicPlatform(mUrl);
+          }
+          const miniDisc = document.createElement("span");
+          miniDisc.className = "album-music-disc";
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = mTitle || "Música do momento";
+          musicPill.append(miniDisc, labelSpan);
+          card.appendChild(musicPill);
+        }
 
-        const stats = document.createElement("div");
-        stats.className = "album-stats";
-        stats.textContent = `🐾 ${totalReactions} reações • 💬 ${totalComments} comentários • ⏳ ${formatAgeLabel(node.createdAt)}`;
-        card.appendChild(stats);
+        if (!node.isGuide) {
+          const totalReactions = Object.values(node.reactions || {}).reduce(
+            (sum, map) => sum + Object.keys(map || {}).length,
+            0
+          );
+          const totalComments = Object.keys(node.comments || {}).length;
+
+          const stats = document.createElement("div");
+          stats.className = "album-stats";
+          stats.textContent = `🐾 ${totalReactions} reações • 💬 ${totalComments} comentários • ⏳ ${formatAgeLabel(node.createdAt)}`;
+          card.appendChild(stats);
+        }
 
         const actions = document.createElement("div");
         actions.className = "album-card-actions";
@@ -2168,37 +2599,49 @@
         const orbitBtn = document.createElement("button");
         orbitBtn.type = "button";
         orbitBtn.className = "album-btn";
-        orbitBtn.textContent = "✦ Ver na Órbita";
+        orbitBtn.textContent = node.isGuide ? "🌟 Abrir Guia" : "✦ Ver na Órbita";
         orbitBtn.addEventListener("click", () => {
           setStarStatusView("orbit");
           openStarCard(node, true);
         });
 
-        const linkBtn = document.createElement("button");
-        linkBtn.type = "button";
-        linkBtn.className = "album-btn icon-only";
-        linkBtn.title = "Copiar link direto";
-        linkBtn.textContent = "🔗";
-        linkBtn.addEventListener("click", () => copyMemoryLink(node.id));
+        actions.appendChild(orbitBtn);
 
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "album-btn icon-only danger";
-        delBtn.title = "Solicitar remoção no Horizonte de Eventos";
-        delBtn.textContent = "🕳️";
-        delBtn.addEventListener("click", () => openBlackHoleModal(node));
+        if (node.isGuide) {
+          const storyQuickBtn = document.createElement("button");
+          storyQuickBtn.type = "button";
+          storyQuickBtn.className = "album-btn icon-only";
+          storyQuickBtn.title = "Gerar Story 9:16";
+          storyQuickBtn.textContent = "📸";
+          storyQuickBtn.addEventListener("click", () => exportStoryPng());
+          actions.appendChild(storyQuickBtn);
+        } else {
+          const linkBtn = document.createElement("button");
+          linkBtn.type = "button";
+          linkBtn.className = "album-btn icon-only";
+          linkBtn.title = "Copiar link direto";
+          linkBtn.textContent = "🔗";
+          linkBtn.addEventListener("click", () => copyMemoryLink(node.id));
 
-        actions.append(orbitBtn, linkBtn, delBtn);
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "album-btn icon-only danger";
+          delBtn.title = "Solicitar remoção no Horizonte de Eventos";
+          delBtn.textContent = "🕳️";
+          delBtn.addEventListener("click", () => openBlackHoleModal(node));
 
-        if (isSafeExternalUrl((node.photoLink || "").trim())) {
-          const photoA = document.createElement("a");
-          photoA.className = "album-btn icon-only";
-          photoA.href = node.photoLink.trim();
-          photoA.target = "_blank";
-          photoA.rel = "noopener noreferrer";
-          photoA.title = "Abrir no Google Fotos";
-          photoA.textContent = "📸";
-          actions.insertBefore(photoA, linkBtn);
+          if (isSafeExternalUrl((node.photoLink || "").trim())) {
+            const photoA = document.createElement("a");
+            photoA.className = "album-btn icon-only";
+            photoA.href = node.photoLink.trim();
+            photoA.target = "_blank";
+            photoA.rel = "noopener noreferrer";
+            photoA.title = "Abrir no Google Fotos";
+            photoA.textContent = "📸";
+            actions.appendChild(photoA);
+          }
+
+          actions.append(linkBtn, delBtn);
         }
 
         card.appendChild(actions);
@@ -2269,14 +2712,16 @@
         didCheckInitialSharedId = true;
         const sharedId = getSharedMemoryId();
         if (sharedId) {
-          const sharedNode = liveNodes.find((n) => n.id === sharedId);
+          const sharedNode = (sharedId === "guia" || sharedId === WELCOME_STAR_ID)
+            ? WELCOME_STAR
+            : liveNodes.find((n) => n.id === sharedId);
           if (sharedNode) openStarCard(sharedNode, false);
           else if (entries.length > 0) showToast("🔎 Memória do link não encontrada.");
         }
       }
 
       if (selectedNodeId) {
-        const current = liveNodes.find((n) => n.id === selectedNodeId);
+        const current = findNodeById(selectedNodeId);
         if (current) renderCardContent(current);
         else closeStarCard();
       }
@@ -2286,11 +2731,11 @@
       }
     });
 
-    function escapeHtml(str) {
-      return (str || "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
+    // Spin/pause do Mini-CD ao clicar no disco
+    const miniCdDisc = document.getElementById("miniCdDisc");
+    miniCdDisc.addEventListener("click", () => {
+      miniCdDisc.classList.toggle("paused");
+    });
 
     function hasValidRoute(node) {
       const orig = (node.location || "").trim();
@@ -2299,18 +2744,40 @@
     }
 
     function renderCardContent(node) {
+      const isGuide = Boolean(node.isGuide);
       const activeColor = node.disconnected ? "#64748b" : (node.color || "#fb923c");
       const cardEmojiEl = document.getElementById("cardEmoji");
       renderAvatarContent(cardEmojiEl, node);
 
-      applyEphemeralLife(document.getElementById("cardAvatarBox"), node.createdAt, activeColor);
+      const avatarBox = document.getElementById("cardAvatarBox");
+      if (isGuide) {
+        avatarBox.style.setProperty("--life", "100%");
+        avatarBox.style.setProperty("--ring-color", "#fde047");
+        avatarBox.style.opacity = "1";
+        avatarBox.title = "Estrela-guia permanente";
+      } else {
+        applyEphemeralLife(avatarBox, node.createdAt, activeColor);
+      }
+
       document.getElementById("tetherRing").style.background = activeColor;
       document.getElementById("tetherRing").style.boxShadow = `0 0 12px ${activeColor}`;
       document.getElementById("cardTitle").textContent = node.title || "Memória Furrus TO";
+      document.getElementById("deleteMemoryBtn").style.display = isGuide ? "none" : "";
 
       const postalSlot = document.getElementById("cardPostalSlot");
       postalSlot.textContent = "";
-      postalSlot.appendChild(createPostalBadge(node.location, node.createdAt, node.date));
+      if (isGuide) {
+        const gBadge = document.createElement("div");
+        gBadge.className = "postal-badge guide-stamp";
+        const s1 = document.createElement("strong");
+        s1.textContent = "BOAS-VINDAS";
+        const s2 = document.createElement("span");
+        s2.textContent = "GUIA FIXO";
+        gBadge.append(s1, s2);
+        postalSlot.appendChild(gBadge);
+      } else {
+        postalSlot.appendChild(createPostalBadge(node.location, node.createdAt, node.date));
+      }
 
       const locEl = document.getElementById("cardLocation");
       if (hasValidRoute(node)) {
@@ -2358,9 +2825,89 @@
         cardImg.src = link;
       }
 
+      // Mini-CD holográfico (música opcional)
+      const cdWidget = document.getElementById("miniCdWidget");
+      const cdTitle = document.getElementById("miniCdTitle");
+      const cdSub = document.getElementById("miniCdSubtitle");
+      const cdLink = document.getElementById("miniCdLink");
+      const mTitle = String(node.musicTitle || "").trim();
+      const mUrl = String(node.musicUrl || "").trim();
+      const hasMusicUrl = isSafeExternalUrl(mUrl);
+
+      if (mTitle || hasMusicUrl) {
+        cdWidget.classList.remove("hidden");
+        miniCdDisc.classList.remove("paused");
+        miniCdDisc.style.borderColor = activeColor;
+        cdTitle.textContent = mTitle || "Música do momento";
+        if (isGuide) {
+          cdSub.textContent = "Prévia do Mini-CD • opcional ao registrar";
+          cdLink.classList.add("hidden");
+        } else if (hasMusicUrl) {
+          cdSub.textContent = detectMusicPlatform(mUrl);
+          cdLink.href = mUrl;
+          cdLink.classList.remove("hidden");
+        } else {
+          cdSub.textContent = "Trilha sonora desta memória";
+          cdLink.classList.add("hidden");
+        }
+      } else {
+        cdWidget.classList.add("hidden");
+        cdLink.classList.add("hidden");
+      }
+
       const reactionsBar = document.getElementById("reactionsBar");
+      const commentForm = document.getElementById("commentForm");
+      const listEl = document.getElementById("commentsList");
+      reactionsBar.textContent = "";
+      listEl.textContent = "";
+
+      if (isGuide) {
+        reactionsBar.style.display = "none";
+        commentForm.style.display = "none";
+
+        const tipsBox = document.createElement("div");
+        tipsBox.className = "guide-tips-box";
+        const tips = [
+          ["Estrelas & cordinhas:", "arraste uma estrela pra esticar ou romper a ligação (solte no buraco negro pra pedir remoção)."],
+          ["Rota em loop ∞:", "coloque cidade de origem e destino ao registrar pra criar uma órbita infinita entre elas."],
+          ["Foco & constelação:", "clique no nome de uma cidade no céu pra destacar só ela, ou ative ⊹ Constelação no topo."],
+          ["Álbum, Mini-CD & Story:", "use ▦ Álbum pra buscar/filtrar, adicione uma faixa no Mini-CD e clique em 📸 Story pra baixar o PNG 9:16."]
+        ];
+        tips.forEach(([lead, body]) => {
+          const item = document.createElement("div");
+          item.className = "guide-tip-item";
+          const strong = document.createElement("strong");
+          strong.textContent = lead;
+          item.append(strong, document.createTextNode(" " + body));
+          tipsBox.appendChild(item);
+        });
+
+        const ctaRow = document.createElement("div");
+        ctaRow.className = "guide-quick-actions";
+        const btnReg = document.createElement("button");
+        btnReg.type = "button";
+        btnReg.className = "guide-cta-btn primary";
+        btnReg.textContent = "✦ Registrar memória";
+        btnReg.addEventListener("click", openDrawer);
+
+        const btnStory = document.createElement("button");
+        btnStory.type = "button";
+        btnStory.className = "guide-cta-btn";
+        btnStory.textContent = "📸 Gerar Story";
+        btnStory.addEventListener("click", () => exportStoryPng());
+
+        ctaRow.append(btnReg, btnStory);
+        tipsBox.appendChild(ctaRow);
+        listEl.appendChild(tipsBox);
+        listEl.style.maxHeight = "210px";
+        return;
+      }
+
+      reactionsBar.style.display = "";
+      commentForm.style.display = "";
+      listEl.style.maxHeight = "";
+
       const reactionsData = node.reactions || {};
-      reactionsBar.innerHTML = "";
       REACTION_EMOJIS.forEach((em) => {
         const usersMap = reactionsData[em] || {};
         const count = Object.keys(usersMap).length;
@@ -2394,15 +2941,24 @@
         reactionsBar.appendChild(btn);
       });
 
-      const listEl = document.getElementById("commentsList");
       const comments = node.comments ? Object.values(node.comments) : [];
       if (comments.length === 0) {
-        listEl.innerHTML = `<span class="no-comments">Nenhum comentário ainda. Deixe sua lembrança!</span>`;
+        const empty = document.createElement("span");
+        empty.className = "no-comments";
+        empty.textContent = "Nenhum comentário ainda. Deixe sua lembrança!";
+        listEl.appendChild(empty);
       } else {
-        listEl.innerHTML = comments
-          .sort((a, b) => a.createdAt - b.createdAt)
-          .map((c) => `<div class="comment-item"><strong style="color:${activeColor}">${escapeHtml(c.author)}:</strong>${escapeHtml(c.text)}</div>`)
-          .join("");
+        comments
+          .sort((a, b) => Number(a.createdAt || 0) - Number(b.createdAt || 0))
+          .forEach((c) => {
+            const item = document.createElement("div");
+            item.className = "comment-item";
+            const authorStrong = document.createElement("strong");
+            authorStrong.style.color = activeColor;
+            authorStrong.textContent = `${c.author || "Furro"}:`;
+            item.append(authorStrong, document.createTextNode(String(c.text || "")));
+            listEl.appendChild(item);
+          });
         listEl.scrollTop = listEl.scrollHeight;
       }
     }
@@ -2424,7 +2980,7 @@
 
     function openStarCard(node, sound = true) {
       if (selectedNodeId && selectedNodeId !== node.id) {
-        const prevNode = liveNodes.find((n) => n.id === selectedNodeId);
+        const prevNode = findNodeById(selectedNodeId);
         archiveActiveLoop(prevNode);
         if (lastCardTether) spawnBrokenCardTether(lastCardTether);
       }
@@ -2441,7 +2997,7 @@
 
     function closeStarCard() {
       if (selectedNodeId) {
-        const prevNode = liveNodes.find((n) => n.id === selectedNodeId);
+        const prevNode = findNodeById(selectedNodeId);
         archiveActiveLoop(prevNode);
       }
       if (lastCardTether) {
@@ -2454,7 +3010,8 @@
     }
 
     document.getElementById("copyLinkBtn").addEventListener("click", () => {
-      if (selectedNodeId) copyMemoryLink(selectedNodeId);
+      if (!selectedNodeId) return;
+      copyMemoryLink(selectedNodeId === WELCOME_STAR_ID ? "guia" : selectedNodeId);
     });
 
     // --- Modal e Disparo do Pedido de Exclusão (Buraco Negro + Discord) ---
@@ -2600,9 +3157,9 @@
 
     // Botão Remover dentro do Card abre o mesmo modal do buraco negro
     document.getElementById("deleteMemoryBtn").addEventListener("click", () => {
-      if (!selectedNodeId) return;
-      const node = liveNodes.find((n) => n.id === selectedNodeId);
-      if (node) openBlackHoleModal(node);
+      if (!selectedNodeId || selectedNodeId === WELCOME_STAR_ID) return;
+      const node = findNodeById(selectedNodeId);
+      if (node && !node.isGuide) openBlackHoleModal(node);
     });
 
     // --- Interação de Arrastar e Clicar ---
@@ -2613,19 +3170,36 @@
       return { x: e.clientX, y: e.clientY };
     }
 
+    let pendingSkyClick = null;
+
+    function hitTestClusterLabel(pos) {
+      for (const cl of locationClusters) {
+        if (cl.isGuideCluster) continue;
+        if (Math.abs(pos.x - cl.cx) <= 78 && Math.abs(pos.y - (cl.cy + 12)) <= 22) {
+          return cl;
+        }
+      }
+      return null;
+    }
+
     function onPointerDown(e) {
       if (swallowingState || currentView !== "orbit") return;
       const pos = getPointerPos(e);
       pointerDownPos = pos;
-      for (let i = liveNodes.length - 1; i >= 0; i--) {
-        const n = liveNodes[i];
+      pendingSkyClick = null;
+
+      const allNodes = getAllDisplayNodes();
+      for (let i = allNodes.length - 1; i >= 0; i--) {
+        const n = allNodes[i];
         if (Math.hypot(pos.x - n.x, pos.y - n.y) < 42) {
           draggedNode = n;
           dragOffset.x = pos.x - n.x;
           dragOffset.y = pos.y - n.y;
-          break;
+          return;
         }
       }
+
+      pendingSkyClick = pos;
     }
 
     function onPointerMove(e) {
@@ -2636,11 +3210,35 @@
     }
 
     function onPointerUp(e) {
-      if (!draggedNode) return;
       const pos = e.changedTouches
         ? { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY }
         : { x: e.clientX, y: e.clientY };
       const moved = Math.hypot(pos.x - pointerDownPos.x, pos.y - pointerDownPos.y);
+
+      if (!draggedNode) {
+        if (pendingSkyClick && moved < 8 && currentView === "orbit") {
+          const hitCluster = hitTestClusterLabel(pos);
+          if (hitCluster) {
+            if (focusedClusterName === hitCluster.name) {
+              focusedClusterName = null;
+              showToast("✦ Mostrando todas as cidades novamente.");
+            } else {
+              focusedClusterName = hitCluster.name;
+              playChime(659.25, "sine", 0.35);
+              if (!didShowFocusHint) {
+                didShowFocusHint = true;
+                showToast(`🔎 Focando em ${hitCluster.name} — toque no céu vazio para sair.`);
+              } else {
+                showToast(`🔎 Foco: ${hitCluster.name}`, 2000);
+              }
+            }
+          } else if (focusedClusterName) {
+            focusedClusterName = null;
+          }
+        }
+        pendingSkyClick = null;
+        return;
+      }
 
       const bh = getBlackHoleCenter();
       const distToBh = Math.hypot(draggedNode.x - bh.x, draggedNode.y - bh.y);
@@ -2648,6 +3246,12 @@
       if (distToBh <= bhCaptureRadius && moved >= 8) {
         const targetNode = draggedNode;
         draggedNode = null;
+        if (targetNode.isGuide) {
+          spawnParticles(targetNode.x, targetNode.y, "#fde047", 14);
+          playChime(783.99, "sine", 0.45);
+          showToast("🌟 A estrela-guia fica sempre em órbita para ajudar quem chega!");
+          return;
+        }
         playBlackHoleSwallow();
         spawnParticles(bh.x, bh.y, "#fb923c", 22);
         swallowingState = {
@@ -2810,7 +3414,7 @@
 
       const bh = getBlackHoleCenter();
       let pullIntensity = 0;
-      if (draggedNode) {
+      if (draggedNode && !draggedNode.isGuide) {
         const d = Math.hypot(draggedNode.x - bh.x, draggedNode.y - bh.y);
         if (d < bhWarnRadius) {
           pullIntensity = Math.min(1, 1 - (d - bhCaptureRadius) / (bhWarnRadius - bhCaptureRadius));
@@ -2932,39 +3536,55 @@
         ctx.restore();
       }
 
-      // 6. Núcleos estelares de cada cidade
+      // 6. Núcleos estelares de cada cidade (+ Guia Estelar)
       locationClusters.forEach((cluster, idx) => {
-        const pulseR = 64 + Math.sin(timeTick + idx) * 6;
+        const isFocused = focusedClusterName && cluster.name === focusedClusterName;
+        const isDimmed = focusedClusterName && !cluster.isGuideCluster && cluster.name !== focusedClusterName;
+        const pulseR = cluster.isGuideCluster
+          ? 34 + Math.sin(timeTick * 1.2) * 3
+          : (64 + Math.sin(timeTick + idx) * 6 + (isFocused ? 14 : 0));
 
-        const neb = ctx.createRadialGradient(cluster.cx, cluster.cy, 4, cluster.cx, cluster.cy, pulseR * 1.6);
-        neb.addColorStop(0, cluster.color + "22");
+        ctx.save();
+        ctx.globalAlpha = isDimmed ? 0.2 : 1;
+
+        const neb = ctx.createRadialGradient(cluster.cx, cluster.cy, 4, cluster.cx, cluster.cy, pulseR * 1.65);
+        neb.addColorStop(0, cluster.color + (isFocused || cluster.isGuideCluster ? "44" : "22"));
         neb.addColorStop(1, "transparent");
         ctx.beginPath();
-        ctx.arc(cluster.cx, cluster.cy, pulseR * 1.6, 0, Math.PI * 2);
+        ctx.arc(cluster.cx, cluster.cy, pulseR * 1.65, 0, Math.PI * 2);
         ctx.fillStyle = neb;
         ctx.fill();
 
         ctx.beginPath();
         ctx.ellipse(cluster.cx, cluster.cy, pulseR, pulseR * 0.78, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = isFocused
+          ? "rgba(253, 224, 71, 0.45)"
+          : (cluster.isGuideCluster ? "rgba(253, 224, 71, 0.25)" : "rgba(255, 255, 255, 0.08)");
+        ctx.lineWidth = isFocused ? 1.5 : 1;
         ctx.setLineDash([3, 6]);
         ctx.stroke();
         ctx.setLineDash([]);
 
         ctx.beginPath();
-        ctx.arc(cluster.cx, cluster.cy, 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = "#ffffff";
+        ctx.arc(cluster.cx, cluster.cy, isFocused ? 4.5 : 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = cluster.isGuideCluster ? "#fef08a" : "#ffffff";
         ctx.fill();
 
-        ctx.font = "600 11px Segoe UI, sans-serif";
-        ctx.fillStyle = "rgba(255, 255, 255, 0.58)";
+        ctx.font = (isFocused || cluster.isGuideCluster ? "700" : "600") + " 11px Segoe UI, sans-serif";
+        ctx.fillStyle = cluster.isGuideCluster
+          ? "rgba(254, 240, 138, 0.85)"
+          : (isFocused ? "#fef08a" : "rgba(255, 255, 255, 0.62)");
         ctx.textAlign = "center";
-        ctx.fillText(`✦ ${cluster.name}`, cluster.cx, cluster.cy + 15);
+        const label = cluster.isGuideCluster
+          ? `✦ ${cluster.name}`
+          : (isFocused ? `◈ ${cluster.name}` : `✦ ${cluster.name}`);
+        ctx.fillText(label, cluster.cx, cluster.cy + 16);
+        ctx.restore();
       });
 
-      // Buraco negro desenhado atrás das estrelas arrastadas
-      drawBlackHole(bh, bhOpacity, pullIntensity);
+      // Buraco negro desenhado atrás das estrelas arrastadas (não aparece ao arrastar a guia)
+      const effectiveBhOpacity = draggedNode && draggedNode.isGuide ? 0 : bhOpacity;
+      drawBlackHole(bh, effectiveBhOpacity, pullIntensity);
 
       const now = Date.now();
 
@@ -2979,8 +3599,9 @@
         }
       }
 
-      // 7. Física orbital
-      liveNodes.forEach((n) => {
+      // 7. Física orbital (inclui estrela-guia fixa)
+      const allDisplayNodes = getAllDisplayNodes();
+      allDisplayNodes.forEach((n) => {
         if (swallowingState && swallowingState.node.id === n.id) return;
 
         const locName = (n.location || "Tocantins").trim();
@@ -3011,7 +3632,7 @@
 
           const distFromCity = Math.hypot(n.x - originCluster.cx, n.y - originCluster.cy);
 
-          if (!n.disconnected && distFromCity > BREAK_ORBIT_DIST) {
+          if (!n.isGuide && !n.disconnected && distFromCity > BREAK_ORBIT_DIST) {
             n.disconnected = true;
             n.happyUntil = 0;
             spawnParticles(n.x, n.y, "#94a3b8", 16);
@@ -3033,6 +3654,7 @@
           }
 
           if (!n.disconnected) {
+            const cordMatch = !focusedClusterName || n.isGuide || locName === focusedClusterName || (n.destination || "").trim() === focusedClusterName;
             const tension = Math.max(0, 1 - distFromCity / BREAK_ORBIT_DIST);
             const midX = (originCluster.cx + n.x) / 2 + Math.sin(timeTick * 2 + n.orbitAngle) * 10;
             const midY = (originCluster.cy + n.y) / 2 + Math.cos(timeTick * 2 + n.orbitAngle) * 10;
@@ -3041,7 +3663,7 @@
             ctx.moveTo(originCluster.cx, originCluster.cy);
             ctx.quadraticCurveTo(midX, midY, n.x, n.y);
             ctx.strokeStyle = n.color || "#fb923c";
-            ctx.globalAlpha = 0.25 + tension * 0.5;
+            ctx.globalAlpha = (0.25 + tension * 0.5) * (cordMatch ? 1 : 0.16);
             ctx.lineWidth = distFromCity > RECONNECT_ORBIT_DIST ? 1.1 : 1.7;
             if (distFromCity > RECONNECT_ORBIT_DIST) ctx.setLineDash([4, 4]);
             ctx.stroke();
@@ -3059,22 +3681,65 @@
           if (a.disconnected || b.disconnected) continue;
           if ((a.location || "Tocantins").trim() !== (b.location || "Tocantins").trim()) continue;
 
+          const sibMatch = !focusedClusterName || (a.location || "").trim() === focusedClusterName;
           const grad = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
           grad.addColorStop(0, (a.color || "#fb923c") + "55");
           grad.addColorStop(1, (b.color || "#fb923c") + "55");
 
+          ctx.save();
+          ctx.globalAlpha = sibMatch ? 1 : 0.14;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
           ctx.strokeStyle = grad;
           ctx.lineWidth = 1.2;
           ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // 8.5 Modo "Ligar os pontos" (constelação cronológica das memórias reais)
+      if (showConstellationLines && liveNodes.length >= 2) {
+        const chrono = [...liveNodes]
+          .filter((n) => !n.disconnected)
+          .sort((a, b) => Number(a.createdAt || 0) - Number(b.createdAt || 0));
+        if (chrono.length >= 2) {
+          ctx.save();
+          ctx.beginPath();
+          chrono.forEach((n, idx) => {
+            if (idx === 0) ctx.moveTo(n.x, n.y);
+            else ctx.lineTo(n.x, n.y);
+          });
+          ctx.strokeStyle = "rgba(253, 224, 71, 0.42)";
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([6, 7]);
+          ctx.lineDashOffset = -timeTick * 12;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.font = "700 9px Segoe UI, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          chrono.forEach((n, idx) => {
+            const mx = n.x + 21;
+            const my = n.y - 18;
+            ctx.beginPath();
+            ctx.arc(mx, my, 7.5, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(28, 22, 10, 0.85)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(253, 224, 71, 0.72)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.fillStyle = "#fef08a";
+            ctx.fillText(String(idx + 1), mx, my + 0.5);
+          });
+          ctx.restore();
         }
       }
 
       // 9. Cordinha elástica do Card Ancorado
       if (selectedNodeId) {
-        const sel = liveNodes.find((n) => n.id === selectedNodeId);
+        const sel = findNodeById(selectedNodeId);
         if (sel) {
           const rect = starCard.getBoundingClientRect();
           const anchorX = rect.left + rect.width / 2;
@@ -3113,23 +3778,31 @@
         }
       }
 
-      // 10. Desenha cada memória (com tremor gravitacional e espaguetificação)
-      liveNodes.forEach((n) => {
+      // 10. Desenha cada memória (inclui estrela-guia, foco por cidade, anel efêmero e ícone ♪)
+      allDisplayNodes.forEach((n) => {
         const isSelected = selectedNodeId === n.id;
+        const isGuide = Boolean(n.isGuide);
         const isHappy = !n.disconnected && now < n.happyUntil;
         const isSwallowing = swallowingState && swallowingState.node.id === n.id;
         const coreColor = isSwallowing ? "#f97316" : (n.disconnected ? "#64748b" : (n.color || "#fb923c"));
-        const orbR = isSelected ? 22 : 18;
+        const orbR = isGuide ? (isSelected ? 23 : 20) : (isSelected ? 22 : 18);
+
+        const matchesFocus =
+          !focusedClusterName ||
+          isGuide ||
+          isSelected ||
+          (n.location || "").trim() === focusedClusterName ||
+          (n.destination || "").trim() === focusedClusterName;
 
         let drawX = n.x;
         let drawY = n.y;
         let scaleX = 1;
         let scaleY = 1;
         let rotAngle = 0;
-        let nodeAlpha = 1;
+        let nodeAlpha = matchesFocus ? 1 : 0.22;
 
         // Tremor de gravidade quando uma estrela se aproxima do buraco negro
-        if (pullIntensity > 0 && !isSwallowing) {
+        if (pullIntensity > 0 && !isSwallowing && !isGuide) {
           const shakeAmp = n === draggedNode ? pullIntensity * 6.5 : pullIntensity * 2.2;
           drawX += (Math.random() - 0.5) * shakeAmp * 2;
           drawY += (Math.random() - 0.5) * shakeAmp * 2;
@@ -3165,8 +3838,8 @@
           ctx.scale(scaleX, scaleY);
         }
 
-        const lifeRatio = getEphemeralRatio(n.createdAt);
-        const radiusGlow = (isSelected || isHappy ? 44 : 32) * (0.82 + lifeRatio * 0.25);
+        const lifeRatio = isGuide ? 1 : getEphemeralRatio(n.createdAt);
+        const radiusGlow = (isSelected || isHappy || isGuide ? 46 : 32) * (0.82 + lifeRatio * 0.25);
         const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, radiusGlow);
         glow.addColorStop(0, coreColor);
         glow.addColorStop(1, "transparent");
@@ -3207,10 +3880,29 @@
         ctx.strokeStyle = isSwallowing ? "#fde68a" : (n.disconnected ? "#94a3b8" : "#ffffff");
         ctx.stroke();
 
+        // Mini selinho ♪ se a memória tiver música
+        const nodeHasMusic = !isGuide && (String(n.musicTitle || "").trim() || isSafeExternalUrl(String(n.musicUrl || "").trim()));
+        if (nodeHasMusic && !isSwallowing) {
+          ctx.beginPath();
+          ctx.arc(orbR * 0.74, orbR * 0.74, 7.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#0f1326";
+          ctx.fill();
+          ctx.strokeStyle = coreColor;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.font = "700 9px Segoe UI, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#fef08a";
+          ctx.fillText("♪", orbR * 0.74, orbR * 0.78);
+        }
+
         ctx.restore();
 
         // Textos apenas quando não está sendo engolida
         if (!isSwallowing) {
+          ctx.save();
+          ctx.globalAlpha = matchesFocus ? 1 : 0.2;
           ctx.textAlign = "center";
           ctx.textBaseline = "alphabetic";
           if (n.disconnected) {
@@ -3235,8 +3927,13 @@
             const destShort = n.destination.replace(/\s*-\s*TO$/i, "").trim();
             ctx.fillText(`∞ ${origShort} ➔ ${destShort}`, drawX, drawY + orbR + 13);
           } else {
-            ctx.fillText(`${n.author || "Guará"} • ${n.date || "2026"}`, drawX, drawY + orbR + 13);
+            ctx.fillText(
+              isGuide ? "Clique pra ver dicas" : `${n.author || "Guará"} • ${n.date || "2026"}`,
+              drawX,
+              drawY + orbR + 13
+            );
           }
+          ctx.restore();
         }
       });
 
@@ -3280,8 +3977,11 @@
     const inDestination = document.getElementById("inDestination");
     const inDate = document.getElementById("inDate");
     const inPhotoLink = document.getElementById("inPhotoLink");
+    const inMusicTitle = document.getElementById("inMusicTitle");
+    const inMusicUrl = document.getElementById("inMusicUrl");
     const inDesc = document.getElementById("inDesc");
     const inAuthor = document.getElementById("inAuthor");
+    const publishBtn = document.getElementById("publishBtn");
 
     function updateDrawerPreview() {
       const emoji = inEmoji.value.trim() || "🦊";
@@ -3306,7 +4006,7 @@
       document.getElementById("previewTitle").textContent = `${emoji} ${title}`;
       const routeText = dest && dest.toLowerCase() !== loc.toLowerCase() ? `${loc} ➔ ${dest}` : loc;
       document.getElementById("previewMeta").textContent = `📍 ${routeText} • por ${author}`;
-      document.getElementById("publishBtn").style.background = selectedColor;
+      publishBtn.style.background = selectedColor;
     }
 
     PRESET_COLORS.forEach((hex) => {
@@ -3372,7 +4072,7 @@
       inEmoji.value = localStorage.getItem("star_emoji") || "🦊";
       const savedSona = localStorage.getItem("star_sona_avatar") || "";
       sonaAvatarDataUrl = isSafeImageSrc(savedSona) ? savedSona : "";
-      if (savedSona) {
+      if (sonaAvatarDataUrl) {
         document.getElementById("sonaLabel").textContent = "✅ Avatar do Sona salvo!";
         clearSonaBtn.classList.remove("hidden");
       } else {
@@ -3394,8 +4094,7 @@
     backdrop.addEventListener("click", closeDrawer);
     document.getElementById("closeCardBtn").addEventListener("click", closeStarCard);
 
-    document.getElementById("publishBtn").addEventListener("click", async () => {
-      const publishBtn = document.getElementById("publishBtn");
+    publishBtn.addEventListener("click", async () => {
       const title = inTitle.value.trim();
       const emoji = inEmoji.value.trim() || "🦊";
       const location = inLocation.value.trim() || "Palmas - TO";
@@ -3403,6 +4102,9 @@
       const date = inDate.value.trim() || "2026";
       const rawPhotoLink = inPhotoLink.value.trim();
       const photoLink = rawPhotoLink && isSafeExternalUrl(rawPhotoLink) ? rawPhotoLink : "";
+      const musicTitle = inMusicTitle.value.trim().slice(0, 60);
+      const rawMusicUrl = inMusicUrl.value.trim();
+      const musicUrl = rawMusicUrl && isSafeExternalUrl(rawMusicUrl) ? rawMusicUrl : "";
       const desc = inDesc.value.trim();
       const author = inAuthor.value.trim() || "Guará";
 
@@ -3415,6 +4117,12 @@
       if (rawPhotoLink && !photoLink) {
         showToast("⚠️ O link de fotos precisa começar com https:// ou http://.");
         inPhotoLink.focus();
+        return;
+      }
+
+      if (rawMusicUrl && !musicUrl) {
+        showToast("⚠️ O link da música precisa começar com https:// ou http://.");
+        inMusicUrl.focus();
         return;
       }
 
@@ -3434,6 +4142,8 @@
           destination,
           date,
           photoLink,
+          musicTitle,
+          musicUrl,
           sonaAvatar: sonaAvatarDataUrl,
           desc,
           author,
@@ -3445,6 +4155,8 @@
         inTitle.value = "";
         inDestination.value = "";
         inPhotoLink.value = "";
+        inMusicTitle.value = "";
+        inMusicUrl.value = "";
         inDesc.value = "";
         showToast("✦ Memória salva na constelação TO!");
       } catch (err) {
@@ -3455,6 +4167,516 @@
         publishBtn.textContent = "✦ Salvar na Constelação TO";
       }
     });
+
+    // --- Toggle de linhas cronológicas ("Ligar os pontos") ---
+    const toggleLinesBtn = document.getElementById("toggleLinesBtn");
+    toggleLinesBtn.addEventListener("click", () => {
+      showConstellationLines = !showConstellationLines;
+      toggleLinesBtn.classList.toggle("active", showConstellationLines);
+      toggleLinesBtn.setAttribute("aria-pressed", String(showConstellationLines));
+      playChime(showConstellationLines ? 783.99 : 523.25, "sine", 0.3);
+      if (currentView !== "orbit") setStarStatusView("orbit");
+      showToast(
+        showConstellationLines
+          ? "⊹ Constelação cronológica ativada!"
+          : "⊹ Linhas cronológicas ocultas.",
+        2200
+      );
+    });
+
+    // --- Fotografar o Céu: gerador de PNG 9:16 (1080×1920) para Stories e Discord ---
+    const storyShotBtn = document.getElementById("storyShotBtn");
+    const cameraFlash = document.getElementById("cameraFlash");
+
+    function roundRectPath(c, x, y, width, height, radius) {
+      const r = Math.min(radius, width / 2, height / 2);
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + width, y, x + width, y + height, r);
+      c.arcTo(x + width, y + height, x, y + height, r);
+      c.arcTo(x, y + height, x, y, r);
+      c.arcTo(x, y, x + width, y, r);
+      c.closePath();
+    }
+
+    function wrapCanvasText(c, text, maxWidth, maxLines = 2) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (c.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+          if (lines.length >= maxLines) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && lines.length < maxLines) lines.push(line);
+      if (words.length > 0 && lines.length === maxLines) {
+        const joined = lines.join(" ");
+        if (joined.length < words.join(" ").length) {
+          lines[maxLines - 1] = lines[maxLines - 1].replace(/[.,;:\s]*$/, "") + "...";
+        }
+      }
+      return lines;
+    }
+
+    function renderStoryCanvas(allowExternalImages = true) {
+      const SW = 1080;
+      const SH = 1920;
+      const off = document.createElement("canvas");
+      off.width = SW;
+      off.height = SH;
+      const s = off.getContext("2d");
+
+      // 1. Fundo noturno + nebulosas quentes sutis
+      const bgGrad = s.createRadialGradient(SW * 0.5, SH * 0.42, 80, SW * 0.5, SH * 0.48, SH * 0.72);
+      bgGrad.addColorStop(0, "#171e42");
+      bgGrad.addColorStop(0.5, "#080c1c");
+      bgGrad.addColorStop(1, "#03040a");
+      s.fillStyle = bgGrad;
+      s.fillRect(0, 0, SW, SH);
+
+      const warmNeb = s.createRadialGradient(SW * 0.22, SH * 0.26, 20, SW * 0.22, SH * 0.26, 460);
+      warmNeb.addColorStop(0, "rgba(251, 146, 60, 0.14)");
+      warmNeb.addColorStop(1, "transparent");
+      s.fillStyle = warmNeb;
+      s.fillRect(0, 0, SW, SH);
+
+      const blueNeb = s.createRadialGradient(SW * 0.82, SH * 0.68, 20, SW * 0.82, SH * 0.68, 520);
+      blueNeb.addColorStop(0, "rgba(96, 165, 250, 0.12)");
+      blueNeb.addColorStop(1, "transparent");
+      s.fillStyle = blueNeb;
+      s.fillRect(0, 0, SW, SH);
+
+      // 2. Estrelinhas de fundo + estrelas cadentes
+      const tints = ["#ffffff", "#fde68a", "#bae6fd", "#fed7aa", "#e9d5ff"];
+      for (let i = 0; i < 230; i++) {
+        const rx = ((Math.sin(i * 127.1 + 311.7) * 43758.5453) % 1 + 1) % 1;
+        const ry = ((Math.sin(i * 269.5 + 183.3) * 43758.5453) % 1 + 1) % 1;
+        const rr = 0.8 + (i % 5) * 0.55;
+        s.beginPath();
+        s.arc(rx * SW, ry * SH, rr, 0, Math.PI * 2);
+        s.fillStyle = tints[i % tints.length];
+        s.globalAlpha = 0.22 + ((i * 17) % 70) / 100;
+        s.fill();
+      }
+      s.globalAlpha = 1;
+
+      const drawShoot = (x, y, dx, dy) => {
+        const g = s.createLinearGradient(x, y, x - dx, y - dy);
+        g.addColorStop(0, "rgba(255,255,255,0.85)");
+        g.addColorStop(1, "transparent");
+        s.beginPath();
+        s.moveTo(x, y);
+        s.lineTo(x - dx, y - dy);
+        s.strokeStyle = g;
+        s.lineWidth = 3;
+        s.lineCap = "round";
+        s.stroke();
+      };
+      drawShoot(890, 290, 170, 82);
+      drawShoot(260, 1340, 120, 56);
+
+      // 3. Moldura sutil editorial
+      roundRectPath(s, 36, 36, SW - 72, SH - 72, 42);
+      s.strokeStyle = "rgba(255, 255, 255, 0.12)";
+      s.lineWidth = 2;
+      s.stroke();
+
+      // 4. Cabeçalho
+      s.textAlign = "center";
+      s.textBaseline = "alphabetic";
+      s.font = "800 54px Segoe UI, sans-serif";
+      s.fillStyle = "#ffffff";
+      s.fillText("✦ STARSTATUS", SW / 2, 148);
+
+      s.font = "600 24px Segoe UI, sans-serif";
+      s.fillStyle = "rgba(251, 146, 60, 0.92)";
+      s.fillText("ARCHIVE FURRUS TO", SW / 2, 190);
+
+      const cityClustersOnly = locationClusters.filter((c) => !c.isGuideCluster);
+      const pillText = focusedClusterName
+        ? `Foco em ${focusedClusterName} • ${liveNodes.length} memórias no céu`
+        : `${liveNodes.length} ${liveNodes.length === 1 ? "memória" : "memórias"} • ${cityClustersOnly.length} ${cityClustersOnly.length === 1 ? "cidade" : "cidades"} no TO`;
+
+      s.font = "600 22px Segoe UI, sans-serif";
+      const pillW = Math.min(SW - 160, s.measureText(pillText).width + 64);
+      roundRectPath(s, (SW - pillW) / 2, 224, pillW, 54, 27);
+      s.fillStyle = "rgba(15, 19, 38, 0.78)";
+      s.fill();
+      s.strokeStyle = "rgba(255, 255, 255, 0.18)";
+      s.lineWidth = 1.6;
+      s.stroke();
+
+      s.fillStyle = "#e2e8f0";
+      s.fillText(pillText, SW / 2, 259);
+
+      // 5. Área principal da constelação (ajustada automaticamente)
+      const vpX = 72;
+      const vpY = 322;
+      const vpW = SW - 144;
+      const vpH = 1040;
+
+      roundRectPath(s, vpX, vpY, vpW, vpH, 36);
+      s.fillStyle = "rgba(5, 8, 19, 0.45)";
+      s.fill();
+      s.strokeStyle = "rgba(255, 255, 255, 0.11)";
+      s.lineWidth = 1.5;
+      s.stroke();
+
+      s.save();
+      roundRectPath(s, vpX, vpY, vpW, vpH, 36);
+      s.clip();
+
+      const sourceClusters = focusedClusterName
+        ? cityClustersOnly.filter((c) => c.name === focusedClusterName)
+        : (cityClustersOnly.length > 0 ? cityClustersOnly : locationClusters);
+
+      const sourceNodes = focusedClusterName
+        ? liveNodes.filter((n) => (n.location || "").trim() === focusedClusterName || (n.destination || "").trim() === focusedClusterName)
+        : (liveNodes.length > 0 ? liveNodes : [WELCOME_STAR]);
+
+      const pts = [
+        ...sourceClusters.map((c) => ({ x: c.cx, y: c.cy })),
+        ...sourceNodes.map((n) => ({ x: n.x, y: n.y }))
+      ];
+
+      const minX = Math.min(...pts.map((p) => p.x));
+      const maxX = Math.max(...pts.map((p) => p.x));
+      const minY = Math.min(...pts.map((p) => p.y));
+      const maxY = Math.max(...pts.map((p) => p.y));
+
+      const pad = 125;
+      const boxW = Math.max(220, maxX - minX + pad * 2);
+      const boxH = Math.max(220, maxY - minY + pad * 2);
+      const scale = Math.min(vpW / boxW, vpH / boxH, 1.55);
+      const midX = (minX + maxX) / 2;
+      const midY = (minY + maxY) / 2;
+
+      const mapPt = (x, y) => ({
+        x: vpX + vpW / 2 + (x - midX) * scale,
+        y: vpY + vpH / 2 + (y - midY) * scale
+      });
+
+      // Halos e anéis das cidades
+      sourceClusters.forEach((cl) => {
+        const p = mapPt(cl.cx, cl.cy);
+        const r = Math.max(58, 72 * scale);
+        const neb = s.createRadialGradient(p.x, p.y, 4, p.x, p.y, r * 1.8);
+        neb.addColorStop(0, cl.color + "33");
+        neb.addColorStop(1, "transparent");
+        s.beginPath();
+        s.arc(p.x, p.y, r * 1.8, 0, Math.PI * 2);
+        s.fillStyle = neb;
+        s.fill();
+
+        s.beginPath();
+        s.ellipse(p.x, p.y, r, r * 0.78, 0, 0, Math.PI * 2);
+        s.strokeStyle = "rgba(255, 255, 255, 0.14)";
+        s.lineWidth = 1.6;
+        s.setLineDash([6, 10]);
+        s.stroke();
+        s.setLineDash([]);
+
+        s.beginPath();
+        s.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        s.fillStyle = "#fff";
+        s.fill();
+
+        s.font = "700 20px Segoe UI, sans-serif";
+        s.fillStyle = "rgba(255, 255, 255, 0.82)";
+        s.textAlign = "center";
+        s.fillText(`✦ ${cl.name}`, p.x, p.y + 28);
+      });
+
+      // Linhas entre cidades e memórias
+      sourceNodes.forEach((n) => {
+        const cl = locationClusters.find((c) => c.name === (n.location || "").trim());
+        if (!cl || n.disconnected) return;
+        const p1 = mapPt(cl.cx, cl.cy);
+        const p2 = mapPt(n.x, n.y);
+        s.beginPath();
+        s.moveTo(p1.x, p1.y);
+        s.lineTo(p2.x, p2.y);
+        s.strokeStyle = n.color || "#fb923c";
+        s.globalAlpha = 0.38;
+        s.lineWidth = 2.4;
+        s.stroke();
+        s.globalAlpha = 1;
+      });
+
+      // Constelação cronológica no Story se estiver ativa
+      if (showConstellationLines && sourceNodes.length >= 2) {
+        const chrono = [...sourceNodes]
+          .filter((n) => !n.isGuide && !n.disconnected)
+          .sort((a, b) => Number(a.createdAt || 0) - Number(b.createdAt || 0));
+        if (chrono.length >= 2) {
+          s.beginPath();
+          chrono.forEach((n, idx) => {
+            const p = mapPt(n.x, n.y);
+            if (idx === 0) s.moveTo(p.x, p.y);
+            else s.lineTo(p.x, p.y);
+          });
+          s.strokeStyle = "rgba(253, 224, 71, 0.52)";
+          s.lineWidth = 2.5;
+          s.setLineDash([10, 12]);
+          s.stroke();
+          s.setLineDash([]);
+        }
+      }
+
+      // Rota em loop ∞ se houver estrela selecionada com rota
+      const activeNode = selectedNodeId ? findNodeById(selectedNodeId) : null;
+      if (activeNode && hasValidRoute(activeNode)) {
+        const c1 = locationClusters.find((c) => c.name === activeNode.location.trim());
+        const c2 = locationClusters.find((c) => c.name === activeNode.destination.trim());
+        if (c1 && c2) {
+          s.beginPath();
+          for (let i = 0; i <= 84; i++) {
+            const pt = getLoopPoint(c1, c2, (i / 84) * Math.PI * 2);
+            const mp = mapPt(pt.x, pt.y);
+            if (i === 0) s.moveTo(mp.x, mp.y);
+            else s.lineTo(mp.x, mp.y);
+          }
+          s.closePath();
+          s.strokeStyle = activeNode.color || "#fb923c";
+          s.globalAlpha = 0.45;
+          s.lineWidth = 7;
+          s.stroke();
+          s.strokeStyle = "#fff";
+          s.globalAlpha = 0.85;
+          s.lineWidth = 2;
+          s.setLineDash([8, 10]);
+          s.stroke();
+          s.setLineDash([]);
+          s.globalAlpha = 1;
+        }
+      }
+
+      // Estrelas / avatares
+      sourceNodes.forEach((n) => {
+        const p = mapPt(n.x, n.y);
+        const coreColor = n.color || "#fb923c";
+        const orbR = Math.max(26, Math.min(44, 24 * scale));
+        const lifeRatio = n.isGuide ? 1 : getEphemeralRatio(n.createdAt);
+
+        const glow = s.createRadialGradient(p.x, p.y, 8, p.x, p.y, orbR * 2.2);
+        glow.addColorStop(0, coreColor + "cc");
+        glow.addColorStop(1, "transparent");
+        s.beginPath();
+        s.arc(p.x, p.y, orbR * 2.2, 0, Math.PI * 2);
+        s.fillStyle = glow;
+        s.fill();
+
+        s.save();
+        s.beginPath();
+        s.arc(p.x, p.y, orbR, 0, Math.PI * 2);
+        s.fillStyle = "#141722";
+        s.fill();
+        s.clip();
+
+        const avatarSrc = n.sonaAvatar || n.thumb || "";
+        const canDrawAvatar = allowExternalImages || avatarSrc.startsWith("data:image/");
+        const imgEntry = canDrawAvatar ? getCachedImage(avatarSrc) : null;
+        if (imgEntry && imgEntry.loaded && !imgEntry.error) {
+          s.drawImage(imgEntry.img, p.x - orbR, p.y - orbR, orbR * 2, orbR * 2);
+        } else {
+          s.font = `${Math.round(orbR * 0.95)}px Segoe UI Emoji, sans-serif`;
+          s.textAlign = "center";
+          s.textBaseline = "middle";
+          s.fillText(n.emoji || "🦊", p.x, p.y + 2);
+        }
+        s.restore();
+
+        s.beginPath();
+        s.arc(p.x, p.y, orbR, 0, Math.PI * 2);
+        s.strokeStyle = "rgba(255,255,255,0.28)";
+        s.lineWidth = 3;
+        s.stroke();
+
+        s.beginPath();
+        s.arc(p.x, p.y, orbR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lifeRatio);
+        s.strokeStyle = "#ffffff";
+        s.lineWidth = 4;
+        s.lineCap = "round";
+        s.stroke();
+
+        s.textAlign = "center";
+        s.textBaseline = "alphabetic";
+        s.font = "700 18px Segoe UI, sans-serif";
+        s.fillStyle = "#ffffff";
+        const label = (n.title || "Memória").length > 20 ? n.title.slice(0, 20) + "..." : (n.title || "Memória");
+        s.fillText(`${n.emoji || "🦊"} ${label}`, p.x, p.y - orbR - 14);
+      });
+
+      s.restore();
+
+      // 6. Card em destaque ou resumo das cidades (y: 1405..1710)
+      if (activeNode && !activeNode.isGuide) {
+        roundRectPath(s, 72, 1408, SW - 144, 290, 32);
+        s.fillStyle = "rgba(18, 22, 36, 0.88)";
+        s.fill();
+        s.strokeStyle = (activeNode.color || "#fb923c") + "99";
+        s.lineWidth = 2.4;
+        s.stroke();
+
+        const stampW = 198;
+        const stampH = 74;
+        const stX = SW - 108 - stampW;
+        const stY = 1440;
+        s.save();
+        s.translate(stX + stampW / 2, stY + stampH / 2);
+        s.rotate(-0.05);
+        roundRectPath(s, -stampW / 2, -stampH / 2, stampW, stampH, 10);
+        s.fillStyle = "rgba(28, 23, 20, 0.72)";
+        s.fill();
+        s.setLineDash([8, 6]);
+        s.strokeStyle = "rgba(246, 239, 228, 0.7)";
+        s.lineWidth = 2.5;
+        s.stroke();
+        s.setLineDash([]);
+        s.textAlign = "center";
+        s.font = "700 18px Courier New, monospace";
+        s.fillStyle = "#f3c89b";
+        s.fillText(formatStampCity(activeNode.location), 0, -6);
+        s.font = "400 15px Courier New, monospace";
+        s.fillStyle = "#f6efe4";
+        s.fillText(formatStampDate(activeNode.createdAt, activeNode.date), 0, 20);
+        s.restore();
+
+        s.textAlign = "left";
+        s.font = "800 34px Segoe UI, sans-serif";
+        s.fillStyle = "#ffffff";
+        const featTitle = `${activeNode.emoji || "🦊"} ${activeNode.title || "Memória Furrus TO"}`;
+        s.fillText(featTitle.length > 26 ? featTitle.slice(0, 26) + "..." : featTitle, 114, 1480);
+
+        s.font = "600 22px Segoe UI, sans-serif";
+        s.fillStyle = activeNode.color || "#fb923c";
+        const metaLine = hasValidRoute(activeNode)
+          ? `por ${activeNode.author || "Guará"} • ∞ ${activeNode.location} ➔ ${activeNode.destination}`
+          : `por ${activeNode.author || "Guará"} • ${activeNode.location || "Tocantins"}`;
+        s.fillText(metaLine, 114, 1522);
+
+        if (activeNode.desc) {
+          s.font = "400 24px Segoe UI, sans-serif";
+          s.fillStyle = "#e2e8f0";
+          const descLines = wrapCanvasText(s, activeNode.desc, SW - 230, 2);
+          descLines.forEach((ln, idx) => s.fillText(ln, 114, 1574 + idx * 34));
+        }
+
+        const mTitle = String(activeNode.musicTitle || "").trim();
+        if (mTitle) {
+          s.font = "600 21px Segoe UI, sans-serif";
+          s.fillStyle = "#fde68a";
+          s.fillText(`♪ ${mTitle.slice(0, 44)}`, 114, 1662);
+        }
+      } else {
+        const cityNames = cityClustersOnly.map((c) => c.name.replace(/\s*-\s*TO$/i, "").trim());
+        s.textAlign = "center";
+        s.font = "500 28px Segoe UI, sans-serif";
+        s.fillStyle = "#e2e8f0";
+        s.fillText("Cada encontro vira uma estrela", SW / 2, 1468);
+        s.fillText("no céu do Tocantins.", SW / 2, 1508);
+
+        if (cityNames.length > 0) {
+          const shown = cityNames.slice(0, 5);
+          if (cityNames.length > 5) shown.push(`+${cityNames.length - 5}`);
+          const chipY = 1585;
+          const chipTexts = shown.map((t) => `✦ ${t}`);
+          s.font = "600 22px Segoe UI, sans-serif";
+          const widths = chipTexts.map((t) => s.measureText(t).width + 44);
+          const totalW = widths.reduce((a, b) => a + b, 0) + (shown.length - 1) * 16;
+          if (totalW <= SW - 140) {
+            let cx = (SW - totalW) / 2;
+            chipTexts.forEach((t, idx) => {
+              roundRectPath(s, cx, chipY - 32, widths[idx], 50, 25);
+              s.fillStyle = "rgba(251, 146, 60, 0.16)";
+              s.fill();
+              s.strokeStyle = "rgba(251, 146, 60, 0.45)";
+              s.lineWidth = 1.6;
+              s.stroke();
+              s.fillStyle = "#fed7aa";
+              s.textAlign = "center";
+              s.fillText(t, cx + widths[idx] / 2, chipY + 2);
+              cx += widths[idx] + 16;
+            });
+          } else {
+            s.fillStyle = "#fed7aa";
+            s.fillText(chipTexts.slice(0, 3).join("   •   "), SW / 2, chipY);
+            if (chipTexts.length > 3) {
+              s.fillText(chipTexts.slice(3).join("   •   "), SW / 2, chipY + 42);
+            }
+          }
+        }
+      }
+
+      // 7. Rodapé
+      s.textAlign = "center";
+      s.font = "700 24px Segoe UI, sans-serif";
+      s.fillStyle = "rgba(255, 255, 255, 0.85)";
+      s.fillText("rap0sinhafc.github.io/StarStatus", SW / 2, 1796);
+
+      s.font = "500 21px Segoe UI, sans-serif";
+      s.fillStyle = "rgba(203, 213, 225, 0.65)";
+      s.fillText("feito com carinho por; Guará 🦊", SW / 2, 1838);
+
+      return off;
+    }
+
+    async function canvasToPngBlob(cvs) {
+      return new Promise((resolve, reject) => {
+        try {
+          cvs.toBlob((blob) => {
+            if (blob) resolve(blob);
+            else reject(new Error("Falha ao gerar PNG."));
+          }, "image/png");
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    async function exportStoryPng() {
+      if (storyShotBtn.disabled) return;
+      storyShotBtn.disabled = true;
+
+      cameraFlash.classList.add("flash");
+      playCameraShutter();
+      setTimeout(() => cameraFlash.classList.remove("flash"), 80);
+
+      try {
+        let blob;
+        try {
+          const cvs = renderStoryCanvas(true);
+          blob = await canvasToPngBlob(cvs);
+        } catch {
+          const fallbackCvs = renderStoryCanvas(false);
+          blob = await canvasToPngBlob(fallbackCvs);
+        }
+
+        const today = new Date().toISOString().slice(0, 10);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `starstatus-story-${today}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+        showToast("📸 Story 9:16 salvo! Pronto pro Instagram ou Discord.");
+      } catch (err) {
+        console.error(err);
+        showToast("⚠️ Não foi possível exportar o Story agora.");
+      } finally {
+        storyShotBtn.disabled = false;
+      }
+    }
+
+    storyShotBtn.addEventListener("click", exportStoryPng);
   </script>
 </body>
 </html>
