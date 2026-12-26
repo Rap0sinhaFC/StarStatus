@@ -155,11 +155,11 @@
       cursor: wait;
     }
 
-    /* Flash suave ao fotografar o céu (Story 9:16) */
+    /* Flash suave ao fotografar o céu (Story/Banner) */
     .camera-flash {
       position: fixed;
       inset: 0;
-      z-index: 80;
+      z-index: 95;
       background: rgba(255, 251, 235, 0.82);
       opacity: 0;
       pointer-events: none;
@@ -169,6 +169,165 @@
       opacity: 1;
       transition: opacity 0.04s linear;
     }
+
+    /* Modal de Exportação do Céu (Vertical 9:16 / Horizontal 16:9) */
+    .story-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(3, 5, 12, 0.72);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 1;
+      transition: opacity 0.24s ease;
+    }
+    .story-modal-backdrop.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .story-modal {
+      width: 520px;
+      max-width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(18, 22, 38, 0.96), rgba(9, 12, 22, 0.98));
+      border: 1px solid rgba(251, 146, 60, 0.34);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.84), 0 0 42px rgba(251, 146, 60, 0.14);
+      transform: scale(1);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .story-modal-backdrop.hidden .story-modal {
+      transform: scale(0.94);
+    }
+
+    .story-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .story-modal-header h3 {
+      font-size: 1.02rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .story-orient-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .story-orient-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .story-orient-btn:hover { color: #fff; }
+    .story-orient-btn.active {
+      background: rgba(251, 146, 60, 0.28);
+      border-color: rgba(251, 146, 60, 0.62);
+      color: #fff;
+    }
+
+    .story-preview-stage {
+      width: 100%;
+      min-height: 220px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(3, 5, 12, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    #storyPreviewCanvas {
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      max-width: 100%;
+      max-height: 44vh;
+      width: auto;
+      height: auto;
+    }
+
+    .story-options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+    }
+    .story-opt-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .story-opt-chip:hover { background: rgba(255, 255, 255, 0.12); }
+    .story-opt-chip.active {
+      background: rgba(250, 204, 21, 0.22);
+      border-color: rgba(250, 204, 21, 0.62);
+      color: #fef08a;
+    }
+
+    .story-hint {
+      font-size: 0.72rem;
+      color: rgba(203, 213, 225, 0.78);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .story-modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 8px;
+    }
+    .btn-story-download {
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #111;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(251, 146, 60, 0.38);
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .btn-story-download:hover { filter: brightness(1.06); }
+    .btn-story-download:active { transform: scale(0.97); }
+    .btn-story-download:disabled { opacity: 0.65; cursor: wait; }
 
     /* Mini-CD holográfico (música da memória) */
     @keyframes spinCd {
@@ -1503,13 +1662,47 @@
         <button type="button" data-view="album" role="tab" aria-selected="false">▦ Álbum</button>
       </div>
       <button type="button" class="btn-topbar-tool" id="toggleLinesBtn" title="Ligar memórias em ordem cronológica" aria-pressed="false">⊹ <span class="tool-label">Constelação</span></button>
-      <button type="button" class="btn-topbar-tool" id="storyShotBtn" title="Gerar PNG 9:16 para Instagram Stories ou Discord">📸 <span class="tool-label">Story</span></button>
+      <button type="button" class="btn-topbar-tool" id="storyShotBtn" title="Exportar imagem Vertical (9:16) ou Horizontal (16:9)">📸 <span class="tool-label">Story</span></button>
       <button class="btn-launch" id="openDrawerBtn">✦ <span class="launch-label-long">Registrar Memória</span><span class="launch-label-short">Registrar</span></button>
     </div>
   </header>
 
   <div class="toast" id="toastMsg"></div>
   <div class="camera-flash" id="cameraFlash" aria-hidden="true"></div>
+
+  <!-- Modal de Exportação Story / Banner -->
+  <div class="story-modal-backdrop hidden" id="storyModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div class="story-modal">
+      <div class="story-modal-header">
+        <h3 id="storyModalTitle">📸 Exportar Céu Estrelado</h3>
+        <button type="button" class="drawer-close" id="storyModalCloseBtn" aria-label="Fechar exportação">✕</button>
+      </div>
+
+      <div class="story-orient-switch" role="group" aria-label="Formato da imagem">
+        <button type="button" class="story-orient-btn active" data-orient="vertical" aria-pressed="true">▯ Vertical (9:16)</button>
+        <button type="button" class="story-orient-btn" data-orient="horizontal" aria-pressed="false">▭ Horizontal (16:9)</button>
+      </div>
+
+      <div class="story-preview-stage">
+        <canvas id="storyPreviewCanvas"></canvas>
+      </div>
+
+      <div class="story-options-row">
+        <button type="button" class="story-opt-chip active" id="storyOptPhotoStars" aria-pressed="true">✨ Estrelinhas de foto</button>
+        <button type="button" class="story-opt-chip" id="storyOptNames" aria-pressed="false">Aa Nomes no mapa</button>
+        <button type="button" class="story-opt-chip" id="storyOptLines" aria-pressed="false">⊹ Linhas cronológicas</button>
+      </div>
+
+      <p class="story-hint" id="storyHintText">
+        As estrelinhas ao redor mostram os avatares do Sona e imagens diretas com CORS liberado — sem poluir o céu com textos.
+      </p>
+
+      <div class="story-modal-actions">
+        <button type="button" class="btn-bh-cancel" id="storyCancelBtn">Fechar</button>
+        <button type="button" class="btn-story-download" id="storyDownloadBtn">📸 Baixar PNG (9:16)</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Visualização em Álbum / Linha do Tempo -->
   <section class="album-view" id="albumView" aria-label="Álbum de memórias">
@@ -2611,9 +2804,9 @@
           const storyQuickBtn = document.createElement("button");
           storyQuickBtn.type = "button";
           storyQuickBtn.className = "album-btn icon-only";
-          storyQuickBtn.title = "Gerar Story 9:16";
+          storyQuickBtn.title = "Exportar Story ou Banner";
           storyQuickBtn.textContent = "📸";
-          storyQuickBtn.addEventListener("click", () => exportStoryPng());
+          storyQuickBtn.addEventListener("click", () => openStoryModal());
           actions.appendChild(storyQuickBtn);
         } else {
           const linkBtn = document.createElement("button");
@@ -2894,7 +3087,7 @@
         btnStory.type = "button";
         btnStory.className = "guide-cta-btn";
         btnStory.textContent = "📸 Gerar Story";
-        btnStory.addEventListener("click", () => exportStoryPng());
+        btnStory.addEventListener("click", () => openStoryModal());
 
         ctaRow.append(btnReg, btnStory);
         tipsBox.appendChild(ctaRow);
@@ -4184,9 +4377,26 @@
       );
     });
 
-    // --- Fotografar o Céu: gerador de PNG 9:16 (1080×1920) para Stories e Discord ---
+    // --- Fotografar o Céu: Exportação Vertical (9:16) e Horizontal (16:9) com Estrelinhas de Foto ---
     const storyShotBtn = document.getElementById("storyShotBtn");
     const cameraFlash = document.getElementById("cameraFlash");
+    const storyModalBackdrop = document.getElementById("storyModalBackdrop");
+    const storyModalCloseBtn = document.getElementById("storyModalCloseBtn");
+    const storyCancelBtn = document.getElementById("storyCancelBtn");
+    const storyDownloadBtn = document.getElementById("storyDownloadBtn");
+    const storyPreviewCanvas = document.getElementById("storyPreviewCanvas");
+    const storyOptPhotoStars = document.getElementById("storyOptPhotoStars");
+    const storyOptNames = document.getElementById("storyOptNames");
+    const storyOptLines = document.getElementById("storyOptLines");
+    const storyHintText = document.getElementById("storyHintText");
+
+    let storyOrientation = localStorage.getItem("starstatus_story_orient") === "horizontal"
+      ? "horizontal"
+      : "vertical";
+    let storyShowPhotoStars = true;
+    let storyShowNames = false;
+    let storyShowLines = false;
+    let storyPreloadToken = 0;
 
     function roundRectPath(c, x, y, width, height, radius) {
       const r = Math.min(radius, width / 2, height / 2);
@@ -4223,44 +4433,577 @@
       return lines;
     }
 
-    function renderStoryCanvas(allowExternalImages = true) {
-      const SW = 1080;
-      const SH = 1920;
+    function isLikelyHtmlAlbumLink(url) {
+      if (!url) return true;
+      try {
+        const host = new URL(url).hostname.toLowerCase();
+        return (
+          host === "photos.app.goo.gl" ||
+          (host.includes("photos.google.com") && !host.includes("googleusercontent")) ||
+          host.includes("drive.google.com") ||
+          host.includes("instagram.com")
+        );
+      } catch {
+        return true;
+      }
+    }
+
+    function drawCoverImage(c, img, cx, cy, r) {
+      const iw = img.naturalWidth || img.width || 1;
+      const ih = img.naturalHeight || img.height || 1;
+      const side = Math.min(iw, ih);
+      const sx = (iw - side) / 2;
+      const sy = (ih - side) / 2;
+      c.drawImage(img, sx, sy, side, side, cx - r, cy - r, r * 2, r * 2);
+    }
+
+    function drawFourPointFlare(c, x, y, outerLen, innerWidth, color, alpha = 0.85, angleRad = 0) {
+      c.save();
+      c.translate(x, y);
+      if (angleRad) c.rotate(angleRad);
+      c.globalAlpha = alpha;
+      c.fillStyle = color;
+
+      c.beginPath();
+      c.moveTo(0, -outerLen);
+      c.quadraticCurveTo(innerWidth, -innerWidth, outerLen, 0);
+      c.quadraticCurveTo(innerWidth, innerWidth, 0, outerLen);
+      c.quadraticCurveTo(-innerWidth, innerWidth, -outerLen, 0);
+      c.quadraticCurveTo(-innerWidth, -innerWidth, 0, -outerLen);
+      c.closePath();
+      c.fill();
+      c.restore();
+    }
+
+    function getNodeAvatarEntry(node, allowExternalImages) {
+      const src = String(node.sonaAvatar || node.thumb || "").trim();
+      if (!src) return null;
+      if (!allowExternalImages && !src.startsWith("data:image/")) return null;
+      const entry = getCachedImage(src);
+      return entry && entry.loaded && !entry.error ? entry : null;
+    }
+
+    function getNodeDirectPhotoEntry(node, allowExternalImages) {
+      if (!allowExternalImages) return null;
+      const src = String(node.photoLink || "").trim();
+      if (!isSafeExternalUrl(src) || isLikelyHtmlAlbumLink(src)) return null;
+      const entry = getCachedImage(src);
+      return entry && entry.loaded && !entry.error ? entry : null;
+    }
+
+    function drawPhotoStar(c, x, y, r, imgEntry, fallbackEmoji, color, opts = {}) {
+      const {
+        flareScale = 2.0,
+        lifeRatio = 1,
+        showLifeArc = false,
+        ringWidth = 3,
+        twinkle = true,
+        starAngle = 0
+      } = opts;
+
+      c.save();
+      // Halo luminoso da estrela
+      const glow = c.createRadialGradient(x, y, r * 0.25, x, y, r * 2.55);
+      glow.addColorStop(0, color + "cc");
+      glow.addColorStop(0.45, color + "38");
+      glow.addColorStop(1, "transparent");
+      c.beginPath();
+      c.arc(x, y, r * 2.55, 0, Math.PI * 2);
+      c.fillStyle = glow;
+      c.fill();
+
+      // Raios de 4 pontas dando silhueta de estrelinha brilhante
+      drawFourPointFlare(c, x, y, r * flareScale, r * 0.24, "#fffaf0", 0.72, starAngle);
+      drawFourPointFlare(c, x, y, r * flareScale * 0.56, r * 0.14, color, 0.55, starAngle + Math.PI / 4);
+
+      // Recorte circular limpo com a foto ou emoji
+      c.save();
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.fillStyle = "#121626";
+      c.fill();
+      c.clip();
+
+      if (imgEntry && imgEntry.loaded && !imgEntry.error) {
+        drawCoverImage(c, imgEntry.img, x, y, r);
+      } else {
+        c.font = `${Math.round(r * 0.96)}px Segoe UI Emoji, sans-serif`;
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText(fallbackEmoji || "🦊", x, y + Math.max(1, r * 0.06));
+      }
+      c.restore();
+
+      // Borda estelar / arco efêmero
+      if (showLifeArc) {
+        c.beginPath();
+        c.arc(x, y, r, 0, Math.PI * 2);
+        c.strokeStyle = "rgba(255, 255, 255, 0.28)";
+        c.lineWidth = ringWidth;
+        c.stroke();
+
+        c.beginPath();
+        c.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lifeRatio);
+        c.strokeStyle = "#ffffff";
+        c.lineWidth = ringWidth + 0.8;
+        c.lineCap = "round";
+        c.stroke();
+      } else {
+        c.beginPath();
+        c.arc(x, y, r, 0, Math.PI * 2);
+        c.strokeStyle = "rgba(255, 250, 235, 0.92)";
+        c.lineWidth = ringWidth;
+        c.stroke();
+      }
+
+      if (twinkle) {
+        drawFourPointFlare(
+          c,
+          x + r * 0.82,
+          y - r * 0.78,
+          Math.max(7, r * 0.34),
+          Math.max(1.8, r * 0.08),
+          "#fef08a",
+          0.95
+        );
+      }
+      c.restore();
+    }
+
+    function drawMicroSparkles(c, cx, cy, baseR, count, color, seed = 0) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + seed * 0.73;
+        const dist = baseR * (1.28 + ((i * 37) % 24) / 100);
+        const sx = cx + Math.cos(ang) * dist;
+        const sy = cy + Math.sin(ang) * dist;
+        const sz = 5.5 + (i % 3) * 3;
+        drawFourPointFlare(c, sx, sy, sz, sz * 0.22, i % 2 === 0 ? "#fef9c3" : color, 0.78);
+      }
+    }
+
+    function drawHeroStarOrbit(c, heroNode, vpX, vpY, vpW, vpH, allowExternalImages, showPhotoStars, showNames) {
+      const cx = vpX + vpW / 2;
+      const cy = vpY + vpH / 2;
+      const minDim = Math.min(vpW, vpH);
+      const heroR = Math.round(minDim * 0.135);
+      const heroColor = heroNode.color || "#fb923c";
+
+      // Anéis orbitais delicados em volta da memória em destaque
+      const orbitR1 = Math.round(minDim * 0.30);
+      const orbitR2 = Math.round(minDim * 0.41);
+
+      c.save();
+      c.beginPath();
+      c.ellipse(cx, cy, orbitR1, orbitR1 * 0.86, -0.1, 0, Math.PI * 2);
+      c.strokeStyle = heroColor;
+      c.globalAlpha = 0.24;
+      c.lineWidth = 2;
+      c.setLineDash([7, 12]);
+      c.stroke();
+
+      c.beginPath();
+      c.ellipse(cx, cy, orbitR2, orbitR2 * 0.78, 0.14, 0, Math.PI * 2);
+      c.strokeStyle = "#ffffff";
+      c.globalAlpha = 0.11;
+      c.lineWidth = 1.5;
+      c.setLineDash([4, 14]);
+      c.stroke();
+      c.setLineDash([]);
+      c.restore();
+
+      // Se a memória tem rota ∞, desenha um laço luminoso suave atrás dela
+      if (hasValidRoute(heroNode)) {
+        c.save();
+        c.translate(cx, cy);
+        c.rotate(-0.12);
+        c.beginPath();
+        for (let i = 0; i <= 88; i++) {
+          const t = (i / 88) * Math.PI * 2;
+          const u = minDim * 0.36 * Math.cos(t);
+          const v = minDim * 0.18 * Math.sin(2 * t);
+          if (i === 0) c.moveTo(u, v);
+          else c.lineTo(u, v);
+        }
+        c.closePath();
+        c.strokeStyle = heroColor;
+        c.globalAlpha = 0.3;
+        c.lineWidth = 6;
+        c.stroke();
+        c.strokeStyle = "#ffffff";
+        c.globalAlpha = 0.65;
+        c.lineWidth = 2;
+        c.setLineDash([9, 12]);
+        c.stroke();
+        c.setLineDash([]);
+        c.restore();
+      }
+
+      // Monta a constelação de estrelinhas de foto ao redor da memória principal
+      const satellites = [];
+      const heroPhoto = getNodeDirectPhotoEntry(heroNode, allowExternalImages);
+      if (showPhotoStars && heroPhoto) {
+        satellites.push({
+          img: heroPhoto,
+          emoji: "📸",
+          color: "#fef08a",
+          title: "Foto",
+          big: true,
+          nodeRef: heroNode
+        });
+      }
+
+      if (showPhotoStars) {
+        const heroLoc = (heroNode.location || "").trim().toLowerCase();
+        const others = liveNodes.filter((n) => n.id !== heroNode.id && !n.isGuide);
+        const sameCity = others.filter((n) => (n.location || "").trim().toLowerCase() === heroLoc);
+        const diffCity = others.filter((n) => (n.location || "").trim().toLowerCase() !== heroLoc);
+        const ordered = [...sameCity, ...diffCity];
+
+        for (const n of ordered) {
+          if (satellites.length >= 8) break;
+          const pImg = getNodeDirectPhotoEntry(n, allowExternalImages);
+          const aImg = getNodeAvatarEntry(n, allowExternalImages);
+          satellites.push({
+            img: pImg || aImg,
+            emoji: n.emoji || "🦊",
+            color: n.color || "#fb923c",
+            title: n.title || "Memória",
+            big: false,
+            nodeRef: n
+          });
+        }
+      }
+
+      // Linhas finas de constelação conectando cada estrelinha à memória central
+      satellites.forEach((sat, idx) => {
+        const baseAng = -Math.PI * 0.78 + (Math.PI * 2 * idx) / satellites.length;
+        const ringR = sat.big ? orbitR1 * 0.94 : (idx % 2 === 0 ? orbitR1 : orbitR2 * 0.96);
+        const sx = cx + Math.cos(baseAng) * ringR;
+        const sy = cy + Math.sin(baseAng) * ringR * 0.84;
+        sat.sx = sx;
+        sat.sy = sy;
+
+        c.save();
+        const g = c.createLinearGradient(cx, cy, sx, sy);
+        g.addColorStop(0, heroColor + "66");
+        g.addColorStop(1, sat.color + "88");
+        c.beginPath();
+        c.moveTo(cx, cy);
+        c.lineTo(sx, sy);
+        c.strokeStyle = g;
+        c.lineWidth = sat.big ? 2.6 : 1.6;
+        c.stroke();
+        c.restore();
+      });
+
+      // Micro-brilhos pra manter a aura estrelada mesmo com poucas memórias
+      drawMicroSparkles(c, cx, cy, heroR * 1.15, 6, heroColor, 1);
+      if (satellites.length < 4) {
+        drawMicroSparkles(c, cx, cy, orbitR1 * 0.76, 8, "#fde68a", 3);
+      }
+
+      // Estrela central (memória em destaque)
+      const heroAvatar = getNodeAvatarEntry(heroNode, allowExternalImages);
+      drawPhotoStar(c, cx, cy, heroR, heroAvatar || heroPhoto, heroNode.emoji || "🦊", heroColor, {
+        flareScale: 2.35,
+        lifeRatio: getEphemeralRatio(heroNode.createdAt),
+        showLifeArc: true,
+        ringWidth: 4.5,
+        twinkle: true
+      });
+
+      // Estrelinhas satélites ao redor com preview de foto/avatar
+      satellites.forEach((sat, idx) => {
+        const satR = sat.big
+          ? Math.round(minDim * 0.088)
+          : Math.round(minDim * (idx % 2 === 0 ? 0.068 : 0.058));
+        drawPhotoStar(c, sat.sx, sat.sy, satR, sat.img, sat.emoji, sat.color, {
+          flareScale: sat.big ? 2.2 : 1.95,
+          showLifeArc: false,
+          ringWidth: 2.8,
+          twinkle: idx % 2 === 0,
+          starAngle: idx * 0.35
+        });
+
+        if (showNames && sat.title) {
+          c.save();
+          c.textAlign = "center";
+          c.textBaseline = "alphabetic";
+          c.font = "600 17px Segoe UI, sans-serif";
+          c.fillStyle = "rgba(255, 255, 255, 0.9)";
+          const shortLbl = sat.title.length > 16 ? sat.title.slice(0, 16) + "..." : sat.title;
+          c.fillText(shortLbl, sat.sx, sat.sy + satR + 24);
+          c.restore();
+        }
+      });
+
+      if (showNames) {
+        c.save();
+        c.textAlign = "center";
+        c.textBaseline = "alphabetic";
+        c.font = "700 22px Segoe UI, sans-serif";
+        c.fillStyle = "#ffffff";
+        const heroLbl = (heroNode.title || "Memória").length > 26
+          ? heroNode.title.slice(0, 26) + "..."
+          : (heroNode.title || "Memória");
+        c.fillText(`${heroNode.emoji || "🦊"} ${heroLbl}`, cx, cy - heroR - 22);
+        c.restore();
+      }
+    }
+
+    function drawSkyMapConstellation(c, vpX, vpY, vpW, vpH, allowExternalImages, showPhotoStars, showNames, includeLines) {
+      const cityClustersOnly = locationClusters.filter((cl) => !cl.isGuideCluster);
+      const sourceClusters = focusedClusterName
+        ? cityClustersOnly.filter((cl) => cl.name === focusedClusterName)
+        : (cityClustersOnly.length > 0 ? cityClustersOnly : locationClusters);
+
+      const sourceNodes = focusedClusterName
+        ? liveNodes.filter((n) => (n.location || "").trim() === focusedClusterName || (n.destination || "").trim() === focusedClusterName)
+        : (liveNodes.length > 0 ? liveNodes : [WELCOME_STAR]);
+
+      const pts = [
+        ...sourceClusters.map((cl) => ({ x: cl.cx, y: cl.cy })),
+        ...sourceNodes.map((n) => ({ x: n.x, y: n.y }))
+      ];
+
+      const minX = Math.min(...pts.map((p) => p.x));
+      const maxX = Math.max(...pts.map((p) => p.x));
+      const minY = Math.min(...pts.map((p) => p.y));
+      const maxY = Math.max(...pts.map((p) => p.y));
+
+      const pad = 135;
+      const boxW = Math.max(240, maxX - minX + pad * 2);
+      const boxH = Math.max(240, maxY - minY + pad * 2);
+      const scale = Math.min(vpW / boxW, vpH / boxH, 1.65);
+      const midX = (minX + maxX) / 2;
+      const midY = (minY + maxY) / 2;
+
+      const mapPt = (x, y) => ({
+        x: vpX + vpW / 2 + (x - midX) * scale,
+        y: vpY + vpH / 2 + (y - midY) * scale
+      });
+
+      // Halos e anéis das cidades
+      sourceClusters.forEach((cl) => {
+        const p = mapPt(cl.cx, cl.cy);
+        const r = Math.max(62, 74 * scale);
+        const neb = c.createRadialGradient(p.x, p.y, 4, p.x, p.y, r * 1.9);
+        neb.addColorStop(0, cl.color + "36");
+        neb.addColorStop(1, "transparent");
+        c.beginPath();
+        c.arc(p.x, p.y, r * 1.9, 0, Math.PI * 2);
+        c.fillStyle = neb;
+        c.fill();
+
+        c.beginPath();
+        c.ellipse(p.x, p.y, r, r * 0.78, 0, 0, Math.PI * 2);
+        c.strokeStyle = "rgba(255, 255, 255, 0.14)";
+        c.lineWidth = 1.6;
+        c.setLineDash([6, 10]);
+        c.stroke();
+        c.setLineDash([]);
+
+        c.beginPath();
+        c.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        c.fillStyle = "#fff";
+        c.fill();
+
+        if (showNames || sourceClusters.length > 1) {
+          c.font = "700 18px Segoe UI, sans-serif";
+          c.fillStyle = "rgba(255, 255, 255, 0.78)";
+          c.textAlign = "center";
+          const clLabel = showNames ? `✦ ${cl.name}` : `✦ ${cl.name.replace(/\s*-\s*TO$/i, "").trim()}`;
+          c.fillText(clLabel, p.x, p.y + 26);
+        }
+      });
+
+      // Linhas entre cidades e memórias
+      sourceNodes.forEach((n) => {
+        const cl = locationClusters.find((item) => item.name === (n.location || "").trim());
+        if (!cl || n.disconnected) return;
+        const p1 = mapPt(cl.cx, cl.cy);
+        const p2 = mapPt(n.x, n.y);
+        c.beginPath();
+        c.moveTo(p1.x, p1.y);
+        c.lineTo(p2.x, p2.y);
+        c.strokeStyle = n.color || "#fb923c";
+        c.globalAlpha = 0.36;
+        c.lineWidth = 2.2;
+        c.stroke();
+        c.globalAlpha = 1;
+      });
+
+      // Constelação cronológica se ativada
+      if (includeLines && sourceNodes.length >= 2) {
+        const chrono = [...sourceNodes]
+          .filter((n) => !n.isGuide && !n.disconnected)
+          .sort((a, b) => Number(a.createdAt || 0) - Number(b.createdAt || 0));
+        if (chrono.length >= 2) {
+          c.beginPath();
+          chrono.forEach((n, idx) => {
+            const p = mapPt(n.x, n.y);
+            if (idx === 0) c.moveTo(p.x, p.y);
+            else c.lineTo(p.x, p.y);
+          });
+          c.strokeStyle = "rgba(253, 224, 71, 0.54)";
+          c.lineWidth = 2.5;
+          c.setLineDash([10, 12]);
+          c.stroke();
+          c.setLineDash([]);
+        }
+      }
+
+      // Estrelas de foto (sem rótulo de nome por padrão!)
+      sourceNodes.forEach((n, idx) => {
+        const p = mapPt(n.x, n.y);
+        const coreColor = n.color || "#fb923c";
+        const orbR = Math.max(28, Math.min(48, 26 * scale));
+        const lifeRatio = n.isGuide ? 1 : getEphemeralRatio(n.createdAt);
+        const avatarImg = getNodeAvatarEntry(n, allowExternalImages);
+        const photoImg = getNodeDirectPhotoEntry(n, allowExternalImages);
+
+        // Mini-satélite com preview da foto direta se for diferente do avatar
+        if (showPhotoStars && photoImg) {
+          const satAng = -0.8 + idx * 1.1;
+          const satDist = orbR * 1.95;
+          const sx = p.x + Math.cos(satAng) * satDist;
+          const sy = p.y + Math.sin(satAng) * satDist;
+          c.save();
+          c.beginPath();
+          c.moveTo(p.x, p.y);
+          c.lineTo(sx, sy);
+          c.strokeStyle = coreColor + "88";
+          c.lineWidth = 1.6;
+          c.stroke();
+          c.restore();
+
+          drawPhotoStar(c, sx, sy, Math.max(16, orbR * 0.58), photoImg, "📸", "#fef08a", {
+            flareScale: 1.95,
+            showLifeArc: false,
+            ringWidth: 2,
+            twinkle: true
+          });
+        } else if (showPhotoStars) {
+          drawMicroSparkles(c, p.x, p.y, orbR * 1.05, 2, coreColor, idx + 1);
+        }
+
+        drawPhotoStar(c, p.x, p.y, orbR, avatarImg || photoImg, n.emoji || "🦊", coreColor, {
+          flareScale: showPhotoStars ? 2.15 : 1.55,
+          lifeRatio,
+          showLifeArc: true,
+          ringWidth: 3.2,
+          twinkle: showPhotoStars
+        });
+
+        if (showNames) {
+          c.textAlign = "center";
+          c.textBaseline = "alphabetic";
+          c.font = "700 18px Segoe UI, sans-serif";
+          c.fillStyle = "#ffffff";
+          const label = (n.title || "Memória").length > 20 ? n.title.slice(0, 20) + "..." : (n.title || "Memória");
+          c.fillText(`${n.emoji || "🦊"} ${label}`, p.x, p.y - orbR - 14);
+        }
+      });
+    }
+
+    function drawPostalStampCanvas(c, x, y, width, height, node) {
+      c.save();
+      c.translate(x + width / 2, y + height / 2);
+      c.rotate(-0.05);
+      roundRectPath(c, -width / 2, -height / 2, width, height, 10);
+      c.fillStyle = "rgba(28, 23, 20, 0.72)";
+      c.fill();
+      c.setLineDash([8, 6]);
+      c.strokeStyle = "rgba(246, 239, 228, 0.7)";
+      c.lineWidth = 2.5;
+      c.stroke();
+      c.setLineDash([]);
+      c.textAlign = "center";
+      c.font = "700 18px Courier New, monospace";
+      c.fillStyle = "#f3c89b";
+      c.fillText(formatStampCity(node.location), 0, -6);
+      c.font = "400 15px Courier New, monospace";
+      c.fillStyle = "#f6efe4";
+      c.fillText(formatStampDate(node.createdAt, node.date), 0, 20);
+      c.restore();
+    }
+
+    function drawCityChipsRow(c, cityNames, centerX, startY, maxWidth) {
+      if (!cityNames.length) return;
+      const shown = cityNames.slice(0, 5);
+      if (cityNames.length > 5) shown.push(`+${cityNames.length - 5}`);
+      const chipTexts = shown.map((t) => `✦ ${t}`);
+      c.font = "600 21px Segoe UI, sans-serif";
+      const widths = chipTexts.map((t) => c.measureText(t).width + 40);
+      const totalW = widths.reduce((a, b) => a + b, 0) + (shown.length - 1) * 14;
+      if (totalW <= maxWidth) {
+        let cx = centerX - totalW / 2;
+        chipTexts.forEach((t, idx) => {
+          roundRectPath(c, cx, startY - 30, widths[idx], 46, 23);
+          c.fillStyle = "rgba(251, 146, 60, 0.16)";
+          c.fill();
+          c.strokeStyle = "rgba(251, 146, 60, 0.45)";
+          c.lineWidth = 1.6;
+          c.stroke();
+          c.fillStyle = "#fed7aa";
+          c.textAlign = "center";
+          c.fillText(t, cx + widths[idx] / 2, startY + 2);
+          cx += widths[idx] + 14;
+        });
+      } else {
+        c.textAlign = "center";
+        c.fillStyle = "#fed7aa";
+        c.fillText(chipTexts.slice(0, 3).join("   •   "), centerX, startY);
+        if (chipTexts.length > 3) {
+          c.fillText(chipTexts.slice(3).join("   •   "), centerX, startY + 38);
+        }
+      }
+    }
+
+    function renderStoryCanvas(allowExternalImages = true, opts = {}) {
+      const orient = opts.orientation || storyOrientation;
+      const isHorizontal = orient === "horizontal";
+      const showPhotoStars = opts.showPhotoStars ?? storyShowPhotoStars;
+      const showNames = opts.showNames ?? storyShowNames;
+      const includeLines = opts.showLines ?? storyShowLines;
+
+      const SW = isHorizontal ? 1920 : 1080;
+      const SH = isHorizontal ? 1080 : 1920;
       const off = document.createElement("canvas");
       off.width = SW;
       off.height = SH;
       const s = off.getContext("2d");
 
       // 1. Fundo noturno + nebulosas quentes sutis
-      const bgGrad = s.createRadialGradient(SW * 0.5, SH * 0.42, 80, SW * 0.5, SH * 0.48, SH * 0.72);
+      const bgGrad = s.createRadialGradient(SW * 0.5, SH * 0.44, 80, SW * 0.5, SH * 0.48, Math.max(SW, SH) * 0.68);
       bgGrad.addColorStop(0, "#171e42");
       bgGrad.addColorStop(0.5, "#080c1c");
       bgGrad.addColorStop(1, "#03040a");
       s.fillStyle = bgGrad;
       s.fillRect(0, 0, SW, SH);
 
-      const warmNeb = s.createRadialGradient(SW * 0.22, SH * 0.26, 20, SW * 0.22, SH * 0.26, 460);
+      const warmNeb = s.createRadialGradient(SW * 0.2, SH * 0.28, 20, SW * 0.2, SH * 0.28, 480);
       warmNeb.addColorStop(0, "rgba(251, 146, 60, 0.14)");
       warmNeb.addColorStop(1, "transparent");
       s.fillStyle = warmNeb;
       s.fillRect(0, 0, SW, SH);
 
-      const blueNeb = s.createRadialGradient(SW * 0.82, SH * 0.68, 20, SW * 0.82, SH * 0.68, 520);
-      blueNeb.addColorStop(0, "rgba(96, 165, 250, 0.12)");
+      const blueNeb = s.createRadialGradient(SW * 0.82, SH * 0.72, 20, SW * 0.82, SH * 0.72, 540);
+      blueNeb.addColorStop(0, "rgba(96, 165, 250, 0.13)");
       blueNeb.addColorStop(1, "transparent");
       s.fillStyle = blueNeb;
       s.fillRect(0, 0, SW, SH);
 
       // 2. Estrelinhas de fundo + estrelas cadentes
       const tints = ["#ffffff", "#fde68a", "#bae6fd", "#fed7aa", "#e9d5ff"];
-      for (let i = 0; i < 230; i++) {
+      for (let i = 0; i < 250; i++) {
         const rx = ((Math.sin(i * 127.1 + 311.7) * 43758.5453) % 1 + 1) % 1;
         const ry = ((Math.sin(i * 269.5 + 183.3) * 43758.5453) % 1 + 1) % 1;
         const rr = 0.8 + (i % 5) * 0.55;
         s.beginPath();
         s.arc(rx * SW, ry * SH, rr, 0, Math.PI * 2);
         s.fillStyle = tints[i % tints.length];
-        s.globalAlpha = 0.22 + ((i * 17) % 70) / 100;
+        s.globalAlpha = 0.2 + ((i * 17) % 72) / 100;
         s.fill();
       }
       s.globalAlpha = 1;
@@ -4277,48 +5020,215 @@
         s.lineCap = "round";
         s.stroke();
       };
-      drawShoot(890, 290, 170, 82);
-      drawShoot(260, 1340, 120, 56);
+      drawShoot(SW * 0.84, SH * 0.17, 160, 74);
+      drawShoot(SW * 0.22, SH * 0.72, 120, 56);
 
       // 3. Moldura sutil editorial
-      roundRectPath(s, 36, 36, SW - 72, SH - 72, 42);
+      roundRectPath(s, 32, 32, SW - 64, SH - 64, 40);
       s.strokeStyle = "rgba(255, 255, 255, 0.12)";
       s.lineWidth = 2;
       s.stroke();
 
-      // 4. Cabeçalho
-      s.textAlign = "center";
-      s.textBaseline = "alphabetic";
-      s.font = "800 54px Segoe UI, sans-serif";
-      s.fillStyle = "#ffffff";
-      s.fillText("✦ STARSTATUS", SW / 2, 148);
-
-      s.font = "600 24px Segoe UI, sans-serif";
-      s.fillStyle = "rgba(251, 146, 60, 0.92)";
-      s.fillText("ARCHIVE FURRUS TO", SW / 2, 190);
-
-      const cityClustersOnly = locationClusters.filter((c) => !c.isGuideCluster);
+      const cityClustersOnly = locationClusters.filter((cl) => !cl.isGuideCluster);
+      const cityNames = cityClustersOnly.map((cl) => cl.name.replace(/\s*-\s*TO$/i, "").trim());
+      const activeNode = selectedNodeId ? findNodeById(selectedNodeId) : null;
+      const isHero = Boolean(activeNode && !activeNode.isGuide);
       const pillText = focusedClusterName
         ? `Foco em ${focusedClusterName} • ${liveNodes.length} memórias no céu`
         : `${liveNodes.length} ${liveNodes.length === 1 ? "memória" : "memórias"} • ${cityClustersOnly.length} ${cityClustersOnly.length === 1 ? "cidade" : "cidades"} no TO`;
 
+      if (isHorizontal && isHero) {
+        // --- Layout Horizontal 16:9 com Memória em Destaque (Split Editorial) ---
+        const vpX = 64;
+        const vpY = 64;
+        const vpW = 1120;
+        const vpH = 952;
+
+        roundRectPath(s, vpX, vpY, vpW, vpH, 34);
+        s.fillStyle = "rgba(5, 8, 19, 0.48)";
+        s.fill();
+        s.strokeStyle = "rgba(255, 255, 255, 0.11)";
+        s.lineWidth = 1.6;
+        s.stroke();
+
+        s.save();
+        roundRectPath(s, vpX, vpY, vpW, vpH, 34);
+        s.clip();
+        drawHeroStarOrbit(s, activeNode, vpX, vpY, vpW, vpH, allowExternalImages, showPhotoStars, showNames);
+        s.restore();
+
+        // Painel editorial à direita
+        const px = 1218;
+        const py = 64;
+        const pw = 638;
+        const ph = 952;
+
+        roundRectPath(s, px, py, pw, ph, 34);
+        s.fillStyle = "rgba(16, 20, 34, 0.84)";
+        s.fill();
+        s.strokeStyle = (activeNode.color || "#fb923c") + "77";
+        s.lineWidth = 2.2;
+        s.stroke();
+
+        s.textAlign = "center";
+        s.textBaseline = "alphabetic";
+        s.font = "800 44px Segoe UI, sans-serif";
+        s.fillStyle = "#ffffff";
+        s.fillText("✦ STARSTATUS", px + pw / 2, py + 94);
+
+        s.font = "600 20px Segoe UI, sans-serif";
+        s.fillStyle = "rgba(251, 146, 60, 0.92)";
+        s.fillText("ARCHIVE FURRUS TO", px + pw / 2, py + 130);
+
+        s.font = "600 18px Segoe UI, sans-serif";
+        const pillW = Math.min(pw - 80, s.measureText(pillText).width + 48);
+        roundRectPath(s, px + (pw - pillW) / 2, py + 158, pillW, 44, 22);
+        s.fillStyle = "rgba(255, 255, 255, 0.06)";
+        s.fill();
+        s.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        s.lineWidth = 1.4;
+        s.stroke();
+        s.fillStyle = "#e2e8f0";
+        s.fillText(pillText, px + pw / 2, py + 186);
+
+        // Divisória suave
+        s.beginPath();
+        s.moveTo(px + 54, py + 242);
+        s.lineTo(px + pw - 54, py + 242);
+        s.strokeStyle = "rgba(255, 255, 255, 0.12)";
+        s.lineWidth = 1.4;
+        s.stroke();
+
+        // Carimbo postal
+        drawPostalStampCanvas(s, px + (pw - 210) / 2, py + 276, 210, 74, activeNode);
+
+        // Título & autor
+        s.textAlign = "center";
+        s.font = "800 38px Segoe UI, sans-serif";
+        s.fillStyle = "#ffffff";
+        const featTitle = `${activeNode.emoji || "🦊"} ${activeNode.title || "Memória Furrus TO"}`;
+        const titleLines = wrapCanvasText(s, featTitle, pw - 96, 2);
+        titleLines.forEach((ln, idx) => s.fillText(ln, px + pw / 2, py + 414 + idx * 46));
+
+        const afterTitleY = py + 414 + (titleLines.length - 1) * 46;
+        s.font = "600 22px Segoe UI, sans-serif";
+        s.fillStyle = activeNode.color || "#fb923c";
+        const metaLine = hasValidRoute(activeNode)
+          ? `por ${activeNode.author || "Guará"} • ∞ ${activeNode.location} ➔ ${activeNode.destination}`
+          : `por ${activeNode.author || "Guará"} • ${activeNode.location || "Tocantins"}`;
+        const metaLines = wrapCanvasText(s, metaLine, pw - 96, 2);
+        metaLines.forEach((ln, idx) => s.fillText(ln, px + pw / 2, afterTitleY + 46 + idx * 30));
+
+        const afterMetaY = afterTitleY + 46 + (metaLines.length - 1) * 30;
+        if (activeNode.desc) {
+          s.font = "400 24px Segoe UI, sans-serif";
+          s.fillStyle = "#e2e8f0";
+          const descLines = wrapCanvasText(s, activeNode.desc, pw - 96, 4);
+          descLines.forEach((ln, idx) => s.fillText(ln, px + pw / 2, afterMetaY + 56 + idx * 34));
+        }
+
+        const mTitle = String(activeNode.musicTitle || "").trim();
+        if (mTitle) {
+          s.font = "600 21px Segoe UI, sans-serif";
+          s.fillStyle = "#fde68a";
+          s.fillText(`♪ ${mTitle.slice(0, 36)}`, px + pw / 2, py + ph - 160);
+        }
+
+        s.font = "700 22px Segoe UI, sans-serif";
+        s.fillStyle = "rgba(255, 255, 255, 0.85)";
+        s.fillText("rap0sinhafc.github.io/StarStatus", px + pw / 2, py + ph - 82);
+
+        s.font = "500 19px Segoe UI, sans-serif";
+        s.fillStyle = "rgba(203, 213, 225, 0.65)";
+        s.fillText("feito com carinho por; Guará 🦊", px + pw / 2, py + ph - 46);
+        return off;
+      }
+
+      if (isHorizontal) {
+        // --- Layout Horizontal 16:9 Panorâmico (Céu Completo / Foco) ---
+        s.textAlign = "left";
+        s.textBaseline = "alphabetic";
+        s.font = "800 48px Segoe UI, sans-serif";
+        s.fillStyle = "#ffffff";
+        s.fillText("✦ STARSTATUS", 68, 120);
+
+        s.font = "600 20px Segoe UI, sans-serif";
+        s.fillStyle = "rgba(251, 146, 60, 0.92)";
+        s.fillText("ARCHIVE FURRUS TO  •  Cada encontro vira uma estrela no céu", 72, 154);
+
+        s.font = "600 21px Segoe UI, sans-serif";
+        const pillW = Math.min(620, s.measureText(pillText).width + 58);
+        roundRectPath(s, SW - 68 - pillW, 88, pillW, 52, 26);
+        s.fillStyle = "rgba(15, 19, 38, 0.78)";
+        s.fill();
+        s.strokeStyle = "rgba(255, 255, 255, 0.18)";
+        s.lineWidth = 1.6;
+        s.stroke();
+        s.textAlign = "center";
+        s.fillStyle = "#e2e8f0";
+        s.fillText(pillText, SW - 68 - pillW / 2, 122);
+
+        const vpX = 64;
+        const vpY = 180;
+        const vpW = SW - 128;
+        const vpH = 748;
+
+        roundRectPath(s, vpX, vpY, vpW, vpH, 34);
+        s.fillStyle = "rgba(5, 8, 19, 0.45)";
+        s.fill();
+        s.strokeStyle = "rgba(255, 255, 255, 0.11)";
+        s.lineWidth = 1.5;
+        s.stroke();
+
+        s.save();
+        roundRectPath(s, vpX, vpY, vpW, vpH, 34);
+        s.clip();
+        drawSkyMapConstellation(s, vpX, vpY, vpW, vpH, allowExternalImages, showPhotoStars, showNames, includeLines);
+        s.restore();
+
+        // Barra inferior
+        if (cityNames.length > 0) {
+          s.textAlign = "left";
+          s.font = "600 21px Segoe UI, sans-serif";
+          s.fillStyle = "#fed7aa";
+          const chipsSummary = cityNames.slice(0, 6).map((t) => `✦ ${t}`).join("   •   ");
+          const suffix = cityNames.length > 6 ? `   •   +${cityNames.length - 6}` : "";
+          s.fillText(chipsSummary + suffix, 72, 992);
+        }
+
+        s.textAlign = "right";
+        s.font = "700 22px Segoe UI, sans-serif";
+        s.fillStyle = "rgba(255, 255, 255, 0.86)";
+        s.fillText("rap0sinhafc.github.io/StarStatus  •  feito com carinho por; Guará 🦊", SW - 72, 992);
+        return off;
+      }
+
+      // --- Layout Vertical 9:16 (Stories / Status) ---
+      s.textAlign = "center";
+      s.textBaseline = "alphabetic";
+      s.font = "800 54px Segoe UI, sans-serif";
+      s.fillStyle = "#ffffff";
+      s.fillText("✦ STARSTATUS", SW / 2, 146);
+
+      s.font = "600 24px Segoe UI, sans-serif";
+      s.fillStyle = "rgba(251, 146, 60, 0.92)";
+      s.fillText("ARCHIVE FURRUS TO", SW / 2, 188);
+
       s.font = "600 22px Segoe UI, sans-serif";
       const pillW = Math.min(SW - 160, s.measureText(pillText).width + 64);
-      roundRectPath(s, (SW - pillW) / 2, 224, pillW, 54, 27);
+      roundRectPath(s, (SW - pillW) / 2, 222, pillW, 54, 27);
       s.fillStyle = "rgba(15, 19, 38, 0.78)";
       s.fill();
       s.strokeStyle = "rgba(255, 255, 255, 0.18)";
       s.lineWidth = 1.6;
       s.stroke();
-
       s.fillStyle = "#e2e8f0";
-      s.fillText(pillText, SW / 2, 259);
+      s.fillText(pillText, SW / 2, 257);
 
-      // 5. Área principal da constelação (ajustada automaticamente)
-      const vpX = 72;
-      const vpY = 322;
-      const vpW = SW - 144;
-      const vpH = 1040;
+      const vpX = 68;
+      const vpY = 314;
+      const vpW = SW - 136;
+      const vpH = 1068;
 
       roundRectPath(s, vpX, vpY, vpW, vpH, 36);
       s.fillStyle = "rgba(5, 8, 19, 0.45)";
@@ -4330,290 +5240,58 @@
       s.save();
       roundRectPath(s, vpX, vpY, vpW, vpH, 36);
       s.clip();
-
-      const sourceClusters = focusedClusterName
-        ? cityClustersOnly.filter((c) => c.name === focusedClusterName)
-        : (cityClustersOnly.length > 0 ? cityClustersOnly : locationClusters);
-
-      const sourceNodes = focusedClusterName
-        ? liveNodes.filter((n) => (n.location || "").trim() === focusedClusterName || (n.destination || "").trim() === focusedClusterName)
-        : (liveNodes.length > 0 ? liveNodes : [WELCOME_STAR]);
-
-      const pts = [
-        ...sourceClusters.map((c) => ({ x: c.cx, y: c.cy })),
-        ...sourceNodes.map((n) => ({ x: n.x, y: n.y }))
-      ];
-
-      const minX = Math.min(...pts.map((p) => p.x));
-      const maxX = Math.max(...pts.map((p) => p.x));
-      const minY = Math.min(...pts.map((p) => p.y));
-      const maxY = Math.max(...pts.map((p) => p.y));
-
-      const pad = 125;
-      const boxW = Math.max(220, maxX - minX + pad * 2);
-      const boxH = Math.max(220, maxY - minY + pad * 2);
-      const scale = Math.min(vpW / boxW, vpH / boxH, 1.55);
-      const midX = (minX + maxX) / 2;
-      const midY = (minY + maxY) / 2;
-
-      const mapPt = (x, y) => ({
-        x: vpX + vpW / 2 + (x - midX) * scale,
-        y: vpY + vpH / 2 + (y - midY) * scale
-      });
-
-      // Halos e anéis das cidades
-      sourceClusters.forEach((cl) => {
-        const p = mapPt(cl.cx, cl.cy);
-        const r = Math.max(58, 72 * scale);
-        const neb = s.createRadialGradient(p.x, p.y, 4, p.x, p.y, r * 1.8);
-        neb.addColorStop(0, cl.color + "33");
-        neb.addColorStop(1, "transparent");
-        s.beginPath();
-        s.arc(p.x, p.y, r * 1.8, 0, Math.PI * 2);
-        s.fillStyle = neb;
-        s.fill();
-
-        s.beginPath();
-        s.ellipse(p.x, p.y, r, r * 0.78, 0, 0, Math.PI * 2);
-        s.strokeStyle = "rgba(255, 255, 255, 0.14)";
-        s.lineWidth = 1.6;
-        s.setLineDash([6, 10]);
-        s.stroke();
-        s.setLineDash([]);
-
-        s.beginPath();
-        s.arc(p.x, p.y, 5, 0, Math.PI * 2);
-        s.fillStyle = "#fff";
-        s.fill();
-
-        s.font = "700 20px Segoe UI, sans-serif";
-        s.fillStyle = "rgba(255, 255, 255, 0.82)";
-        s.textAlign = "center";
-        s.fillText(`✦ ${cl.name}`, p.x, p.y + 28);
-      });
-
-      // Linhas entre cidades e memórias
-      sourceNodes.forEach((n) => {
-        const cl = locationClusters.find((c) => c.name === (n.location || "").trim());
-        if (!cl || n.disconnected) return;
-        const p1 = mapPt(cl.cx, cl.cy);
-        const p2 = mapPt(n.x, n.y);
-        s.beginPath();
-        s.moveTo(p1.x, p1.y);
-        s.lineTo(p2.x, p2.y);
-        s.strokeStyle = n.color || "#fb923c";
-        s.globalAlpha = 0.38;
-        s.lineWidth = 2.4;
-        s.stroke();
-        s.globalAlpha = 1;
-      });
-
-      // Constelação cronológica no Story se estiver ativa
-      if (showConstellationLines && sourceNodes.length >= 2) {
-        const chrono = [...sourceNodes]
-          .filter((n) => !n.isGuide && !n.disconnected)
-          .sort((a, b) => Number(a.createdAt || 0) - Number(b.createdAt || 0));
-        if (chrono.length >= 2) {
-          s.beginPath();
-          chrono.forEach((n, idx) => {
-            const p = mapPt(n.x, n.y);
-            if (idx === 0) s.moveTo(p.x, p.y);
-            else s.lineTo(p.x, p.y);
-          });
-          s.strokeStyle = "rgba(253, 224, 71, 0.52)";
-          s.lineWidth = 2.5;
-          s.setLineDash([10, 12]);
-          s.stroke();
-          s.setLineDash([]);
-        }
+      if (isHero) {
+        drawHeroStarOrbit(s, activeNode, vpX, vpY, vpW, vpH, allowExternalImages, showPhotoStars, showNames);
+      } else {
+        drawSkyMapConstellation(s, vpX, vpY, vpW, vpH, allowExternalImages, showPhotoStars, showNames, includeLines);
       }
-
-      // Rota em loop ∞ se houver estrela selecionada com rota
-      const activeNode = selectedNodeId ? findNodeById(selectedNodeId) : null;
-      if (activeNode && hasValidRoute(activeNode)) {
-        const c1 = locationClusters.find((c) => c.name === activeNode.location.trim());
-        const c2 = locationClusters.find((c) => c.name === activeNode.destination.trim());
-        if (c1 && c2) {
-          s.beginPath();
-          for (let i = 0; i <= 84; i++) {
-            const pt = getLoopPoint(c1, c2, (i / 84) * Math.PI * 2);
-            const mp = mapPt(pt.x, pt.y);
-            if (i === 0) s.moveTo(mp.x, mp.y);
-            else s.lineTo(mp.x, mp.y);
-          }
-          s.closePath();
-          s.strokeStyle = activeNode.color || "#fb923c";
-          s.globalAlpha = 0.45;
-          s.lineWidth = 7;
-          s.stroke();
-          s.strokeStyle = "#fff";
-          s.globalAlpha = 0.85;
-          s.lineWidth = 2;
-          s.setLineDash([8, 10]);
-          s.stroke();
-          s.setLineDash([]);
-          s.globalAlpha = 1;
-        }
-      }
-
-      // Estrelas / avatares
-      sourceNodes.forEach((n) => {
-        const p = mapPt(n.x, n.y);
-        const coreColor = n.color || "#fb923c";
-        const orbR = Math.max(26, Math.min(44, 24 * scale));
-        const lifeRatio = n.isGuide ? 1 : getEphemeralRatio(n.createdAt);
-
-        const glow = s.createRadialGradient(p.x, p.y, 8, p.x, p.y, orbR * 2.2);
-        glow.addColorStop(0, coreColor + "cc");
-        glow.addColorStop(1, "transparent");
-        s.beginPath();
-        s.arc(p.x, p.y, orbR * 2.2, 0, Math.PI * 2);
-        s.fillStyle = glow;
-        s.fill();
-
-        s.save();
-        s.beginPath();
-        s.arc(p.x, p.y, orbR, 0, Math.PI * 2);
-        s.fillStyle = "#141722";
-        s.fill();
-        s.clip();
-
-        const avatarSrc = n.sonaAvatar || n.thumb || "";
-        const canDrawAvatar = allowExternalImages || avatarSrc.startsWith("data:image/");
-        const imgEntry = canDrawAvatar ? getCachedImage(avatarSrc) : null;
-        if (imgEntry && imgEntry.loaded && !imgEntry.error) {
-          s.drawImage(imgEntry.img, p.x - orbR, p.y - orbR, orbR * 2, orbR * 2);
-        } else {
-          s.font = `${Math.round(orbR * 0.95)}px Segoe UI Emoji, sans-serif`;
-          s.textAlign = "center";
-          s.textBaseline = "middle";
-          s.fillText(n.emoji || "🦊", p.x, p.y + 2);
-        }
-        s.restore();
-
-        s.beginPath();
-        s.arc(p.x, p.y, orbR, 0, Math.PI * 2);
-        s.strokeStyle = "rgba(255,255,255,0.28)";
-        s.lineWidth = 3;
-        s.stroke();
-
-        s.beginPath();
-        s.arc(p.x, p.y, orbR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lifeRatio);
-        s.strokeStyle = "#ffffff";
-        s.lineWidth = 4;
-        s.lineCap = "round";
-        s.stroke();
-
-        s.textAlign = "center";
-        s.textBaseline = "alphabetic";
-        s.font = "700 18px Segoe UI, sans-serif";
-        s.fillStyle = "#ffffff";
-        const label = (n.title || "Memória").length > 20 ? n.title.slice(0, 20) + "..." : (n.title || "Memória");
-        s.fillText(`${n.emoji || "🦊"} ${label}`, p.x, p.y - orbR - 14);
-      });
-
       s.restore();
 
-      // 6. Card em destaque ou resumo das cidades (y: 1405..1710)
-      if (activeNode && !activeNode.isGuide) {
-        roundRectPath(s, 72, 1408, SW - 144, 290, 32);
+      if (isHero) {
+        roundRectPath(s, 68, 1418, SW - 136, 290, 32);
         s.fillStyle = "rgba(18, 22, 36, 0.88)";
         s.fill();
         s.strokeStyle = (activeNode.color || "#fb923c") + "99";
         s.lineWidth = 2.4;
         s.stroke();
 
-        const stampW = 198;
-        const stampH = 74;
-        const stX = SW - 108 - stampW;
-        const stY = 1440;
-        s.save();
-        s.translate(stX + stampW / 2, stY + stampH / 2);
-        s.rotate(-0.05);
-        roundRectPath(s, -stampW / 2, -stampH / 2, stampW, stampH, 10);
-        s.fillStyle = "rgba(28, 23, 20, 0.72)";
-        s.fill();
-        s.setLineDash([8, 6]);
-        s.strokeStyle = "rgba(246, 239, 228, 0.7)";
-        s.lineWidth = 2.5;
-        s.stroke();
-        s.setLineDash([]);
-        s.textAlign = "center";
-        s.font = "700 18px Courier New, monospace";
-        s.fillStyle = "#f3c89b";
-        s.fillText(formatStampCity(activeNode.location), 0, -6);
-        s.font = "400 15px Courier New, monospace";
-        s.fillStyle = "#f6efe4";
-        s.fillText(formatStampDate(activeNode.createdAt, activeNode.date), 0, 20);
-        s.restore();
+        drawPostalStampCanvas(s, SW - 104 - 198, 1450, 198, 74, activeNode);
 
         s.textAlign = "left";
         s.font = "800 34px Segoe UI, sans-serif";
         s.fillStyle = "#ffffff";
         const featTitle = `${activeNode.emoji || "🦊"} ${activeNode.title || "Memória Furrus TO"}`;
-        s.fillText(featTitle.length > 26 ? featTitle.slice(0, 26) + "..." : featTitle, 114, 1480);
+        s.fillText(featTitle.length > 26 ? featTitle.slice(0, 26) + "..." : featTitle, 110, 1490);
 
         s.font = "600 22px Segoe UI, sans-serif";
         s.fillStyle = activeNode.color || "#fb923c";
         const metaLine = hasValidRoute(activeNode)
           ? `por ${activeNode.author || "Guará"} • ∞ ${activeNode.location} ➔ ${activeNode.destination}`
           : `por ${activeNode.author || "Guará"} • ${activeNode.location || "Tocantins"}`;
-        s.fillText(metaLine, 114, 1522);
+        s.fillText(metaLine, 110, 1532);
 
         if (activeNode.desc) {
           s.font = "400 24px Segoe UI, sans-serif";
           s.fillStyle = "#e2e8f0";
-          const descLines = wrapCanvasText(s, activeNode.desc, SW - 230, 2);
-          descLines.forEach((ln, idx) => s.fillText(ln, 114, 1574 + idx * 34));
+          const descLines = wrapCanvasText(s, activeNode.desc, SW - 220, 2);
+          descLines.forEach((ln, idx) => s.fillText(ln, 110, 1584 + idx * 34));
         }
 
         const mTitle = String(activeNode.musicTitle || "").trim();
         if (mTitle) {
           s.font = "600 21px Segoe UI, sans-serif";
           s.fillStyle = "#fde68a";
-          s.fillText(`♪ ${mTitle.slice(0, 44)}`, 114, 1662);
+          s.fillText(`♪ ${mTitle.slice(0, 44)}`, 110, 1672);
         }
       } else {
-        const cityNames = cityClustersOnly.map((c) => c.name.replace(/\s*-\s*TO$/i, "").trim());
         s.textAlign = "center";
         s.font = "500 28px Segoe UI, sans-serif";
         s.fillStyle = "#e2e8f0";
-        s.fillText("Cada encontro vira uma estrela", SW / 2, 1468);
-        s.fillText("no céu do Tocantins.", SW / 2, 1508);
-
-        if (cityNames.length > 0) {
-          const shown = cityNames.slice(0, 5);
-          if (cityNames.length > 5) shown.push(`+${cityNames.length - 5}`);
-          const chipY = 1585;
-          const chipTexts = shown.map((t) => `✦ ${t}`);
-          s.font = "600 22px Segoe UI, sans-serif";
-          const widths = chipTexts.map((t) => s.measureText(t).width + 44);
-          const totalW = widths.reduce((a, b) => a + b, 0) + (shown.length - 1) * 16;
-          if (totalW <= SW - 140) {
-            let cx = (SW - totalW) / 2;
-            chipTexts.forEach((t, idx) => {
-              roundRectPath(s, cx, chipY - 32, widths[idx], 50, 25);
-              s.fillStyle = "rgba(251, 146, 60, 0.16)";
-              s.fill();
-              s.strokeStyle = "rgba(251, 146, 60, 0.45)";
-              s.lineWidth = 1.6;
-              s.stroke();
-              s.fillStyle = "#fed7aa";
-              s.textAlign = "center";
-              s.fillText(t, cx + widths[idx] / 2, chipY + 2);
-              cx += widths[idx] + 16;
-            });
-          } else {
-            s.fillStyle = "#fed7aa";
-            s.fillText(chipTexts.slice(0, 3).join("   •   "), SW / 2, chipY);
-            if (chipTexts.length > 3) {
-              s.fillText(chipTexts.slice(3).join("   •   "), SW / 2, chipY + 42);
-            }
-          }
-        }
+        s.fillText("Cada encontro vira uma estrela", SW / 2, 1476);
+        s.fillText("no céu do Tocantins.", SW / 2, 1516);
+        drawCityChipsRow(s, cityNames, SW / 2, 1594, SW - 140);
       }
 
-      // 7. Rodapé
       s.textAlign = "center";
       s.font = "700 24px Segoe UI, sans-serif";
       s.fillStyle = "rgba(255, 255, 255, 0.85)";
@@ -4622,9 +5300,122 @@
       s.font = "500 21px Segoe UI, sans-serif";
       s.fillStyle = "rgba(203, 213, 225, 0.65)";
       s.fillText("feito com carinho por; Guará 🦊", SW / 2, 1838);
-
       return off;
     }
+
+    function syncStoryControlsUI() {
+      const isHoriz = storyOrientation === "horizontal";
+      document.querySelectorAll(".story-orient-btn").forEach((btn) => {
+        const active = btn.dataset.orient === storyOrientation;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      storyOptPhotoStars.classList.toggle("active", storyShowPhotoStars);
+      storyOptPhotoStars.setAttribute("aria-pressed", String(storyShowPhotoStars));
+      storyOptNames.classList.toggle("active", storyShowNames);
+      storyOptNames.setAttribute("aria-pressed", String(storyShowNames));
+      storyOptLines.classList.toggle("active", storyShowLines);
+      storyOptLines.setAttribute("aria-pressed", String(storyShowLines));
+      storyDownloadBtn.textContent = isHoriz ? "📸 Baixar PNG (16:9)" : "📸 Baixar PNG (9:16)";
+      storyHintText.textContent = storyShowPhotoStars
+        ? "As estrelinhas ao redor mostram os avatares do Sona e links diretos de imagem com CORS liberado — sem poluir o céu com textos."
+        : "Modo minimalista: ative ✨ Estrelinhas de foto para mostrar os previews orbitando em volta da memória.";
+    }
+
+    function refreshStoryPreview() {
+      syncStoryControlsUI();
+      const srcCvs = renderStoryCanvas(true, {
+        orientation: storyOrientation,
+        showPhotoStars: storyShowPhotoStars,
+        showNames: storyShowNames,
+        showLines: storyShowLines
+      });
+      const prevW = storyOrientation === "horizontal" ? 640 : 360;
+      const prevH = storyOrientation === "horizontal" ? 360 : 640;
+      storyPreviewCanvas.width = prevW;
+      storyPreviewCanvas.height = prevH;
+      const pctx = storyPreviewCanvas.getContext("2d");
+      pctx.clearRect(0, 0, prevW, prevH);
+      pctx.drawImage(srcCvs, 0, 0, prevW, prevH);
+    }
+
+    async function preloadStoryImages(maxWaitMs = 2000) {
+      const promises = [];
+      for (const n of liveNodes) {
+        const avatarSrc = String(n.sonaAvatar || n.thumb || "").trim();
+        if (avatarSrc) {
+          const entry = getCachedImage(avatarSrc);
+          if (entry && !entry.loaded && !entry.error) {
+            promises.push(new Promise((res) => {
+              entry.img.addEventListener("load", res, { once: true });
+              entry.img.addEventListener("error", res, { once: true });
+            }));
+          }
+        }
+        const photoSrc = String(n.photoLink || "").trim();
+        if (isSafeExternalUrl(photoSrc) && !isLikelyHtmlAlbumLink(photoSrc)) {
+          const entry = getCachedImage(photoSrc);
+          if (entry && !entry.loaded && !entry.error) {
+            promises.push(new Promise((res) => {
+              entry.img.addEventListener("load", res, { once: true });
+              entry.img.addEventListener("error", res, { once: true });
+            }));
+          }
+        }
+      }
+      if (!promises.length) return;
+      await Promise.race([
+        Promise.allSettled(promises),
+        new Promise((res) => setTimeout(res, maxWaitMs))
+      ]);
+    }
+
+    async function openStoryModal() {
+      storyShowLines = showConstellationLines;
+      storyModalBackdrop.classList.remove("hidden");
+      refreshStoryPreview();
+      const myToken = ++storyPreloadToken;
+      await preloadStoryImages(2200);
+      if (myToken === storyPreloadToken && !storyModalBackdrop.classList.contains("hidden")) {
+        refreshStoryPreview();
+      }
+    }
+
+    function closeStoryModal() {
+      storyPreloadToken++;
+      storyModalBackdrop.classList.add("hidden");
+    }
+
+    document.querySelectorAll(".story-orient-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        storyOrientation = btn.dataset.orient === "horizontal" ? "horizontal" : "vertical";
+        try {
+          localStorage.setItem("starstatus_story_orient", storyOrientation);
+        } catch {
+          // Segue sem persistir se storage estiver indisponível
+        }
+        refreshStoryPreview();
+      });
+    });
+
+    storyOptPhotoStars.addEventListener("click", () => {
+      storyShowPhotoStars = !storyShowPhotoStars;
+      refreshStoryPreview();
+    });
+    storyOptNames.addEventListener("click", () => {
+      storyShowNames = !storyShowNames;
+      refreshStoryPreview();
+    });
+    storyOptLines.addEventListener("click", () => {
+      storyShowLines = !storyShowLines;
+      refreshStoryPreview();
+    });
+
+    storyModalCloseBtn.addEventListener("click", closeStoryModal);
+    storyCancelBtn.addEventListener("click", closeStoryModal);
+    storyModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === storyModalBackdrop) closeStoryModal();
+    });
 
     async function canvasToPngBlob(cvs) {
       return new Promise((resolve, reject) => {
@@ -4640,43 +5431,61 @@
     }
 
     async function exportStoryPng() {
-      if (storyShotBtn.disabled) return;
-      storyShotBtn.disabled = true;
+      if (storyDownloadBtn.disabled) return;
+      storyDownloadBtn.disabled = true;
+      const oldLabel = storyDownloadBtn.textContent;
+      storyDownloadBtn.textContent = "Gerando PNG...";
 
       cameraFlash.classList.add("flash");
       playCameraShutter();
       setTimeout(() => cameraFlash.classList.remove("flash"), 80);
 
+      const opts = {
+        orientation: storyOrientation,
+        showPhotoStars: storyShowPhotoStars,
+        showNames: storyShowNames,
+        showLines: storyShowLines
+      };
+
       try {
         let blob;
         try {
-          const cvs = renderStoryCanvas(true);
+          const cvs = renderStoryCanvas(true, opts);
           blob = await canvasToPngBlob(cvs);
         } catch {
-          const fallbackCvs = renderStoryCanvas(false);
+          // Retry sem imagens externas caso alguma URL bloqueie CORS no export
+          const fallbackCvs = renderStoryCanvas(false, opts);
           blob = await canvasToPngBlob(fallbackCvs);
         }
 
         const today = new Date().toISOString().slice(0, 10);
+        const tag = storyOrientation === "horizontal" ? "horizontal-16x9" : "vertical-9x16";
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `starstatus-story-${today}.png`;
+        a.download = `starstatus-${tag}-${today}.png`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 4000);
 
-        showToast("📸 Story 9:16 salvo! Pronto pro Instagram ou Discord.");
+        showToast(
+          storyOrientation === "horizontal"
+            ? "▭ Banner 16:9 salvo! Pronto pro Discord ou desktop."
+            : "▯ Story 9:16 salvo! Pronto pro Instagram ou Status."
+        );
       } catch (err) {
         console.error(err);
-        showToast("⚠️ Não foi possível exportar o Story agora.");
+        showToast("⚠️ Não foi possível exportar a imagem agora.");
       } finally {
-        storyShotBtn.disabled = false;
+        storyDownloadBtn.disabled = false;
+        storyDownloadBtn.textContent = oldLabel;
+        syncStoryControlsUI();
       }
     }
 
-    storyShotBtn.addEventListener("click", exportStoryPng);
+    storyShotBtn.addEventListener("click", openStoryModal);
+    storyDownloadBtn.addEventListener("click", exportStoryPng);
   </script>
 </body>
 </html>
