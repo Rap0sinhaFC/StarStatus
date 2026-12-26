@@ -50,3 +50,8 @@ Em vez de exclusão direta pelo navegador, o arquivo conta com um fluxo de moder
 * **`JavaScript (ES Modules)`** + **`Web Audio API`** (pausa automática em aba oculta via `visibilitychange` e compressão de imagens client-side)
 * **`Firebase Realtime Database`** (sincronização em tempo real e regras de validação)
 * **`Cloudflare Workers`** (proxy seguro para moderação via Discord)
+---
+
+<p align="right">
+  <sub>feito com carinho por; <strong>Guará (<a href="https://github.com/Rap0sinhaFC">@Rap0sinhaFC</a>)</strong> 🦊🌻</sub>
+</p>
